@@ -1,0 +1,72 @@
+{
+  "chat_template": "Inkling-2-Mini text template at c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "cispo": "verified",
+  "effort": 0.9,
+  "modal_authenticated": true,
+  "modal_spend_usd": "0.000000",
+  "model_id": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "observed_429": 0,
+  "phase": "0a",
+  "requested_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "sample": "verified",
+  "sampling_median_s": 5.8695191250008065,
+  "sampling_requests": [
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 5.8695191250008065
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 3.5524049579980783
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 3.573317665999639
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 4.704983042000094
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 4.7222658329992555
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 7.873653041002399
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 7.881833082996309
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 8.07813816700218
+    },
+    {
+      "prompt_tokens": 25,
+      "sample_tokens": 128,
+      "status": 200,
+      "wall_s": 9.293020916004025
+    }
+  ],
+  "status": "ok",
+  "tokenizer": "H200k text tokenizer",
+  "tokenizer_sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+}

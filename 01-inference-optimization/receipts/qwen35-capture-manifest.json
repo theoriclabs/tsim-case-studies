@@ -1,0 +1,169 @@
+[
+  {
+    "tag": "triton_poi_fused_mul_silu_slice_2-4a4efa8b@17x1x1",
+    "grid": {
+      "x": 17,
+      "y": 1,
+      "z": 1
+    },
+    "block": {
+      "x": 128,
+      "y": 1,
+      "z": 1
+    },
+    "args": [
+      {
+        "buf": 0
+      },
+      {
+        "buf": 1
+      },
+      {
+        "u32": 17408
+      },
+      {
+        "buf": 2
+      },
+      {
+        "buf": 3
+      }
+    ],
+    "kernel": "triton_poi_fused_mul_silu_slice_2",
+    "h200UsPerCall": 1.544475,
+    "sharedBytes": 0,
+    "cubin": "triton_poi_fused_mul_silu_slice_2-4a4efa8b.cubin",
+    "cubin_sha256": "86ee2c9cf3197bfd31c1ff45be8d93564b603c2e85faf81d21c23779117edb3c"
+  },
+  {
+    "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@4x1x1",
+    "grid": {
+      "x": 4,
+      "y": 1,
+      "z": 1
+    },
+    "block": {
+      "x": 512,
+      "y": 1,
+      "z": 1
+    },
+    "args": [
+      {
+        "buf": 0
+      },
+      {
+        "buf": 1
+      },
+      {
+        "buf": 2
+      },
+      {
+        "buf": 3
+      },
+      {
+        "u32": 4
+      },
+      {
+        "u32": 5120
+      },
+      {
+        "buf": 4
+      },
+      {
+        "buf": 5
+      }
+    ],
+    "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+    "h200UsPerCall": 2.763212,
+    "sharedBytes": 64,
+    "cubin": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862.cubin",
+    "cubin_sha256": "3459dbe38cc1d6499acaf5f92b8e2f838d418ae9d6fb8aa0884a7162bfaec96d"
+  },
+  {
+    "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@8x1x1",
+    "grid": {
+      "x": 8,
+      "y": 1,
+      "z": 1
+    },
+    "block": {
+      "x": 512,
+      "y": 1,
+      "z": 1
+    },
+    "args": [
+      {
+        "buf": 0
+      },
+      {
+        "buf": 1
+      },
+      {
+        "buf": 2
+      },
+      {
+        "buf": 3
+      },
+      {
+        "u32": 8
+      },
+      {
+        "u32": 5120
+      },
+      {
+        "buf": 4
+      },
+      {
+        "buf": 5
+      }
+    ],
+    "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+    "h200UsPerCall": 2.791544,
+    "sharedBytes": 64,
+    "cubin": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862.cubin",
+    "cubin_sha256": "3459dbe38cc1d6499acaf5f92b8e2f838d418ae9d6fb8aa0884a7162bfaec96d"
+  },
+  {
+    "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@1x1x1",
+    "grid": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "block": {
+      "x": 512,
+      "y": 1,
+      "z": 1
+    },
+    "args": [
+      {
+        "buf": 0
+      },
+      {
+        "buf": 1
+      },
+      {
+        "buf": 2
+      },
+      {
+        "buf": 3
+      },
+      {
+        "u32": 1
+      },
+      {
+        "u32": 5120
+      },
+      {
+        "buf": 4
+      },
+      {
+        "buf": 5
+      }
+    ],
+    "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+    "h200UsPerCall": 2.782761,
+    "sharedBytes": 64,
+    "cubin": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862.cubin",
+    "cubin_sha256": "3459dbe38cc1d6499acaf5f92b8e2f838d418ae9d6fb8aa0884a7162bfaec96d"
+  }
+]

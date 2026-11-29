@@ -1,0 +1,17 @@
+{
+  "milestone_samplers": {
+    "0": "[private checkpoint omitted]",
+    "10": "[private checkpoint omitted]",
+    "20": "[private checkpoint omitted]"
+  },
+  "recovery_prunes": 22,
+  "retained_recovery": "[private checkpoint omitted]",
+  "retained_v1_samplers": [
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]"
+  ],
+  "sampler_path": "[private checkpoint omitted]",
+  "state_path": "[private checkpoint omitted]",
+  "step": 22
+}

@@ -1,0 +1,34 @@
+{
+  "named_sanity_candidates": [],
+  "preserved": [
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]"
+  ],
+  "remaining_run_checkpoints": 5,
+  "removed": [
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]"
+  ],
+  "status": "verified",
+  "workspace_checkpoints_listed": 5
+}

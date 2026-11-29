@@ -1,0 +1,16 @@
+{
+  "arm": "modal_h200",
+  "base_eval_deferred": false,
+  "budget_usd": 25.0,
+  "iso_checkpoint_step": null,
+  "manifest_sha256": "6901757e5951d4172c0ca1f1c4e5c047669d33066f5f5017f7343cfe2fb3a042",
+  "max_steps": 50,
+  "max_wall_hours": 4.5,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "preflight_sha256": "6822fc57bb24147f6487d207730f3f36b735e7de3b28af1a14700965fbafc34a",
+  "progress_log": "arm1_v2_progress.log",
+  "run_id": "2432aaa12155",
+  "seed": 42,
+  "started_at": 1795723363.827452,
+  "tsim_launch_floor_us": 0.0
+}

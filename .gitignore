@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+.DS_Store
+/runs/
+/01-inference-optimization/runs/
+/02-rl-env-inkling2-study/harness/experiments/inkling2_rl/.cache/
+/02-rl-env-inkling2-study/harness/experiments/inkling2_rl/results/

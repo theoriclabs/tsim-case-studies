@@ -1,0 +1,13 @@
+{
+  "attempts": 41,
+  "budget": {
+    "phase_liability_usd": "3.15016458881628464",
+    "phase_metered_usd": "3.15016458881628464",
+    "stage_liability_usd": "0",
+    "stage_metered_usd": "0",
+    "unsettled": 0
+  },
+  "reason": "wall_limit",
+  "step": 40,
+  "wall_s": 14290.873992919922
+}

@@ -1,0 +1,885 @@
+{
+  "manifest_sha256": "815ff90a5910b0c656da8d75cf79396a465f6977d54e47eecddbd44eb75db622",
+  "rows": [
+    {
+      "task": "kb1-001/tier_a",
+      "tsim": {
+        "active_s": 35.408004743999996,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 4.3096819250000005,
+        "cycles": 90470,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 46.128919,
+        "predicted_ps": 46128919,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 106,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block64"
+    },
+    {
+      "task": "kb1-001/tier_a",
+      "tsim": {
+        "active_s": 34.509998347,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 4.1384405079999995,
+        "cycles": 91208,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 46.501646,
+        "predicted_ps": 46501646,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block256"
+    },
+    {
+      "task": "kb1-001/tier_a",
+      "tsim": {
+        "active_s": 39.89392089,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 4.915743905999999,
+        "cycles": 91904,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 46.853162,
+        "predicted_ps": 46853162,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block512"
+    },
+    {
+      "task": "kb1-001/tier_a",
+      "tsim": {
+        "active_s": 45.111962877,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 5.285662173,
+        "cycles": 97229,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 49.542556,
+        "predicted_ps": 49542556,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "items2"
+    },
+    {
+      "task": "kb1-001/tier_a",
+      "tsim": {
+        "active_s": 45.63458205,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 5.869505074000001,
+        "cycles": 230936,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 117.071343,
+        "predicted_ps": 117071343,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "items4"
+    },
+    {
+      "task": "kb2-009/tier_a",
+      "tsim": {
+        "active_s": 60.276641594999994,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 6.484334178999999,
+        "cycles": 56047,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 28.743566,
+        "predicted_ps": 28743566,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block64"
+    },
+    {
+      "task": "kb2-009/tier_a",
+      "tsim": {
+        "active_s": 59.839356626000004,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 6.191913505999999,
+        "cycles": 136775,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 69.515283,
+        "predicted_ps": 69515283,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block256"
+    },
+    {
+      "task": "kb2-009/tier_a",
+      "tsim": {
+        "active_s": 71.462067799,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 8.226546544999998,
+        "cycles": 271482,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 137.549121,
+        "predicted_ps": 137549121,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "block512"
+    },
+    {
+      "task": "kb2-009/tier_a",
+      "tsim": {
+        "active_s": 54.742156605000005,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 6.746136460999999,
+        "cycles": 146164,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 74.257202,
+        "predicted_ps": 74257202,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "items2"
+    },
+    {
+      "task": "kb2-009/tier_a",
+      "tsim": {
+        "active_s": 78.286136723,
+        "cache_state": "cold_l2",
+        "checks": [
+          {
+            "case": "seed_0",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_1",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "seed_2",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          },
+          {
+            "case": "boundary",
+            "comparator": "allclose",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        ],
+        "cold_eval_s": 9.807751661,
+        "cycles": 280317,
+        "fidelity_mode": "functional_exact",
+        "latency_us": 142.011242,
+        "predicted_ps": 142011242,
+        "readyz": {
+          "active_evals": 0,
+          "blob_count": 0,
+          "blob_disk_mb": 0,
+          "blob_ram_cache_mb": 0,
+          "compiler": {
+            "arches": [
+              "sm_100a",
+              "sm_103a",
+              "sm_90a"
+            ],
+            "nvcc": "/usr/local/cuda/bin/nvcc",
+            "nvdisasm": "/usr/local/cuda/bin/nvdisasm",
+            "ptxas": "/usr/local/cuda/bin/ptxas"
+          },
+          "draining": false,
+          "max_concurrent_evals": 8,
+          "max_ram_cache_mb": 128,
+          "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88",
+          "rss_mb": 107,
+          "service": "tsim-api",
+          "status": "ready",
+          "targets": [
+            "y1/simt-4x4",
+            "nvidia/ptx",
+            "nvidia/h100_sxm",
+            "nvidia/h200_sxm",
+            "nvidia/b200_sxm",
+            "nvidia/b300_sxm"
+          ],
+          "version": "tsim-1.0.0"
+        },
+        "refusals": [],
+        "scope": "single_launch",
+        "status": "ok",
+        "summary_counters": null,
+        "timing_cv": 0.0
+      },
+      "variant": "items4"
+    }
+  ]
+}

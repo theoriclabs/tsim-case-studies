@@ -1,0 +1,140 @@
+{
+  "source": "docs/benchmarks/baseline_v1.json",
+  "qwen_vllm": [
+    {
+      "tag": "fused_recurrent_gated_delta_rule_packed_decode_kernel-356579ce@4x48x1",
+      "kernel": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "grid": [
+        4,
+        48,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "ctas": 192,
+      "buf_bytes": 13140496,
+      "http_code": 200,
+      "status": "numerical_mismatch",
+      "cycles": 9350,
+      "sim_us": 5.159222,
+      "h200_us": 5.239474,
+      "err_pct": -1.53,
+      "exact_bytes_passed": false,
+      "wall_ms": 13708.5,
+      "error": "buffer 'b7': exact_bytes mismatch at byte offset 3407940"
+    },
+    {
+      "tag": "triton_poi_fused_mul_silu_slice_2-4a4efa8b@17x1x1",
+      "kernel": "triton_poi_fused_mul_silu_slice_2",
+      "grid": [
+        17,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "ctas": 17,
+      "buf_bytes": 104480,
+      "http_code": 200,
+      "status": "ok",
+      "cycles": 1459,
+      "sim_us": 1.173869,
+      "h200_us": 1.544475,
+      "err_pct": -24.0,
+      "exact_bytes_passed": true,
+      "wall_ms": 785.2,
+      "error": null
+    },
+    {
+      "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@4x1x1",
+      "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+      "grid": [
+        4,
+        1,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "ctas": 4,
+      "buf_bytes": 133152,
+      "http_code": 200,
+      "status": "ok",
+      "cycles": 4372,
+      "sim_us": 2.645081,
+      "h200_us": 2.763212,
+      "err_pct": -4.28,
+      "exact_bytes_passed": true,
+      "wall_ms": 693.0,
+      "error": null
+    },
+    {
+      "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@8x1x1",
+      "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+      "grid": [
+        8,
+        1,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "ctas": 8,
+      "buf_bytes": 256032,
+      "http_code": 200,
+      "status": "ok",
+      "cycles": 4415,
+      "sim_us": 2.666798,
+      "h200_us": 2.791544,
+      "err_pct": -4.47,
+      "exact_bytes_passed": true,
+      "wall_ms": 1040.1,
+      "error": null
+    },
+    {
+      "tag": "triton_red_fused__to_copy_add_fused_add_rms_norm_1-86373862@1x1x1",
+      "kernel": "triton_red_fused__to_copy_add_fused_add_rms_norm_1",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "ctas": 1,
+      "buf_bytes": 40992,
+      "http_code": 200,
+      "status": "ok",
+      "cycles": 4501,
+      "sim_us": 2.710232,
+      "h200_us": 2.782761,
+      "err_pct": -2.61,
+      "exact_bytes_passed": true,
+      "wall_ms": 348.3,
+      "error": null
+    }
+  ],
+  "chain": {
+    "launches": 3,
+    "http_code": 200,
+    "status": "ok",
+    "cycles": 15172,
+    "sim_us": 8.099626,
+    "h200_sum_us": 9.547,
+    "wall_ms": 12793.4,
+    "error": null
+  }
+}

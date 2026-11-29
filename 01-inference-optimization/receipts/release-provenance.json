@@ -1,0 +1,42 @@
+{
+  "source_revision": "c926690",
+  "scope": "Deployment URLs, provider call IDs, and temporary directories are omitted. Original preregistration hashes remain in the physical receipts.",
+  "files": {
+    "receipts/h200-preregistered.json": {
+      "source_sha256": "36737bea4a5e571107825af64e683ce131922283aa4a91cbd6eeeaebdda4144a",
+      "export_sha256": "e16ffd149a1abd8546ef7b2d4e1003dfbd56af77a778170e644d0ae2735cf0fc"
+    },
+    "receipts/h200-cupti.json": {
+      "source_sha256": "8ea23f47b95843bf936166100906275c7d537d4acf705161ec134e1df9ec24bd",
+      "export_sha256": "5c0115afb108dc7ae9db2a1d6c61ab6860765e45c89f5a4d94307fde313757b7"
+    },
+    "receipts/h200-nsight.json": {
+      "source_sha256": "b37bc98a2314dd050772d99b0d719694b54568604ff0c52baf088056c691827e",
+      "export_sha256": "c02a0620c76255e5f58645640f959dbc55f10e691d8786d4d88d377e39d8d13d"
+    },
+    "traces/h200-campaign.json": {
+      "source_sha256": "6774d80e731fef87801c10cf59d02cc0c2fe9b44d22f540fc47676afb4729b43",
+      "export_sha256": "9703629ebe410f7f07d386821b1513e0aae91c9957057e8ea1d47dc149543f25"
+    },
+    "receipts/b300-preregistered.json": {
+      "source_sha256": "994c6787f7ea122c878c3cb72bf4dfe6b602c0eb82260f76d88d2fdeb683735c",
+      "export_sha256": "c68bbccdc4e638d4ad474f7f408e4d145c715046034589a7b30c0303b3b75e8f"
+    },
+    "receipts/b300-cupti.json": {
+      "source_sha256": "382518d29f5df504c3d6cb51000ee0740667d66efd6bd9c8e33594bb213dff39",
+      "export_sha256": "d108c197c327b459865f8e16dbc1452fd02aad2e8756bb7ce57a089d82ab2235"
+    },
+    "receipts/b300-nsight.json": {
+      "source_sha256": "2f80aefec59f38fdf3823ebe1b27f6c332e5cf8ce93294e89792d104399e79ce",
+      "export_sha256": "b7cde94098ceaf7990ed1b2c94391658efcc9126d7db59ba4611e09fb04e20e7"
+    },
+    "traces/b300-campaign.json": {
+      "source_sha256": "cf461d19b400b23e52309a5dcff35424300f33872f98a017779e02b75201ff0b",
+      "export_sha256": "0873db2b5a6d7aa92d58fe6fc802b85584b2d8a2f644e5bec4355b678dfaf1e7"
+    },
+    "receipts/historical-events/b300.json": {
+      "source_sha256": "88ca34e26563be3cab1196dc32a7d355973e69c42f0c8654eda71b0c7ef1eedc",
+      "export_sha256": "df6e0de6de5a3ac9b8317a21cccd3a7aca96384248cd84a51cd5e583eac6afaf"
+    }
+  }
+}

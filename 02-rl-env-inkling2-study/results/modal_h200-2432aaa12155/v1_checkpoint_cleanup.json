@@ -1,0 +1,39 @@
+{
+  "after_inventory_bytes": 4432448982,
+  "after_usage": {
+    "bytes": 51711415172,
+    "count": 19
+  },
+  "already_absent": [],
+  "before_inventory_bytes": 59098768927,
+  "before_usage": {
+    "bytes": 51711415172,
+    "count": 19
+  },
+  "deleted": [
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]"
+  ],
+  "kept": [
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]",
+    "[private checkpoint omitted]"
+  ]
+}

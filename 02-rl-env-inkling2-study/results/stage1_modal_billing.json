@@ -1,0 +1,319 @@
+{
+  "active_apps": [],
+  "apps_without_usage_rows": [],
+  "interval_end": "2026-11-26T09:00:00+00:00",
+  "interval_start": "2026-11-26T07:00:00+00:00",
+  "items": [
+    {
+      "app": "inkling2-phase0-7ee093dd9c73",
+      "cost_usd": "0.00113662",
+      "id": "[ap-47]",
+      "resource_usd": {
+        "CPU": "0.00097243",
+        "Memory": "0.00016419"
+      }
+    },
+    {
+      "app": "inkling2-phase0-7ee093dd9c73",
+      "cost_usd": "0.03791407",
+      "id": "[ap-48]",
+      "resource_usd": {
+        "CPU": "0.03734436",
+        "Memory": "0.00047560",
+        "Network Egress": "0.00009411"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00813002",
+      "id": "[ap-06]",
+      "resource_usd": {
+        "CPU": "0.00695667",
+        "Memory": "0.00117334"
+      }
+    },
+    {
+      "app": "inkling2-phase0-8895921a04fc",
+      "cost_usd": "0.03893635",
+      "id": "[ap-07]",
+      "resource_usd": {
+        "CPU": "0.00151667",
+        "H200": "0.03639360",
+        "Memory": "0.00102608"
+      }
+    },
+    {
+      "app": "inkling2-phase0-8895921a04fc",
+      "cost_usd": "0.03567707",
+      "id": "[ap-08]",
+      "resource_usd": {
+        "CPU": "0.03502758",
+        "Memory": "0.00046142",
+        "Network Egress": "0.00018807"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e1260abf9611",
+      "cost_usd": "0.00049242",
+      "id": "[ap-09]",
+      "resource_usd": {
+        "CPU": "0.00042132",
+        "Memory": "0.00007111"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e1260abf9611",
+      "cost_usd": "0.01429361",
+      "id": "[ap-10]",
+      "resource_usd": {
+        "CPU": "0.01222972",
+        "Memory": "0.00206389"
+      }
+    },
+    {
+      "app": "inkling2-phase0-8895921a04fc",
+      "cost_usd": "0.00075907",
+      "id": "[ap-11]",
+      "resource_usd": {
+        "CPU": "0.00064954",
+        "Memory": "0.00010952"
+      }
+    },
+    {
+      "app": "inkling2-phase0-7ee093dd9c73",
+      "cost_usd": "0.03844374",
+      "id": "[ap-49]",
+      "resource_usd": {
+        "CPU": "0.00150674",
+        "H200": "0.03591891",
+        "Memory": "0.00101766",
+        "Network Egress": "4.4E-7"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00051234",
+      "id": "[ap-12]",
+      "resource_usd": {
+        "CPU": "0.00043822",
+        "Memory": "0.00007412"
+      }
+    },
+    {
+      "app": "inkling2-phase0-7ee093dd9c73",
+      "cost_usd": "0.00219426",
+      "id": "[ap-50]",
+      "resource_usd": {
+        "CPU": "0.00188305",
+        "Memory": "0.00030725",
+        "Network Egress": "0.00000396"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00248051",
+      "id": "[ap-13]",
+      "resource_usd": {
+        "CPU": "0.00212185",
+        "Memory": "0.00035866"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00222403",
+      "id": "[ap-14]",
+      "resource_usd": {
+        "CPU": "0.00190246",
+        "Memory": "0.00032157"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.03777775",
+      "id": "[ap-16]",
+      "resource_usd": {
+        "CPU": "0.00147154",
+        "H200": "0.03531067",
+        "Memory": "0.00099554"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00393769",
+      "id": "[ap-19]",
+      "resource_usd": {
+        "CPU": "0.00336881",
+        "Memory": "0.00056888"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.05845674",
+      "id": "[ap-21]",
+      "resource_usd": {
+        "CPU": "0.00373475",
+        "H200": "0.05296725",
+        "Memory": "0.00175271",
+        "Network Egress": "0.00000202"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.02698449",
+      "id": "[ap-22]",
+      "resource_usd": {
+        "CPU": "0.00105111",
+        "H200": "0.02522226",
+        "Memory": "0.00071111"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00221209",
+      "id": "[ap-23]",
+      "resource_usd": {
+        "CPU": "0.00189209",
+        "Memory": "0.00032000"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00784115",
+      "id": "[ap-06]",
+      "resource_usd": {
+        "CPU": "0.00670689",
+        "Memory": "0.00113426"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.02428546",
+      "id": "[ap-24]",
+      "resource_usd": {
+        "CPU": "0.00094598",
+        "H200": "0.02269949",
+        "Memory": "0.00063999"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e00d65c66fe0",
+      "cost_usd": "0.00006145",
+      "id": "[ap-26]",
+      "resource_usd": {
+        "CPU": "0.00005256",
+        "Memory": "0.00000889"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.06175262",
+      "id": "[ap-27]",
+      "resource_usd": {
+        "CPU": "0.00240542",
+        "H200": "0.05771985",
+        "Memory": "0.00162734"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.07366947",
+      "id": "[ap-28]",
+      "resource_usd": {
+        "CPU": "0.00286961",
+        "H200": "0.06885848",
+        "Memory": "0.00194138"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.11603362",
+      "id": "[ap-29]",
+      "resource_usd": {
+        "CPU": "0.00451980",
+        "H200": "0.10845603",
+        "Memory": "0.00305779"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00208947",
+      "id": "[ap-30]",
+      "resource_usd": {
+        "CPU": "0.00178725",
+        "Memory": "0.00030222"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e8b439dceec0",
+      "cost_usd": "0.08611066",
+      "id": "[ap-32]",
+      "resource_usd": {
+        "CPU": "0.00335422",
+        "H200": "0.08048719",
+        "Memory": "0.00226924"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00197079",
+      "id": "[ap-33]",
+      "resource_usd": {
+        "CPU": "0.00168634",
+        "Memory": "0.00028445"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00254685",
+      "id": "[ap-35]",
+      "resource_usd": {
+        "CPU": "0.00217841",
+        "Memory": "0.00036844"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.00644294",
+      "id": "[ap-37]",
+      "resource_usd": {
+        "CPU": "0.00551087",
+        "Memory": "0.00093207"
+      }
+    },
+    {
+      "app": "inkling2-phase0-d634a03fdb66",
+      "cost_usd": "0.04587321",
+      "id": "[ap-38]",
+      "resource_usd": {
+        "CPU": "0.00178688",
+        "H200": "0.04287746",
+        "Memory": "0.00120888"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e8b439dceec0",
+      "cost_usd": "0.00233491",
+      "id": "[ap-39]",
+      "resource_usd": {
+        "CPU": "0.00199713",
+        "Memory": "0.00033778"
+      }
+    },
+    {
+      "app": "inkling2-phase0-e00d65c66fe0",
+      "cost_usd": "0.03969483",
+      "id": "[ap-40]",
+      "resource_usd": {
+        "CPU": "0.03395236",
+        "Memory": "0.00574247"
+      }
+    }
+  ],
+  "observed_at": "2026-11-26T08:22:01.498239+00:00",
+  "phase_usd": {
+    "phase0": "0.78327030"
+  },
+  "reports_current_hour": true,
+  "status": "provider_snapshot",
+  "total_usd": "0.78327030"
+}

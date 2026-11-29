@@ -1,0 +1,75 @@
+{
+  "active_apps": [],
+  "app_ids": [
+    "[ap-04]",
+    "[ap-05]"
+  ],
+  "apps_without_usage_rows": [],
+  "interval_end": "2026-11-26T15:00:00+00:00",
+  "interval_start": "2026-11-26T10:00:00+00:00",
+  "items": [
+    {
+      "app_id": "[ap-05]",
+      "description": "inkling2-tsim_parity-5f9f697fe2fa",
+      "resource_usd": {
+        "CPU": "0.37723987",
+        "Memory": "0.12045070"
+      },
+      "usd": "0.49769057"
+    },
+    {
+      "app_id": "[ap-05]",
+      "description": "inkling2-tsim_parity-5f9f697fe2fa",
+      "resource_usd": {
+        "CPU": "0.88569475",
+        "Memory": "0.28358667"
+      },
+      "usd": "1.16928142"
+    },
+    {
+      "app_id": "[ap-04]",
+      "description": "inkling2-tsim_parity-7871414e0462",
+      "resource_usd": {
+        "CPU": "0.42428902",
+        "Memory": "0.13605146"
+      },
+      "usd": "0.56034048"
+    },
+    {
+      "app_id": "[ap-05]",
+      "description": "inkling2-tsim_parity-5f9f697fe2fa",
+      "resource_usd": {
+        "CPU": "0.35755415",
+        "Memory": "0.11474863"
+      },
+      "usd": "0.47230278"
+    },
+    {
+      "app_id": "[ap-04]",
+      "description": "inkling2-tsim_parity-7871414e0462",
+      "resource_usd": {
+        "CPU": "0.88132071",
+        "Memory": "0.28178685"
+      },
+      "usd": "1.16310756"
+    },
+    {
+      "app_id": "[ap-04]",
+      "description": "inkling2-tsim_parity-7871414e0462",
+      "resource_usd": {
+        "CPU": "0.48998326",
+        "Memory": "0.15831372"
+      },
+      "usd": "0.64829698"
+    }
+  ],
+  "observed_at": "2026-11-26T14:29:52.851284+00:00",
+  "resource_usd": {
+    "CPU": "3.41608176",
+    "Memory": "1.09493803"
+  },
+  "run_id": "6a3b7e57990b",
+  "status": "provider_snapshot",
+  "total_usd": "4.51101979",
+  "workspace_running_containers": 0
+}

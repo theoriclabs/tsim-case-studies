@@ -1,0 +1,15 @@
+{
+  "attempt": 2,
+  "cispo_loss_sum": -65107.09744781256,
+  "datums": 128,
+  "infra_error_count": 0,
+  "liability_usd": "0.7828729806194182200",
+  "metered_usd": "0.68075911358210280",
+  "recovery_kept": true,
+  "recovery_pruned": true,
+  "retained_v1_samplers": 3,
+  "step": 2,
+  "turn1_unique_ratio": 0.890625,
+  "turn2_unique_ratio": 0.890625,
+  "unsettled": 0
+}

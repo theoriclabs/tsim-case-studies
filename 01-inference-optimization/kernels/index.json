@@ -1,0 +1,1808 @@
+{
+  "h200": {
+    "llm_fused_res_rmsnorm_d4096": [
+      {
+        "id": "r00_naive_1t_row",
+        "hypothesis": "Baseline: 1 thread per row doing two scalar global passes",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r00_naive_1t_row.cu",
+        "source_sha256": "f6d6cfed55df285c609d891aa5835f4c0d6c1ff0a505113e2163f018c8fc5dec",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_scalar_shfl_b32",
+        "hypothesis": "Block-parallel 32 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r01_scalar_shfl_b32.cu",
+        "source_sha256": "2fd63717bed6266632046307029f9d8d210eeb836fc367e595ced99e0c7c3fc5",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r02_scalar_shfl_b64",
+        "hypothesis": "Block-parallel 64 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r02_scalar_shfl_b64.cu",
+        "source_sha256": "70e92827ca0484b4d12ec21c0ae57502af0e2a1f248f2335f06a96e549cee703",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r03_scalar_shfl_b128",
+        "hypothesis": "Block-parallel 128 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r03_scalar_shfl_b128.cu",
+        "source_sha256": "b8ef1fcb8ebda65dfbc16b9efe50973691d4a00f972a28034cfa58160ab54398",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r04_scalar_shfl_b256",
+        "hypothesis": "Block-parallel 256 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r04_scalar_shfl_b256.cu",
+        "source_sha256": "5a7de9cfe77b8c7c739f70ed90ee9c6cd6a5865af10d0f798c3e4834f1f7ea2b",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r05_scalar_shfl_b512",
+        "hypothesis": "Block-parallel 512 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r05_scalar_shfl_b512.cu",
+        "source_sha256": "78abcca27035aee811d853adc77e508082b9c328f7bda4e027baf5ca392ef35f",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r06_vec2_shfl_b128",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 128 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r06_vec2_shfl_b128.cu",
+        "source_sha256": "82d2e829ea28299f16371f6cc471c3378cbe87fc7ea5a2adb9e5efe57c1200cb",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r07_vec2_shfl_b256",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 256 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r07_vec2_shfl_b256.cu",
+        "source_sha256": "5db0117748d562d61b1c13681c7a047aafc65057cbe8adb5e978fb709750258f",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r08_vec2_shfl_b512",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 512 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r08_vec2_shfl_b512.cu",
+        "source_sha256": "53f021149181f5ee8149ab0c460f3e042799c47b3dd147c309414782ce0c4e1a",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r09_vec4_2pass_b128",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 128 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r09_vec4_2pass_b128.cu",
+        "source_sha256": "403806f06525448401100552588b20f23c91c4278061a1730abed6dad49a3099",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r10_vec4_2pass_b256",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 256 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r10_vec4_2pass_b256.cu",
+        "source_sha256": "0551c28fbb870fefa738e0bae8575c2a2f2438c476d3c3f3a5a7c027fa4f064b",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r11_vec4_2pass_b512",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 512 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r11_vec4_2pass_b512.cu",
+        "source_sha256": "25d31598a0922d0e61c849c193ca0ab07b89644058c7b14e84e56189d3b37ea2",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r12_vec4_1pass_b128",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=128, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r12_vec4_1pass_b128.cu",
+        "source_sha256": "2a887e365f356ce077a156de91f830df17810fadd1631b9deff7300af749ab58",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r13_vec4_1pass_b256",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r13_vec4_1pass_b256.cu",
+        "source_sha256": "26d20955a923b1093e8ecd63ce72509dd9498e0a9fddcffbc483874f2715654f",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r14_vec4_1pass_b512",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=512, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r14_vec4_1pass_b512.cu",
+        "source_sha256": "dc7d1a31b1fee1fa0c85716e54c58653b219b02e14f44b8f0269efb77b38750c",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r15_vec4_1pass_b256_fast",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=True",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_res_rmsnorm_d4096/r15_vec4_1pass_b256_fast.cu",
+        "source_sha256": "26d20955a923b1093e8ecd63ce72509dd9498e0a9fddcffbc483874f2715654f",
+        "source_origin": "b842c3e"
+      }
+    ],
+    "llm_fused_swiglu_d14336": [
+      {
+        "id": "r00_naive_scalar_b64",
+        "hypothesis": "Baseline: scalar 1-elem/thread with block=64 and standard expf()",
+        "entry": "fused_swiglu",
+        "grid": [
+          3584,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r00_naive_scalar_b64.cu",
+        "source_sha256": "d70558ade39025a4c5f5d066bf3aefbb6e02e5b183be0808c9dae2749c426ceb",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_scalar_b128",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          1792,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r01_scalar_b128.cu",
+        "source_sha256": "21f6938bc2f868b7fed4a18a6e8f104c858142f403f70e26f76c4a5bc942d192",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r02_scalar_b256",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r02_scalar_b256.cu",
+        "source_sha256": "f4b6c95f236a9000b59df59567c8dcd0ede313ce7a3e09b2dfb13c92ea8af833",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r03_scalar_b512",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r03_scalar_b512.cu",
+        "source_sha256": "c6a5fb73214f323e438909b94161922ca63f27c4441e6d5a7451ae1026a6ee52",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r04_vec2_fastexp_b128",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r04_vec2_fastexp_b128.cu",
+        "source_sha256": "73f63ae741bb73ba360eb62f2ac7cfe617a9a0448cbb34ff3e3b78e341cbd01e",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r05_vec2_fastexp_b256",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r05_vec2_fastexp_b256.cu",
+        "source_sha256": "8daa8d44d348223eba8ddf5a41c3fbfe3de979aa7b8c68fb63676fc75b30affe",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r06_vec2_fastexp_b512",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          224,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r06_vec2_fastexp_b512.cu",
+        "source_sha256": "f61fbad3ccc0917eb8543ceac6d662266ab71bdf46e1488fdb2406074741a2a9",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r07_vec4_fastexp_b128",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r07_vec4_fastexp_b128.cu",
+        "source_sha256": "b871faa073487d620b1b814dd9a0e9dbb25aeb6a3b8383ae9513d0f754f0d7d6",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r08_vec4_fastexp_b256",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          224,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r08_vec4_fastexp_b256.cu",
+        "source_sha256": "24bb18cc370a59975db1a3f45d1556c4e604756452376c6977e92eb2c3f0873c",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r09_vec4_fastexp_b512",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          112,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r09_vec4_fastexp_b512.cu",
+        "source_sha256": "03171a9ba7702e045b2f1aaa363cd5cacc2eb2d409267480d47b1fc971249278",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r10_vec4_ilp2_b256",
+        "hypothesis": "ILP 2x float4 (8 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          112,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r10_vec4_ilp2_b256.cu",
+        "source_sha256": "d32e7e17d19afc3595dafc96e5befe4db48c3bb77f320b0f73a793b65f6afb6e",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r11_vec4_ilp4_b256",
+        "hypothesis": "ILP 4x float4 (16 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_fused_swiglu_d14336/r11_vec4_ilp4_b256.cu",
+        "source_sha256": "319b2274742dd74093fac0f1b09e650ca2c04495b15fc04f4770015ec649e3a4",
+        "source_origin": "preregistered"
+      }
+    ],
+    "llm_decode_proj_m16_n256_k512": [
+      {
+        "id": "r00_naive_scalar_gemm",
+        "hypothesis": "Baseline: 1 thread per (m, n) output doing naive scalar K loop",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r00_naive_scalar_gemm.cu",
+        "source_sha256": "db0a16bbe5a5307859cbcf38317f19c855622847e41fb3e97348023cb6b00fb2",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_vec4_direct_16x16",
+        "hypothesis": "Vectorized float4 K-loop dot product, block=16x16",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r01_vec4_direct_16x16.cu",
+        "source_sha256": "5888df60e0e30d050bb1fc7bcd299f21ccbd662ec1ac3c20c255cf7a81af8bff",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r02_vec4_direct_32x8",
+        "hypothesis": "Vectorized float4 K-loop dot product, block=32x8",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r02_vec4_direct_32x8.cu",
+        "source_sha256": "5888df60e0e30d050bb1fc7bcd299f21ccbd662ec1ac3c20c255cf7a81af8bff",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r03_smem_tile_16x16_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=16, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r03_smem_tile_16x16_k32.cu",
+        "source_sha256": "bba5deb0a50c26a90d22ad7e0a1f90a206b555042c4c11d01c62d3c015a32ebf",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r04_smem_tile_16x32_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=32, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r04_smem_tile_16x32_k32.cu",
+        "source_sha256": "2298045588d60d54a6a0c4edf3b8a797e8117ba779390de59cc3e2cc5b42b81c",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r05_smem_tile_16x64_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=64, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r05_smem_tile_16x64_k32.cu",
+        "source_sha256": "254d2ba1fb4f7f7f768ce69aa7ba8083a68623fda0ae49eef30b3aba3ba20411",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r06_regtile_16x32_k32_t2x2",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x2 2D register tiling (BN=32, BK=32, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r06_regtile_16x32_k32_t2x2.cu",
+        "source_sha256": "a08139f9af02a171592b7aeea2572e0bcc84a5befc1ff095c774205296abf373",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r07_regtile_16x64_k32_t2x4",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=32, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r07_regtile_16x64_k32_t2x4.cu",
+        "source_sha256": "fc92d39cb424ec8d4ed100aef5ce5a59202caa4b1d92964f52ae530978e0c75f",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r08_regtile_16x64_k64_t2x4",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=64, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r08_regtile_16x64_k64_t2x4.cu",
+        "source_sha256": "345bf0960196c08c62ca9441319b8c950312a66495de1403a1972390072bb24c",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r09_regtile_16x32_k64_t4x2",
+        "hypothesis": "Vectorized float4 SMEM loads + 4x2 2D register tiling (BN=32, BK=64, block=16x4)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          4,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r09_regtile_16x32_k64_t4x2.cu",
+        "source_sha256": "2fc5c3d87ab0c0e35e88157e23a47d233659749c35483e8d86fc4b6973c82403",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r10_warp_stream_w4",
+        "hypothesis": "Memory-bound decode specialist: 4 warps/CTA, each warp streams 1 W row in coalesced float4 across M=16 rows",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r10_warp_stream_w4.cu",
+        "source_sha256": "2176928e9df0939a07b46b2fdecfd88fc0fb12e1679a3091b6186d35da895195",
+        "source_origin": "b842c3e"
+      },
+      {
+        "id": "r11_warp_stream_smem_a_w8",
+        "hypothesis": "Decode specialist: 8 warps/CTA cooperatively cache A[16][64] in SMEM (8x less A traffic) + coalesced W streaming",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "h200/llm_decode_proj_m16_n256_k512/r11_warp_stream_smem_a_w8.cu",
+        "source_sha256": "de2933d9eaf32db3c539639bfbc4d4a8e41bcaa1f489aef44aef8551c7109307",
+        "source_origin": "preregistered"
+      }
+    ]
+  },
+  "b300": {
+    "llm_fused_res_rmsnorm_d4096": [
+      {
+        "id": "r00_naive_1t_row",
+        "hypothesis": "Baseline: 1 thread per row doing two scalar global passes",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r00_naive_1t_row.cu",
+        "source_sha256": "f6d6cfed55df285c609d891aa5835f4c0d6c1ff0a505113e2163f018c8fc5dec",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_scalar_shfl_b32",
+        "hypothesis": "Block-parallel 32 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r01_scalar_shfl_b32.cu",
+        "source_sha256": "2fd63717bed6266632046307029f9d8d210eeb836fc367e595ced99e0c7c3fc5",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r02_scalar_shfl_b64",
+        "hypothesis": "Block-parallel 64 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r02_scalar_shfl_b64.cu",
+        "source_sha256": "70e92827ca0484b4d12ec21c0ae57502af0e2a1f248f2335f06a96e549cee703",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r03_scalar_shfl_b128",
+        "hypothesis": "Block-parallel 128 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r03_scalar_shfl_b128.cu",
+        "source_sha256": "b8ef1fcb8ebda65dfbc16b9efe50973691d4a00f972a28034cfa58160ab54398",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r04_scalar_shfl_b256",
+        "hypothesis": "Block-parallel 256 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r04_scalar_shfl_b256.cu",
+        "source_sha256": "5a7de9cfe77b8c7c739f70ed90ee9c6cd6a5865af10d0f798c3e4834f1f7ea2b",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r05_scalar_shfl_b512",
+        "hypothesis": "Block-parallel 512 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r05_scalar_shfl_b512.cu",
+        "source_sha256": "78abcca27035aee811d853adc77e508082b9c328f7bda4e027baf5ca392ef35f",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r06_vec2_shfl_b128",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 128 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r06_vec2_shfl_b128.cu",
+        "source_sha256": "82d2e829ea28299f16371f6cc471c3378cbe87fc7ea5a2adb9e5efe57c1200cb",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r07_vec2_shfl_b256",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 256 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r07_vec2_shfl_b256.cu",
+        "source_sha256": "5db0117748d562d61b1c13681c7a047aafc65057cbe8adb5e978fb709750258f",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r08_vec2_shfl_b512",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores, 512 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r08_vec2_shfl_b512.cu",
+        "source_sha256": "53f021149181f5ee8149ab0c460f3e042799c47b3dd147c309414782ce0c4e1a",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r09_vec4_2pass_b128",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 128 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r09_vec4_2pass_b128.cu",
+        "source_sha256": "403806f06525448401100552588b20f23c91c4278061a1730abed6dad49a3099",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r10_vec4_2pass_b256",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 256 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r10_vec4_2pass_b256.cu",
+        "source_sha256": "0551c28fbb870fefa738e0bae8575c2a2f2438c476d3c3f3a5a7c027fa4f064b",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r11_vec4_2pass_b512",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 512 threads/row",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r11_vec4_2pass_b512.cu",
+        "source_sha256": "25d31598a0922d0e61c849c193ca0ab07b89644058c7b14e84e56189d3b37ea2",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r12_vec4_1pass_b128",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=128, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r12_vec4_1pass_b128.cu",
+        "source_sha256": "2a887e365f356ce077a156de91f830df17810fadd1631b9deff7300af749ab58",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r13_vec4_1pass_b256",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r13_vec4_1pass_b256.cu",
+        "source_sha256": "26d20955a923b1093e8ecd63ce72509dd9498e0a9fddcffbc483874f2715654f",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r14_vec4_1pass_b512",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=512, fast_math=False",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r14_vec4_1pass_b512.cu",
+        "source_sha256": "dc7d1a31b1fee1fa0c85716e54c58653b219b02e14f44b8f0269efb77b38750c",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r15_vec4_1pass_b256_fast",
+        "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=True",
+        "entry": "fused_res_rmsnorm",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_res_rmsnorm_d4096/r15_vec4_1pass_b256_fast.cu",
+        "source_sha256": "26d20955a923b1093e8ecd63ce72509dd9498e0a9fddcffbc483874f2715654f",
+        "source_origin": "482aeec"
+      }
+    ],
+    "llm_fused_swiglu_d14336": [
+      {
+        "id": "r00_naive_scalar_b64",
+        "hypothesis": "Baseline: scalar 1-elem/thread with block=64 and standard expf()",
+        "entry": "fused_swiglu",
+        "grid": [
+          3584,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r00_naive_scalar_b64.cu",
+        "source_sha256": "d70558ade39025a4c5f5d066bf3aefbb6e02e5b183be0808c9dae2749c426ceb",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_scalar_b128",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          1792,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r01_scalar_b128.cu",
+        "source_sha256": "21f6938bc2f868b7fed4a18a6e8f104c858142f403f70e26f76c4a5bc942d192",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r02_scalar_b256",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r02_scalar_b256.cu",
+        "source_sha256": "f4b6c95f236a9000b59df59567c8dcd0ede313ce7a3e09b2dfb13c92ea8af833",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r03_scalar_b512",
+        "hypothesis": "Scalar 1-elem/thread, tuned block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r03_scalar_b512.cu",
+        "source_sha256": "c6a5fb73214f323e438909b94161922ca63f27c4441e6d5a7451ae1026a6ee52",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r04_vec2_fastexp_b128",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r04_vec2_fastexp_b128.cu",
+        "source_sha256": "73f63ae741bb73ba360eb62f2ac7cfe617a9a0448cbb34ff3e3b78e341cbd01e",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r05_vec2_fastexp_b256",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r05_vec2_fastexp_b256.cu",
+        "source_sha256": "8daa8d44d348223eba8ddf5a41c3fbfe3de979aa7b8c68fb63676fc75b30affe",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r06_vec2_fastexp_b512",
+        "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          224,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r06_vec2_fastexp_b512.cu",
+        "source_sha256": "f61fbad3ccc0917eb8543ceac6d662266ab71bdf46e1488fdb2406074741a2a9",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r07_vec4_fastexp_b128",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=128",
+        "entry": "fused_swiglu",
+        "grid": [
+          448,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r07_vec4_fastexp_b128.cu",
+        "source_sha256": "b871faa073487d620b1b814dd9a0e9dbb25aeb6a3b8383ae9513d0f754f0d7d6",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r08_vec4_fastexp_b256",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          224,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r08_vec4_fastexp_b256.cu",
+        "source_sha256": "24bb18cc370a59975db1a3f45d1556c4e604756452376c6977e92eb2c3f0873c",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r09_vec4_fastexp_b512",
+        "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=512",
+        "entry": "fused_swiglu",
+        "grid": [
+          112,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r09_vec4_fastexp_b512.cu",
+        "source_sha256": "03171a9ba7702e045b2f1aaa363cd5cacc2eb2d409267480d47b1fc971249278",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r10_vec4_ilp2_b256",
+        "hypothesis": "ILP 2x float4 (8 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          112,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r10_vec4_ilp2_b256.cu",
+        "source_sha256": "d32e7e17d19afc3595dafc96e5befe4db48c3bb77f320b0f73a793b65f6afb6e",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r11_vec4_ilp4_b256",
+        "hypothesis": "ILP 4x float4 (16 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+        "entry": "fused_swiglu",
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_fused_swiglu_d14336/r11_vec4_ilp4_b256.cu",
+        "source_sha256": "319b2274742dd74093fac0f1b09e650ca2c04495b15fc04f4770015ec649e3a4",
+        "source_origin": "preregistered"
+      }
+    ],
+    "llm_decode_proj_m16_n256_k512": [
+      {
+        "id": "r00_naive_scalar_gemm",
+        "hypothesis": "Baseline: 1 thread per (m, n) output doing naive scalar K loop",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r00_naive_scalar_gemm.cu",
+        "source_sha256": "db0a16bbe5a5307859cbcf38317f19c855622847e41fb3e97348023cb6b00fb2",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r01_vec4_direct_16x16",
+        "hypothesis": "Vectorized float4 K-loop dot product, block=16x16",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r01_vec4_direct_16x16.cu",
+        "source_sha256": "5888df60e0e30d050bb1fc7bcd299f21ccbd662ec1ac3c20c255cf7a81af8bff",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r02_vec4_direct_32x8",
+        "hypothesis": "Vectorized float4 K-loop dot product, block=32x8",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r02_vec4_direct_32x8.cu",
+        "source_sha256": "5888df60e0e30d050bb1fc7bcd299f21ccbd662ec1ac3c20c255cf7a81af8bff",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r03_smem_tile_16x16_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=16, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          16,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r03_smem_tile_16x16_k32.cu",
+        "source_sha256": "72d9cb123c3d35048b9a3afa070aa47261ff90f392039d83437f873d83563e90",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r04_smem_tile_16x32_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=32, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r04_smem_tile_16x32_k32.cu",
+        "source_sha256": "9645a2468eea0a489067e13f4d467cd2edf31397e9713870718dcf620a224421",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r05_smem_tile_16x64_k32",
+        "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=64, BK=32) sharing A across N outputs",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r05_smem_tile_16x64_k32.cu",
+        "source_sha256": "42ba01b999f8d4a01536c35a464ae9b697f77049655ee8e72da10759e06b737c",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r06_regtile_16x32_k32_t2x2",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x2 2D register tiling (BN=32, BK=32, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r06_regtile_16x32_k32_t2x2.cu",
+        "source_sha256": "a08139f9af02a171592b7aeea2572e0bcc84a5befc1ff095c774205296abf373",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r07_regtile_16x64_k32_t2x4",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=32, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r07_regtile_16x64_k32_t2x4.cu",
+        "source_sha256": "fc92d39cb424ec8d4ed100aef5ce5a59202caa4b1d92964f52ae530978e0c75f",
+        "source_origin": "preregistered"
+      },
+      {
+        "id": "r08_regtile_16x64_k64_t2x4",
+        "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=64, block=16x8)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          8,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r08_regtile_16x64_k64_t2x4.cu",
+        "source_sha256": "345bf0960196c08c62ca9441319b8c950312a66495de1403a1972390072bb24c",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r09_regtile_16x32_k64_t4x2",
+        "hypothesis": "Vectorized float4 SMEM loads + 4x2 2D register tiling (BN=32, BK=64, block=16x4)",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          8,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          4,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r09_regtile_16x32_k64_t4x2.cu",
+        "source_sha256": "2fc5c3d87ab0c0e35e88157e23a47d233659749c35483e8d86fc4b6973c82403",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r10_warp_stream_w4",
+        "hypothesis": "Memory-bound decode specialist: 4 warps/CTA, each warp streams 1 W row in coalesced float4 across M=16 rows",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r10_warp_stream_w4.cu",
+        "source_sha256": "2176928e9df0939a07b46b2fdecfd88fc0fb12e1679a3091b6186d35da895195",
+        "source_origin": "482aeec"
+      },
+      {
+        "id": "r11_warp_stream_smem_a_w8",
+        "hypothesis": "Decode specialist: 8 warps/CTA cooperatively cache A[16][64] in SMEM (8x less A traffic) + coalesced W streaming",
+        "entry": "proj_gemm_nt",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0,
+        "flags": [
+          "-O3",
+          "--use_fast_math"
+        ],
+        "source_file": "b300/llm_decode_proj_m16_n256_k512/r11_warp_stream_smem_a_w8.cu",
+        "source_sha256": "de2933d9eaf32db3c539639bfbc4d4a8e41bcaa1f489aef44aef8551c7109307",
+        "source_origin": "preregistered"
+      }
+    ]
+  }
+}

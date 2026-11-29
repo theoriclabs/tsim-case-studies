@@ -1,0 +1,19 @@
+{
+  "reason": "checkpoint_storage_limit",
+  "result": {
+    "attempts": 20,
+    "budget": {
+      "phase_liability_usd": "1.36342881360900704",
+      "phase_metered_usd": "1.36342881360900704",
+      "stage_liability_usd": "0",
+      "stage_metered_usd": "0",
+      "unsettled": 0
+    },
+    "reason": "RequestFailedError",
+    "step": 20,
+    "wall_s": 6662.114609956741
+  },
+  "result_sha256": "5de96e30461257ab493476c306224d31c7e1f5f9f793d048e36cec10054e998f",
+  "state_path": "[private checkpoint omitted]",
+  "state_verified_in_tinker": true
+}

@@ -1,0 +1,1462 @@
+{
+  "timestamp_utc": "2026-11-25T19:46:27Z",
+  "target": "nvidia/h200_sxm",
+  "tasks": [
+    {
+      "task": "llm_fused_res_rmsnorm_d4096",
+      "total_rounds": 16,
+      "verified_ok": 16,
+      "baseline_id": "r00_naive_1t_row",
+      "baseline_us": 455.698616,
+      "winner_id": "r14_vec4_1pass_b512",
+      "winner_us": 2.512253,
+      "predicted_speedup": 181.39,
+      "rounds": [
+        {
+          "round": 0,
+          "id": "r00_naive_1t_row",
+          "hypothesis": "Baseline: 1 thread per row doing two scalar global passes",
+          "status": "ok",
+          "blob_ref": "sha256:000b0bb56d1a44b398b0a4a1a5f2b7c0500714d5b8f3358e3078b0c506222b83",
+          "cubin_sha256": "000b0bb56d1a44b398b0a4a1a5f2b7c0500714d5b8f3358e3078b0c506222b83",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 30,
+          "compile_ms": 374.46,
+          "cycles": 901418,
+          "latency_us": 455.698616,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 13.755823,
+            "icache_miss": 0.033837,
+            "long_scoreboard": 85.960916,
+            "math_pipe": 0.249425
+          },
+          "wall_ms": 45891.6,
+          "accepted": true,
+          "speedup_vs_r00": 1.0
+        },
+        {
+          "round": 1,
+          "id": "r01_scalar_shfl_b32",
+          "hypothesis": "Block-parallel 32 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+          "status": "ok",
+          "blob_ref": "sha256:6c74400ec8db9e352a1c4982261587119692e2382bf0ac3d967f52b59bd5bacc",
+          "cubin_sha256": "6c74400ec8db9e352a1c4982261587119692e2382bf0ac3d967f52b59bd5bacc",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 206.78,
+          "cycles": 56329,
+          "latency_us": 28.88599,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 0.048323,
+            "fixed_stall": 7.976991,
+            "icache_miss": 1.0408,
+            "long_scoreboard": 90.64209,
+            "math_pipe": 0.291796
+          },
+          "wall_ms": 3462.6,
+          "accepted": true,
+          "speedup_vs_r00": 15.776
+        },
+        {
+          "round": 2,
+          "id": "r02_scalar_shfl_b64",
+          "hypothesis": "Block-parallel 64 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+          "status": "ok",
+          "blob_ref": "sha256:13aa1d81f014570e677104546d336cf362d98039df069d4aac2ac09ef23d6205",
+          "cubin_sha256": "13aa1d81f014570e677104546d336cf362d98039df069d4aac2ac09ef23d6205",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            64,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 241.78,
+          "cycles": 29863,
+          "latency_us": 15.519323,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 1.257851,
+            "fixed_stall": 8.132327,
+            "icache_miss": 1.477755,
+            "long_scoreboard": 88.791435,
+            "math_pipe": 0.340631
+          },
+          "wall_ms": 3540.8,
+          "accepted": true,
+          "speedup_vs_r00": 29.363
+        },
+        {
+          "round": 3,
+          "id": "r03_scalar_shfl_b128",
+          "hypothesis": "Block-parallel 128 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+          "status": "ok",
+          "blob_ref": "sha256:5e4a5070d2b2f03f5499d1948eb3a79348965b34395b280d7171225cd99b26c5",
+          "cubin_sha256": "5e4a5070d2b2f03f5499d1948eb3a79348965b34395b280d7171225cd99b26c5",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 221.93,
+          "cycles": 16484,
+          "latency_us": 8.762253,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 3.559138,
+            "fixed_stall": 8.432535,
+            "icache_miss": 2.242576,
+            "long_scoreboard": 85.218473,
+            "math_pipe": 0.547279
+          },
+          "wall_ms": 3690.4,
+          "accepted": true,
+          "speedup_vs_r00": 52.007
+        },
+        {
+          "round": 4,
+          "id": "r04_scalar_shfl_b256",
+          "hypothesis": "Block-parallel 256 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+          "status": "ok",
+          "blob_ref": "sha256:960756529ab3eeb0d1d04080ea8ccc676660c2507dd8b599abdb798c6ccea6bd",
+          "cubin_sha256": "960756529ab3eeb0d1d04080ea8ccc676660c2507dd8b599abdb798c6ccea6bd",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 267,
+          "cycles": 9973,
+          "latency_us": 5.473869,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 6.859622,
+            "fixed_stall": 8.733858,
+            "icache_miss": 3.361693,
+            "long_scoreboard": 77.673128,
+            "math_pipe": 2.418552,
+            "not_selected": 0.953147
+          },
+          "wall_ms": 4370.1,
+          "accepted": true,
+          "speedup_vs_r00": 83.25
+        },
+        {
+          "round": 5,
+          "id": "r05_scalar_shfl_b512",
+          "hypothesis": "Block-parallel 512 threads/row with warp-shuffle reduction, scalar 32-bit loads",
+          "status": "ok",
+          "blob_ref": "sha256:c9b59ca1e3d71bdb7d7007c6981a8b27171fa0e4989e2cc6fdd7a94ecc91ae08",
+          "cubin_sha256": "c9b59ca1e3d71bdb7d7007c6981a8b27171fa0e4989e2cc6fdd7a94ecc91ae08",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 247.06,
+          "cycles": 6866,
+          "latency_us": 3.904677,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 11.314024,
+            "fixed_stall": 8.979241,
+            "icache_miss": 4.689763,
+            "long_scoreboard": 67.177598,
+            "math_pipe": 4.801466,
+            "not_selected": 3.037909
+          },
+          "wall_ms": 5621.6,
+          "accepted": true,
+          "speedup_vs_r00": 116.706
+        },
+        {
+          "round": 6,
+          "id": "r06_vec2_shfl_b128",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores, 128 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:fd766b8204fc6d28927a21d4a6e98b600d7884aabd9e170723450f26609af94d",
+          "cubin_sha256": "fd766b8204fc6d28927a21d4a6e98b600d7884aabd9e170723450f26609af94d",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 238.98,
+          "cycles": 12603,
+          "latency_us": 6.802152,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 4.06976,
+            "fixed_stall": 6.4548,
+            "icache_miss": 5.170251,
+            "long_scoreboard": 82.986297,
+            "math_pipe": 1.318892
+          },
+          "wall_ms": 3166.7,
+          "accepted": false,
+          "speedup_vs_r00": 66.993
+        },
+        {
+          "round": 7,
+          "id": "r07_vec2_shfl_b256",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores, 256 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:4de03b7402e28da6d90d71f7ff52d0523cec7ba03da572d1a63ad2762194dbf9",
+          "cubin_sha256": "4de03b7402e28da6d90d71f7ff52d0523cec7ba03da572d1a63ad2762194dbf9",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 248.62,
+          "cycles": 7724,
+          "latency_us": 4.33801,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 9.043408,
+            "fixed_stall": 7.762316,
+            "icache_miss": 9.413844,
+            "long_scoreboard": 67.987546,
+            "math_pipe": 4.71223,
+            "not_selected": 1.080655
+          },
+          "wall_ms": 3744.5,
+          "accepted": false,
+          "speedup_vs_r00": 105.048
+        },
+        {
+          "round": 8,
+          "id": "r08_vec2_shfl_b512",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores, 512 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:c71a112c34a6825cecfcdc13815dabbc386c1a3c569ac1717b83471af2aceba4",
+          "cubin_sha256": "c71a112c34a6825cecfcdc13815dabbc386c1a3c569ac1717b83471af2aceba4",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 263.33,
+          "cycles": 5530,
+          "latency_us": 3.229929,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 17.859357,
+            "fixed_stall": 8.93389,
+            "icache_miss": 13.295182,
+            "long_scoreboard": 47.41743,
+            "math_pipe": 8.914471,
+            "not_selected": 3.57967
+          },
+          "wall_ms": 5542.0,
+          "accepted": true,
+          "speedup_vs_r00": 141.086
+        },
+        {
+          "round": 9,
+          "id": "r09_vec4_2pass_b128",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 128 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:15a257cc265d1993e63e07a3c05b17995fd186aa34b4eb03c3f6e01e6b149bf3",
+          "cubin_sha256": "15a257cc265d1993e63e07a3c05b17995fd186aa34b4eb03c3f6e01e6b149bf3",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 36,
+          "compile_ms": 230.77,
+          "cycles": 10955,
+          "latency_us": 5.969828,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 4.902245,
+            "fixed_stall": 5.304221,
+            "icache_miss": 3.770832,
+            "long_scoreboard": 84.80598,
+            "math_pipe": 1.216722
+          },
+          "wall_ms": 2583.2,
+          "accepted": false,
+          "speedup_vs_r00": 76.334
+        },
+        {
+          "round": 10,
+          "id": "r10_vec4_2pass_b256",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 256 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:d9a2d5352c98c7781931f690198bc1873c90573912ac2e685bfce8f8c048cceb",
+          "cubin_sha256": "d9a2d5352c98c7781931f690198bc1873c90573912ac2e685bfce8f8c048cceb",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 36,
+          "compile_ms": 246.49,
+          "cycles": 6563,
+          "latency_us": 3.751646,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 10.439131,
+            "fixed_stall": 6.607579,
+            "icache_miss": 5.450933,
+            "long_scoreboard": 72.673721,
+            "math_pipe": 4.036504,
+            "not_selected": 0.792133
+          },
+          "wall_ms": 2766.7,
+          "accepted": false,
+          "speedup_vs_r00": 121.466
+        },
+        {
+          "round": 11,
+          "id": "r11_vec4_2pass_b512",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 two-pass, 512 threads/row",
+          "status": "ok",
+          "blob_ref": "sha256:32b2a844b092e09de3b4fb068b682e8843eaca0119483f13cfb4b8d637dc2840",
+          "cubin_sha256": "32b2a844b092e09de3b4fb068b682e8843eaca0119483f13cfb4b8d637dc2840",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 36,
+          "compile_ms": 244.41,
+          "cycles": 5247,
+          "latency_us": 3.087,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 15.084154,
+            "fixed_stall": 7.888621,
+            "icache_miss": 6.116169,
+            "long_scoreboard": 61.012115,
+            "math_pipe": 5.650791,
+            "not_selected": 4.248151
+          },
+          "wall_ms": 4229.2,
+          "accepted": true,
+          "speedup_vs_r00": 147.619
+        },
+        {
+          "round": 12,
+          "id": "r12_vec4_1pass_b128",
+          "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=128, fast_math=False",
+          "status": "ok",
+          "blob_ref": "sha256:ccd6cbf3a246c2b860d3216806595af9199d36879af6033d6b48921be5c41e99",
+          "cubin_sha256": "ccd6cbf3a246c2b860d3216806595af9199d36879af6033d6b48921be5c41e99",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 56,
+          "compile_ms": 242.95,
+          "cycles": 10825,
+          "latency_us": 5.904172,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 5.238353,
+            "fixed_stall": 5.634009,
+            "icache_miss": 3.413524,
+            "long_scoreboard": 84.123171,
+            "math_pipe": 1.590944
+          },
+          "wall_ms": 2513.7,
+          "accepted": false,
+          "speedup_vs_r00": 77.182
+        },
+        {
+          "round": 13,
+          "id": "r13_vec4_1pass_b256",
+          "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=False",
+          "status": "ok",
+          "blob_ref": "sha256:ff9761668cfebe928d4f44a39f0c34a1173e20bc4158ba49642716c00426c4b9",
+          "cubin_sha256": "ff9761668cfebe928d4f44a39f0c34a1173e20bc4158ba49642716c00426c4b9",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 40,
+          "compile_ms": 226.56,
+          "cycles": 7159,
+          "latency_us": 4.052657,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 10.64383,
+            "fixed_stall": 4.699292,
+            "icache_miss": 4.804326,
+            "long_scoreboard": 77.795983,
+            "math_pipe": 1.712406,
+            "not_selected": 0.344163
+          },
+          "wall_ms": 2508.2,
+          "accepted": false,
+          "speedup_vs_r00": 112.444
+        },
+        {
+          "round": 14,
+          "id": "r14_vec4_1pass_b512",
+          "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=512, fast_math=False",
+          "status": "ok",
+          "blob_ref": "sha256:8b2a04d41e0d42f2f957cf8663ee189d6ad2f11dd43df4d7a11538ac04702626",
+          "cubin_sha256": "8b2a04d41e0d42f2f957cf8663ee189d6ad2f11dd43df4d7a11538ac04702626",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 32,
+          "compile_ms": 256.23,
+          "cycles": 4109,
+          "latency_us": 2.512253,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 14.596166,
+            "fixed_stall": 5.515449,
+            "icache_miss": 7.301776,
+            "long_scoreboard": 63.344433,
+            "math_pipe": 7.194256,
+            "not_selected": 2.04792
+          },
+          "wall_ms": 2969.5,
+          "accepted": true,
+          "speedup_vs_r00": 181.39
+        },
+        {
+          "round": 15,
+          "id": "r15_vec4_1pass_b256_fast",
+          "hypothesis": "Single-pass float4 register-cached residual+RMSNorm (cuts HBM reads by 40%), block=256, fast_math=True",
+          "status": "ok",
+          "blob_ref": "sha256:c931a562fbd8c6b29bbd811fb6f4081cbbfbc3c32ddd4642b0cc92f455aa7b29",
+          "cubin_sha256": "c931a562fbd8c6b29bbd811fb6f4081cbbfbc3c32ddd4642b0cc92f455aa7b29",
+          "entry": "fused_res_rmsnorm",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 40,
+          "compile_ms": 207.2,
+          "cycles": 6983,
+          "latency_us": 3.963768,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 7.691766,
+            "fixed_stall": 4.748281,
+            "icache_miss": 4.565608,
+            "long_scoreboard": 80.792289,
+            "math_pipe": 1.829434,
+            "not_selected": 0.372621
+          },
+          "wall_ms": 2176.0,
+          "accepted": false,
+          "speedup_vs_r00": 114.966
+        }
+      ]
+    },
+    {
+      "task": "llm_fused_swiglu_d14336",
+      "total_rounds": 12,
+      "verified_ok": 12,
+      "baseline_id": "r00_naive_scalar_b64",
+      "baseline_us": 1.641545,
+      "winner_id": "r08_vec4_fastexp_b256",
+      "winner_us": 1.455687,
+      "predicted_speedup": 1.128,
+      "rounds": [
+        {
+          "round": 0,
+          "id": "r00_naive_scalar_b64",
+          "hypothesis": "Baseline: scalar 1-elem/thread with block=64 and standard expf()",
+          "status": "ok",
+          "blob_ref": "sha256:9aac1a83f4498d7bebbf9f71705f9472a5931a1b7bed4404166d992bbcfc8fad",
+          "cubin_sha256": "9aac1a83f4498d7bebbf9f71705f9472a5931a1b7bed4404166d992bbcfc8fad",
+          "entry": "fused_swiglu",
+          "grid": [
+            3584,
+            1,
+            1
+          ],
+          "block": [
+            64,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 18,
+          "compile_ms": 198.8,
+          "cycles": 2385,
+          "latency_us": 1.641545,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 4.557671,
+            "icache_miss": 13.576041,
+            "long_scoreboard": 74.232957,
+            "math_pipe": 2.44282,
+            "not_selected": 5.19051
+          },
+          "wall_ms": 23855.4,
+          "accepted": true,
+          "speedup_vs_r00": 1.0
+        },
+        {
+          "round": 1,
+          "id": "r01_scalar_b128",
+          "hypothesis": "Scalar 1-elem/thread, tuned block=128",
+          "status": "ok",
+          "blob_ref": "sha256:2ae5c1f14c0625e1ad460b769498179cf4e94ff19770802067cad9bd07336cfc",
+          "cubin_sha256": "2ae5c1f14c0625e1ad460b769498179cf4e94ff19770802067cad9bd07336cfc",
+          "entry": "fused_swiglu",
+          "grid": [
+            1792,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 18,
+          "compile_ms": 187.69,
+          "cycles": 2415,
+          "latency_us": 1.656697,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 3.976726,
+            "icache_miss": 13.41546,
+            "long_scoreboard": 74.0151,
+            "math_pipe": 3.808237,
+            "not_selected": 4.784478
+          },
+          "wall_ms": 23556.1,
+          "accepted": false,
+          "speedup_vs_r00": 0.991
+        },
+        {
+          "round": 2,
+          "id": "r02_scalar_b256",
+          "hypothesis": "Scalar 1-elem/thread, tuned block=256",
+          "status": "ok",
+          "blob_ref": "sha256:934d1da0d058468b2151f747503e915f2d0db6c2d5c76a2e641325eb24df7b8c",
+          "cubin_sha256": "934d1da0d058468b2151f747503e915f2d0db6c2d5c76a2e641325eb24df7b8c",
+          "entry": "fused_swiglu",
+          "grid": [
+            896,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 18,
+          "compile_ms": 182.66,
+          "cycles": 2407,
+          "latency_us": 1.652657,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 3.984777,
+            "icache_miss": 13.442622,
+            "long_scoreboard": 73.926395,
+            "math_pipe": 3.824654,
+            "not_selected": 4.821552
+          },
+          "wall_ms": 23066.1,
+          "accepted": false,
+          "speedup_vs_r00": 0.993
+        },
+        {
+          "round": 3,
+          "id": "r03_scalar_b512",
+          "hypothesis": "Scalar 1-elem/thread, tuned block=512",
+          "status": "ok",
+          "blob_ref": "sha256:e01c6f8048552ebf3f2b422a812d5a168189bb6df087f53790714cde5319d2ab",
+          "cubin_sha256": "e01c6f8048552ebf3f2b422a812d5a168189bb6df087f53790714cde5319d2ab",
+          "entry": "fused_swiglu",
+          "grid": [
+            448,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 18,
+          "compile_ms": 210.36,
+          "cycles": 2437,
+          "latency_us": 1.667808,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 3.971902,
+            "icache_miss": 13.399186,
+            "long_scoreboard": 73.745622,
+            "math_pipe": 3.922565,
+            "not_selected": 4.960725
+          },
+          "wall_ms": 23512.8,
+          "accepted": false,
+          "speedup_vs_r00": 0.984
+        },
+        {
+          "round": 4,
+          "id": "r04_vec2_fastexp_b128",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=128",
+          "status": "ok",
+          "blob_ref": "sha256:fe2e2eb23a348fe97f0f923b6ddfa25f8cff2f8bedb840389bea5fd2537ce4b0",
+          "cubin_sha256": "fe2e2eb23a348fe97f0f923b6ddfa25f8cff2f8bedb840389bea5fd2537ce4b0",
+          "entry": "fused_swiglu",
+          "grid": [
+            896,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 15,
+          "compile_ms": 176.75,
+          "cycles": 2021,
+          "latency_us": 1.457707,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 4.472945,
+            "icache_miss": 17.891779,
+            "long_scoreboard": 72.266441,
+            "math_pipe": 1.803245,
+            "not_selected": 3.56559
+          },
+          "wall_ms": 8847.4,
+          "accepted": true,
+          "speedup_vs_r00": 1.126
+        },
+        {
+          "round": 5,
+          "id": "r05_vec2_fastexp_b256",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=256",
+          "status": "ok",
+          "blob_ref": "sha256:25d0f7c42e20ea1030739292d219a3a917af9bd75d3a0a9e3fc40538cff4988c",
+          "cubin_sha256": "25d0f7c42e20ea1030739292d219a3a917af9bd75d3a0a9e3fc40538cff4988c",
+          "entry": "fused_swiglu",
+          "grid": [
+            448,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 15,
+          "compile_ms": 181.79,
+          "cycles": 2037,
+          "latency_us": 1.465788,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 4.461471,
+            "icache_miss": 17.845885,
+            "long_scoreboard": 72.163641,
+            "math_pipe": 1.899771,
+            "not_selected": 3.629231
+          },
+          "wall_ms": 8654.2,
+          "accepted": false,
+          "speedup_vs_r00": 1.12
+        },
+        {
+          "round": 6,
+          "id": "r06_vec2_fastexp_b512",
+          "hypothesis": "Vectorized float2 (64-bit) loads/stores + SFU __expf, block=512",
+          "status": "ok",
+          "blob_ref": "sha256:4b3f9d1d0aec576c686c6597d75064b8d213d0b8c65e1b90951ea9abea9bb424",
+          "cubin_sha256": "4b3f9d1d0aec576c686c6597d75064b8d213d0b8c65e1b90951ea9abea9bb424",
+          "entry": "fused_swiglu",
+          "grid": [
+            224,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 15,
+          "compile_ms": 201.21,
+          "cycles": 2018,
+          "latency_us": 1.456192,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 4.478701,
+            "icache_miss": 17.914805,
+            "long_scoreboard": 71.555874,
+            "math_pipe": 2.076862,
+            "not_selected": 3.973758
+          },
+          "wall_ms": 8685.0,
+          "accepted": true,
+          "speedup_vs_r00": 1.127
+        },
+        {
+          "round": 7,
+          "id": "r07_vec4_fastexp_b128",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=128",
+          "status": "ok",
+          "blob_ref": "sha256:1e069750c6b56013095742537e9abd559a1bae0873a2f9c3c9393da54abc23ff",
+          "cubin_sha256": "1e069750c6b56013095742537e9abd559a1bae0873a2f9c3c9393da54abc23ff",
+          "entry": "fused_swiglu",
+          "grid": [
+            448,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 24,
+          "compile_ms": 194.01,
+          "cycles": 2041,
+          "latency_us": 1.467808,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 5.508109,
+            "icache_miss": 16.234426,
+            "long_scoreboard": 73.81089,
+            "math_pipe": 3.100382,
+            "not_selected": 1.346193
+          },
+          "wall_ms": 7178.9,
+          "accepted": false,
+          "speedup_vs_r00": 1.118
+        },
+        {
+          "round": 8,
+          "id": "r08_vec4_fastexp_b256",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=256",
+          "status": "ok",
+          "blob_ref": "sha256:227526c56706a0ffa3a608a04a17dc8851a40b4b0bf785cf1328514cb5e53ca6",
+          "cubin_sha256": "227526c56706a0ffa3a608a04a17dc8851a40b4b0bf785cf1328514cb5e53ca6",
+          "entry": "fused_swiglu",
+          "grid": [
+            224,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 24,
+          "compile_ms": 209.32,
+          "cycles": 2017,
+          "latency_us": 1.455687,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 5.658549,
+            "icache_miss": 16.677829,
+            "long_scoreboard": 72.714851,
+            "math_pipe": 3.43834,
+            "not_selected": 1.510431
+          },
+          "wall_ms": 7624.7,
+          "accepted": true,
+          "speedup_vs_r00": 1.128
+        },
+        {
+          "round": 9,
+          "id": "r09_vec4_fastexp_b512",
+          "hypothesis": "Vectorized float4 (128-bit) LDG.E.128/STG.E.128 + __expf, block=512",
+          "status": "ok",
+          "blob_ref": "sha256:2e2e3aa1c544d77e6b936a00de084dec1a1676bd9a81034f42c72b9ebace99c9",
+          "cubin_sha256": "2e2e3aa1c544d77e6b936a00de084dec1a1676bd9a81034f42c72b9ebace99c9",
+          "entry": "fused_swiglu",
+          "grid": [
+            112,
+            1,
+            1
+          ],
+          "block": [
+            512,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 24,
+          "compile_ms": 191.33,
+          "cycles": 2043,
+          "latency_us": 1.468818,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 5.514452,
+            "icache_miss": 16.253121,
+            "long_scoreboard": 73.019321,
+            "math_pipe": 3.559387,
+            "not_selected": 1.65372
+          },
+          "wall_ms": 7556.4,
+          "accepted": false,
+          "speedup_vs_r00": 1.118
+        },
+        {
+          "round": 10,
+          "id": "r10_vec4_ilp2_b256",
+          "hypothesis": "ILP 2x float4 (8 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+          "status": "ok",
+          "blob_ref": "sha256:2df5d9bf8710a928c16f1a2381b2c48d5972ac43221cd5afbca77b36b7ab7bdf",
+          "cubin_sha256": "2df5d9bf8710a928c16f1a2381b2c48d5972ac43221cd5afbca77b36b7ab7bdf",
+          "entry": "fused_swiglu",
+          "grid": [
+            112,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 26,
+          "compile_ms": 219.06,
+          "cycles": 2787,
+          "latency_us": 1.844576,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 18.270913,
+            "icache_miss": 12.037308,
+            "long_scoreboard": 65.630387,
+            "math_pipe": 3.055196,
+            "not_selected": 1.006196
+          },
+          "wall_ms": 7809.7,
+          "accepted": false,
+          "speedup_vs_r00": 0.89
+        },
+        {
+          "round": 11,
+          "id": "r11_vec4_ilp4_b256",
+          "hypothesis": "ILP 4x float4 (16 elems/thread) hiding MUFU.EX2 & HBM latency, block=256",
+          "status": "ok",
+          "blob_ref": "sha256:38085ce19aa5ad26e186a78b95c9beaaf59fc519214c32772119e20ff6a4e9f3",
+          "cubin_sha256": "38085ce19aa5ad26e186a78b95c9beaaf59fc519214c32772119e20ff6a4e9f3",
+          "entry": "fused_swiglu",
+          "grid": [
+            56,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 42,
+          "compile_ms": 208.9,
+          "cycles": 3766,
+          "latency_us": 2.33902,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 26.886679,
+            "icache_miss": 8.763993,
+            "long_scoreboard": 57.04204,
+            "math_pipe": 5.388836,
+            "not_selected": 1.918451
+          },
+          "wall_ms": 7481.5,
+          "accepted": false,
+          "speedup_vs_r00": 0.702
+        }
+      ]
+    },
+    {
+      "task": "llm_decode_proj_m16_n256_k512",
+      "total_rounds": 12,
+      "verified_ok": 12,
+      "baseline_id": "r00_naive_scalar_gemm",
+      "baseline_us": 38.263768,
+      "winner_id": "r11_warp_stream_smem_a_w8",
+      "winner_us": 9.575889,
+      "predicted_speedup": 3.996,
+      "rounds": [
+        {
+          "round": 0,
+          "id": "r00_naive_scalar_gemm",
+          "hypothesis": "Baseline: 1 thread per (m, n) output doing naive scalar K loop",
+          "status": "ok",
+          "blob_ref": "sha256:268e96e9a4b663bf916be365fbe4765670562d4984001385d432c3b3475bf6d1",
+          "cubin_sha256": "268e96e9a4b663bf916be365fbe4765670562d4984001385d432c3b3475bf6d1",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            16,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 30,
+          "compile_ms": 201.41,
+          "cycles": 74897,
+          "latency_us": 38.263768,
+          "bottleneck": "compute_alu",
+          "stall_breakdown_pct": {
+            "fixed_stall": 8.584672,
+            "icache_miss": 0.392634,
+            "long_scoreboard": 19.544531,
+            "math_pipe": 70.470514,
+            "not_selected": 1.007649
+          },
+          "wall_ms": 13740.1,
+          "accepted": true,
+          "speedup_vs_r00": 1.0
+        },
+        {
+          "round": 1,
+          "id": "r01_vec4_direct_16x16",
+          "hypothesis": "Vectorized float4 K-loop dot product, block=16x16",
+          "status": "ok",
+          "blob_ref": "sha256:5acfe3f0887e1da8769a05c97bf9fbbf6f249cbe701aa97c8c3b0bd3262d0f6e",
+          "cubin_sha256": "5acfe3f0887e1da8769a05c97bf9fbbf6f249cbe701aa97c8c3b0bd3262d0f6e",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            16,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 38,
+          "compile_ms": 216.51,
+          "cycles": 48144,
+          "latency_us": 24.752152,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 3.816981,
+            "icache_miss": 0.604157,
+            "long_scoreboard": 70.77646,
+            "math_pipe": 24.214562,
+            "not_selected": 0.58784
+          },
+          "wall_ms": 8087.7,
+          "accepted": true,
+          "speedup_vs_r00": 1.546
+        },
+        {
+          "round": 2,
+          "id": "r02_vec4_direct_32x8",
+          "hypothesis": "Vectorized float4 K-loop dot product, block=32x8",
+          "status": "ok",
+          "blob_ref": "sha256:5acfe3f0887e1da8769a05c97bf9fbbf6f249cbe701aa97c8c3b0bd3262d0f6e",
+          "cubin_sha256": "5acfe3f0887e1da8769a05c97bf9fbbf6f249cbe701aa97c8c3b0bd3262d0f6e",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            8,
+            2,
+            1
+          ],
+          "block": [
+            32,
+            8,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 38,
+          "compile_ms": 216.51,
+          "cycles": 48350,
+          "latency_us": 24.856192,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 3.779557,
+            "icache_miss": 0.598234,
+            "long_scoreboard": 61.892773,
+            "math_pipe": 33.423558,
+            "not_selected": 0.305877
+          },
+          "wall_ms": 8604.8,
+          "accepted": false,
+          "speedup_vs_r00": 1.539
+        },
+        {
+          "round": 3,
+          "id": "r03_smem_tile_16x16_k32",
+          "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=16, BK=32) sharing A across N outputs",
+          "status": "ok",
+          "blob_ref": "sha256:70ea492394c6a65ac1bfe9d9e2ec6721c3abc5182db4e04b4fdff8d9f5faa57e",
+          "cubin_sha256": "70ea492394c6a65ac1bfe9d9e2ec6721c3abc5182db4e04b4fdff8d9f5faa57e",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            16,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            16,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 58,
+          "compile_ms": 440.47,
+          "cycles": 95797,
+          "latency_us": 48.819323,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 1.308149,
+            "fixed_stall": 22.280803,
+            "icache_miss": 11.222026,
+            "long_scoreboard": 60.820037,
+            "math_pipe": 3.211909,
+            "not_selected": 1.157076
+          },
+          "wall_ms": 55425.7,
+          "accepted": false,
+          "speedup_vs_r00": 0.784
+        },
+        {
+          "round": 4,
+          "id": "r04_smem_tile_16x32_k32",
+          "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=32, BK=32) sharing A across N outputs",
+          "status": "ok",
+          "blob_ref": "sha256:1e8501e870e0570e621fe1076b2754fd9f3d6a78566cfab18b3a796611c37e43",
+          "cubin_sha256": "1e8501e870e0570e621fe1076b2754fd9f3d6a78566cfab18b3a796611c37e43",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            8,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            16,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 56,
+          "compile_ms": 379.26,
+          "cycles": 95140,
+          "latency_us": 48.487505,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 4.655487,
+            "fixed_stall": 24.748127,
+            "icache_miss": 9.739093,
+            "long_scoreboard": 49.01859,
+            "math_pipe": 5.801301,
+            "not_selected": 6.037402
+          },
+          "wall_ms": 62090.1,
+          "accepted": false,
+          "speedup_vs_r00": 0.789
+        },
+        {
+          "round": 5,
+          "id": "r05_smem_tile_16x64_k32",
+          "hypothesis": "Shared-memory tiled GEMM (BM=16, BN=64, BK=32) sharing A across N outputs",
+          "status": "ok",
+          "blob_ref": "sha256:6a0b680bf6acc7e99964387743701fdb66f84f55805a6d2fb2ee13e9c996fe55",
+          "cubin_sha256": "6a0b680bf6acc7e99964387743701fdb66f84f55805a6d2fb2ee13e9c996fe55",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "block": [
+            32,
+            16,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 56,
+          "compile_ms": 461.39,
+          "cycles": 136972,
+          "latency_us": 69.614778,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 8.92398,
+            "fixed_stall": 29.049205,
+            "icache_miss": 4.194906,
+            "long_scoreboard": 42.315624,
+            "math_pipe": 8.43723,
+            "not_selected": 7.079054
+          },
+          "wall_ms": 53420.2,
+          "accepted": false,
+          "speedup_vs_r00": 0.55
+        },
+        {
+          "round": 6,
+          "id": "r06_regtile_16x32_k32_t2x2",
+          "hypothesis": "Vectorized float4 SMEM loads + 2x2 2D register tiling (BN=32, BK=32, block=16x8)",
+          "status": "ok",
+          "blob_ref": "sha256:0be98b210addbe1424f80c9ae3cc5d3b8b44ccc82a22f1a50cdac5645af9bde0",
+          "cubin_sha256": "0be98b210addbe1424f80c9ae3cc5d3b8b44ccc82a22f1a50cdac5645af9bde0",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            8,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            8,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 40,
+          "compile_ms": 310.2,
+          "cycles": 58240,
+          "latency_us": 29.851141,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 2.221855,
+            "fixed_stall": 17.09533,
+            "icache_miss": 1.577081,
+            "long_scoreboard": 70.151218,
+            "math_pipe": 8.954516
+          },
+          "wall_ms": 5765.9,
+          "accepted": false,
+          "speedup_vs_r00": 1.282
+        },
+        {
+          "round": 7,
+          "id": "r07_regtile_16x64_k32_t2x4",
+          "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=32, block=16x8)",
+          "status": "ok",
+          "blob_ref": "sha256:040601da31ccf0726ec35bdc462f09097901082ac8ede1cac34b34af7dde2e00",
+          "cubin_sha256": "040601da31ccf0726ec35bdc462f09097901082ac8ede1cac34b34af7dde2e00",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            8,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 64,
+          "compile_ms": 321.36,
+          "cycles": 73196,
+          "latency_us": 37.404677,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 2.494238,
+            "fixed_stall": 14.917477,
+            "icache_miss": 1.432737,
+            "long_scoreboard": 42.245046,
+            "math_pipe": 38.910501
+          },
+          "wall_ms": 5582.9,
+          "accepted": false,
+          "speedup_vs_r00": 1.023
+        },
+        {
+          "round": 8,
+          "id": "r08_regtile_16x64_k64_t2x4",
+          "hypothesis": "Vectorized float4 SMEM loads + 2x4 2D register tiling (BN=64, BK=64, block=16x8)",
+          "status": "ok",
+          "blob_ref": "sha256:3e57c65c253ad9f7d3b71d08a40551e3bbff60e65063f53e4287346b7111526e",
+          "cubin_sha256": "3e57c65c253ad9f7d3b71d08a40551e3bbff60e65063f53e4287346b7111526e",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            8,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 64,
+          "compile_ms": 272.47,
+          "cycles": 70853,
+          "latency_us": 36.221343,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 1.386277,
+            "fixed_stall": 13.639177,
+            "icache_miss": 1.469725,
+            "long_scoreboard": 43.631391,
+            "math_pipe": 39.87343
+          },
+          "wall_ms": 5775.8,
+          "accepted": false,
+          "speedup_vs_r00": 1.056
+        },
+        {
+          "round": 9,
+          "id": "r09_regtile_16x32_k64_t4x2",
+          "hypothesis": "Vectorized float4 SMEM loads + 4x2 2D register tiling (BN=32, BK=64, block=16x4)",
+          "status": "ok",
+          "blob_ref": "sha256:385316d318e3c480c1bd017df7283bba448653f5cf0e56c167f7b4e3b174e45f",
+          "cubin_sha256": "385316d318e3c480c1bd017df7283bba448653f5cf0e56c167f7b4e3b174e45f",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            8,
+            1,
+            1
+          ],
+          "block": [
+            16,
+            4,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 72,
+          "compile_ms": 298.13,
+          "cycles": 58546,
+          "latency_us": 30.005687,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 0.473731,
+            "fixed_stall": 17.342874,
+            "icache_miss": 1.592911,
+            "long_scoreboard": 71.340573,
+            "math_pipe": 9.249911
+          },
+          "wall_ms": 5639.4,
+          "accepted": false,
+          "speedup_vs_r00": 1.275
+        },
+        {
+          "round": 10,
+          "id": "r10_warp_stream_w4",
+          "hypothesis": "Memory-bound decode specialist: 4 warps/CTA, each warp streams 1 W row in coalesced float4 across M=16 rows",
+          "status": "ok",
+          "blob_ref": "sha256:216ddd313e005ef101d9d0371198e4cb1f55ceee64fe7b641eeafeed40b04487",
+          "cubin_sha256": "216ddd313e005ef101d9d0371198e4cb1f55ceee64fe7b641eeafeed40b04487",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 72,
+          "compile_ms": 242.28,
+          "cycles": 44825,
+          "latency_us": 23.075889,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "fixed_stall": 5.69667,
+            "icache_miss": 0.642654,
+            "long_scoreboard": 92.085151,
+            "math_pipe": 1.575525
+          },
+          "wall_ms": 12793.4,
+          "accepted": true,
+          "speedup_vs_r00": 1.658
+        },
+        {
+          "round": 11,
+          "id": "r11_warp_stream_smem_a_w8",
+          "hypothesis": "Decode specialist: 8 warps/CTA cooperatively cache A[16][64] in SMEM (8x less A traffic) + coalesced W streaming",
+          "status": "ok",
+          "blob_ref": "sha256:0faba3674133a4883ea128fb71ebcf2837fb13e3c2112bd2aa1336eb87e71a04",
+          "cubin_sha256": "0faba3674133a4883ea128fb71ebcf2837fb13e3c2112bd2aa1336eb87e71a04",
+          "entry": "proj_gemm_nt",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "shared_mem_bytes": 0,
+          "regs_per_thread": 44,
+          "compile_ms": 238.02,
+          "cycles": 18095,
+          "latency_us": 9.575889,
+          "bottleneck": "memory_bw",
+          "stall_breakdown_pct": {
+            "barrier": 2.716661,
+            "fixed_stall": 12.150287,
+            "icache_miss": 1.671691,
+            "long_scoreboard": 74.213958,
+            "math_pipe": 7.087009,
+            "not_selected": 2.160395
+          },
+          "wall_ms": 10443.2,
+          "accepted": true,
+          "speedup_vs_r00": 3.996
+        }
+      ]
+    }
+  ],
+  "multilaunch_layer": {
+    "baseline_cycles": 978518,
+    "baseline_us": 494.638,
+    "baseline_wall_ms": 79833.8,
+    "winner_cycles": 24222,
+    "winner_us": 12.67,
+    "winner_wall_ms": 18256.5,
+    "speedup": 39.039
+  }
+}

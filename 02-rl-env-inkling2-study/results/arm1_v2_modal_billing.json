@@ -1,0 +1,74 @@
+{
+  "active_apps": [],
+  "app_ids": [
+    "[ap-01]",
+    "[ap-02]",
+    "[ap-03]"
+  ],
+  "apps_without_usage_rows": [],
+  "arm1_v1_usd": "24.37871905",
+  "combined_arm1_usd": "33.82887100",
+  "interval_end": "2026-11-27T01:00:00+00:00",
+  "interval_start": "2026-11-26T20:00:00+00:00",
+  "items": [
+    {
+      "app_id": "[ap-01]",
+      "description": "inkling2-modal_h200-1f53f15968fc",
+      "resource_usd": {
+        "CPU": "0.10046222",
+        "H200": "1.41583963",
+        "Memory": "0.04692874"
+      },
+      "usd": "1.56323060"
+    },
+    {
+      "app_id": "[ap-03]",
+      "description": "inkling2-modal_h200-fca0142b9ac6",
+      "resource_usd": {
+        "CPU": "0.15677246",
+        "H200": "2.22253198",
+        "Memory": "0.07351010"
+      },
+      "usd": "2.45281454"
+    },
+    {
+      "app_id": "[ap-03]",
+      "description": "inkling2-modal_h200-fca0142b9ac6",
+      "resource_usd": {
+        "CPU": "0.21471439",
+        "H200": "2.94167545",
+        "Memory": "0.09851421"
+      },
+      "usd": "3.25490405"
+    },
+    {
+      "app_id": "[ap-03]",
+      "description": "inkling2-modal_h200-fca0142b9ac6",
+      "resource_usd": {
+        "CPU": "0.13687423",
+        "H200": "1.97736753",
+        "Memory": "0.06496100"
+      },
+      "usd": "2.17920276"
+    }
+  ],
+  "last_app_stopped_at": "2026-11-26T16:32:53-08:00",
+  "observed_at": "2026-11-27T00:39:37.893331+00:00",
+  "resource_usd": {
+    "CPU": "0.60882330",
+    "H200": "8.55741459",
+    "Memory": "0.28391405"
+  },
+  "run_id": "2432aaa12155",
+  "status": "provider_snapshot",
+  "stopped_apps_without_dispatch": [
+    {
+      "app_id": "[ap-02]",
+      "calls": 0,
+      "containers": 0,
+      "stopped_at": "2026-11-26T14:06:52-08:00"
+    }
+  ],
+  "total_usd": "9.45015195",
+  "workspace_running_containers": 0
+}

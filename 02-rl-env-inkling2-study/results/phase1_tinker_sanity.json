@@ -1,0 +1,137 @@
+{
+  "manifest_sha256": "6901757e5951d4172c0ca1f1c4e5c047669d33066f5f5017f7343cfe2fb3a042",
+  "mini_step": {
+    "datums": 4,
+    "optimizer_steps": 1,
+    "ref_logprobs": "aligned",
+    "saved_sampler": "sampled",
+    "status": "ok"
+  },
+  "modal_spend_usd": "0",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "selected": [
+    0.5,
+    3072
+  ],
+  "settings": [
+    {
+      "effort": 0.9,
+      "max_tokens": 2048,
+      "median_s": 20.51586570800282,
+      "median_tokens": 2048,
+      "parsed": 0,
+      "rows": [
+        {
+          "error": "expected exactly one LAUNCH_SPEC",
+          "http_429": 0,
+          "launch_line": null,
+          "parsed": false,
+          "stop_reason": "length",
+          "task": "kb1-021/train",
+          "thinking_only_at_limit": true,
+          "wall_s": 23.15219391699793
+        },
+        {
+          "error": "expected exactly one LAUNCH_SPEC",
+          "http_429": 0,
+          "launch_line": null,
+          "parsed": false,
+          "stop_reason": "length",
+          "task": "kb1-024/val",
+          "thinking_only_at_limit": true,
+          "wall_s": 16.716470749997825
+        },
+        {
+          "error": "expected exactly one LAUNCH_SPEC",
+          "http_429": 0,
+          "launch_line": null,
+          "parsed": false,
+          "stop_reason": "length",
+          "task": "kb1-001/tier_a",
+          "thinking_only_at_limit": true,
+          "wall_s": 20.51586570800282
+        }
+      ]
+    },
+    {
+      "effort": 0.25,
+      "max_tokens": 3072,
+      "median_s": 14.382335874994169,
+      "median_tokens": 2488,
+      "parsed": 3,
+      "rows": [
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"ceil(M * D / 128)\", 1, 1], \"block\": [128, 1, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-021/train",
+          "thinking_only_at_limit": false,
+          "wall_s": 13.528169875004096
+        },
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"M\", 1, 1], \"block\": [256, 1, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-024/val",
+          "thinking_only_at_limit": false,
+          "wall_s": 14.382335874994169
+        },
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"ceil(N / 32)\", \"ceil(M / 4)\", 1], \"block\": [32, 4, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-001/tier_a",
+          "thinking_only_at_limit": false,
+          "wall_s": 22.29290604199923
+        }
+      ]
+    },
+    {
+      "effort": 0.5,
+      "max_tokens": 3072,
+      "median_s": 13.209246915997937,
+      "median_tokens": 1644,
+      "parsed": 3,
+      "rows": [
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"ceil(M*D / 128)\", 1, 1], \"block\": [128, 1, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-021/train",
+          "thinking_only_at_limit": false,
+          "wall_s": 10.531718083002488
+        },
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"M\", 1, 1], \"block\": [128, 1, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-024/val",
+          "thinking_only_at_limit": false,
+          "wall_s": 32.562087790996884
+        },
+        {
+          "error": null,
+          "http_429": 0,
+          "launch_line": "// LAUNCH_SPEC: {\"grid\": [\"ceil(M * N / 128)\", 1, 1], \"block\": [128, 1, 1], \"shared_mem_bytes\": 0}",
+          "parsed": true,
+          "stop_reason": "stop",
+          "task": "kb1-001/tier_a",
+          "thinking_only_at_limit": false,
+          "wall_s": 13.209246915997937
+        }
+      ]
+    }
+  ],
+  "source_manifest_sha256": "e6e4ca820cb1d888d6cdb91830f0c02556b4aa2be2ef5d9ad07f68a4510fd206",
+  "status": "ok"
+}

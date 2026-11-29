@@ -1,0 +1,316 @@
+{
+  "platform": "modal/H200",
+  "device": {
+    "name": "NVIDIA H200",
+    "sm_count": 132,
+    "l2_cache_bytes": 62914560,
+    "nvidia_smi_before": "NVIDIA H200, 620.70.06, 1980 MHz, 1980 MHz, 143771 MiB, 28.22, 93.07 W",
+    "nvidia_smi_after": "1980 MHz, 28.75, 153.68 W"
+  },
+  "gpu_wall_seconds": 1.83,
+  "estimated_modal_usd": 0.0023,
+  "cold_l2": true,
+  "warmup": 20,
+  "launches": 200,
+  "preregistered_sha256": "36737bea4a5e571107825af64e683ce131922283aa4a91cbd6eeeaebdda4144a",
+  "results": [
+    {
+      "task": "llm_fused_res_rmsnorm_d4096",
+      "candidates": [
+        {
+          "id": "r00_naive_1t_row",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "000b0bb56d1a44b398b0a4a1a5f2b7c0500714d5b8f3358e3078b0c506222b83",
+          "tsim_predicted_us": 455.698616,
+          "tsim_cycles": 901418,
+          "h200_median_us": 324.288,
+          "h200_p10_us": 323.072,
+          "h200_p90_us": 325.696,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r14_vec4_1pass_b512",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "8b2a04d41e0d42f2f957cf8663ee189d6ad2f11dd43df4d7a11538ac04702626",
+          "tsim_predicted_us": 2.512253,
+          "tsim_cycles": 4109,
+          "h200_median_us": 7.232,
+          "h200_p10_us": 7.168,
+          "h200_p90_us": 7.488,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06
+        },
+        {
+          "id": "r10_vec4_2pass_b256",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "d9a2d5352c98c7781931f690198bc1873c90573912ac2e685bfce8f8c048cceb",
+          "tsim_predicted_us": 3.751646,
+          "tsim_cycles": 6563,
+          "h200_median_us": 8.56,
+          "h200_p10_us": 8.352,
+          "h200_p90_us": 8.896,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06
+        },
+        {
+          "id": "r13_vec4_1pass_b256",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "ff9761668cfebe928d4f44a39f0c34a1173e20bc4158ba49642716c00426c4b9",
+          "tsim_predicted_us": 4.052657,
+          "tsim_cycles": 7159,
+          "h200_median_us": 8.896,
+          "h200_p10_us": 8.768,
+          "h200_p90_us": 9.248,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06
+        },
+        {
+          "id": "r12_vec4_1pass_b128",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "ccd6cbf3a246c2b860d3216806595af9199d36879af6033d6b48921be5c41e99",
+          "tsim_predicted_us": 5.904172,
+          "tsim_cycles": 10825,
+          "h200_median_us": 10.816,
+          "h200_p10_us": 10.592,
+          "h200_p90_us": 11.168,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06
+        },
+        {
+          "id": "r03_scalar_shfl_b128",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "5e4a5070d2b2f03f5499d1948eb3a79348965b34395b280d7171225cd99b26c5",
+          "tsim_predicted_us": 8.762253,
+          "tsim_cycles": 16484,
+          "h200_median_us": 12.768,
+          "h200_p10_us": 12.48,
+          "h200_p90_us": 13.12,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06
+        }
+      ]
+    },
+    {
+      "task": "llm_fused_swiglu_d14336",
+      "candidates": [
+        {
+          "id": "r00_naive_scalar_b64",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "9aac1a83f4498d7bebbf9f71705f9472a5931a1b7bed4404166d992bbcfc8fad",
+          "tsim_predicted_us": 1.641545,
+          "tsim_cycles": 2385,
+          "h200_median_us": 7.872,
+          "h200_p10_us": 7.808,
+          "h200_p90_us": 8.064,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r08_vec4_fastexp_b256",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "227526c56706a0ffa3a608a04a17dc8851a40b4b0bf785cf1328514cb5e53ca6",
+          "tsim_predicted_us": 1.455687,
+          "tsim_cycles": 2017,
+          "h200_median_us": 6.688,
+          "h200_p10_us": 6.496,
+          "h200_p90_us": 6.912,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r04_vec2_fastexp_b128",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "fe2e2eb23a348fe97f0f923b6ddfa25f8cff2f8bedb840389bea5fd2537ce4b0",
+          "tsim_predicted_us": 1.457707,
+          "tsim_cycles": 2021,
+          "h200_median_us": 6.72,
+          "h200_p10_us": 6.56,
+          "h200_p90_us": 6.944,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r07_vec4_fastexp_b128",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "1e069750c6b56013095742537e9abd559a1bae0873a2f9c3c9393da54abc23ff",
+          "tsim_predicted_us": 1.467808,
+          "tsim_cycles": 2041,
+          "h200_median_us": 6.72,
+          "h200_p10_us": 6.592,
+          "h200_p90_us": 6.944,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r02_scalar_b256",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "934d1da0d058468b2151f747503e915f2d0db6c2d5c76a2e641325eb24df7b8c",
+          "tsim_predicted_us": 1.652657,
+          "tsim_cycles": 2407,
+          "h200_median_us": 6.944,
+          "h200_p10_us": 6.784,
+          "h200_p90_us": 7.136,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r03_scalar_b512",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "e01c6f8048552ebf3f2b422a812d5a168189bb6df087f53790714cde5319d2ab",
+          "tsim_predicted_us": 1.667808,
+          "tsim_cycles": 2437,
+          "h200_median_us": 6.944,
+          "h200_p10_us": 6.848,
+          "h200_p90_us": 7.136,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r11_vec4_ilp4_b256",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "38085ce19aa5ad26e186a78b95c9beaaf59fc519214c32772119e20ff6a4e9f3",
+          "tsim_predicted_us": 2.33902,
+          "tsim_cycles": 3766,
+          "h200_median_us": 7.392,
+          "h200_p10_us": 7.328,
+          "h200_p90_us": 7.616,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        }
+      ]
+    },
+    {
+      "task": "llm_decode_proj_m16_n256_k512",
+      "candidates": [
+        {
+          "id": "r00_naive_scalar_gemm",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "268e96e9a4b663bf916be365fbe4765670562d4984001385d432c3b3475bf6d1",
+          "tsim_predicted_us": 38.263768,
+          "tsim_cycles": 74897,
+          "h200_median_us": 51.2,
+          "h200_p10_us": 50.624,
+          "h200_p90_us": 51.808,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r11_warp_stream_smem_a_w8",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "0faba3674133a4883ea128fb71ebcf2837fb13e3c2112bd2aa1336eb87e71a04",
+          "tsim_predicted_us": 9.575889,
+          "tsim_cycles": 18095,
+          "h200_median_us": 14.928,
+          "h200_p10_us": 14.528,
+          "h200_p90_us": 15.2,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r01_vec4_direct_16x16",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "5acfe3f0887e1da8769a05c97bf9fbbf6f249cbe701aa97c8c3b0bd3262d0f6e",
+          "tsim_predicted_us": 24.752152,
+          "tsim_cycles": 48144,
+          "h200_median_us": 36.368,
+          "h200_p10_us": 36.032,
+          "h200_p90_us": 37.024,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r06_regtile_16x32_k32_t2x2",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "0be98b210addbe1424f80c9ae3cc5d3b8b44ccc82a22f1a50cdac5645af9bde0",
+          "tsim_predicted_us": 29.851141,
+          "tsim_cycles": 58240,
+          "h200_median_us": 36.576,
+          "h200_p10_us": 36.064,
+          "h200_p90_us": 37.28,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r07_regtile_16x64_k32_t2x4",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "040601da31ccf0726ec35bdc462f09097901082ac8ede1cac34b34af7dde2e00",
+          "tsim_predicted_us": 37.404677,
+          "tsim_cycles": 73196,
+          "h200_median_us": 43.312,
+          "h200_p10_us": 42.592,
+          "h200_p90_us": 43.776,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r04_smem_tile_16x32_k32",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "1e8501e870e0570e621fe1076b2754fd9f3d6a78566cfab18b3a796611c37e43",
+          "tsim_predicted_us": 48.487505,
+          "tsim_cycles": 95140,
+          "h200_median_us": 54.112,
+          "h200_p10_us": 53.632,
+          "h200_p90_us": 54.912,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        },
+        {
+          "id": "r05_smem_tile_16x64_k32",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "6a0b680bf6acc7e99964387743701fdb66f84f55805a6d2fb2ee13e9c996fe55",
+          "tsim_predicted_us": 69.614778,
+          "tsim_cycles": 136972,
+          "h200_median_us": 67.968,
+          "h200_p10_us": 67.488,
+          "h200_p90_us": 68.64,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0
+        }
+      ]
+    }
+  ],
+  "multilaunch_layer": {
+    "baseline": {
+      "ids": [
+        "r00_naive_1t_row",
+        "r00_naive_scalar_b64",
+        "r00_naive_scalar_gemm"
+      ],
+      "h200_median_us": 376.88,
+      "h200_p10_us": 375.744,
+      "h200_p90_us": 378.432
+    },
+    "winner": {
+      "ids": [
+        "r14_vec4_1pass_b512",
+        "r08_vec4_fastexp_b256",
+        "r11_warp_stream_smem_a_w8"
+      ],
+      "h200_median_us": 22.208,
+      "h200_p10_us": 21.824,
+      "h200_p90_us": 22.688
+    },
+    "h200_speedup": 16.97
+  }
+}
