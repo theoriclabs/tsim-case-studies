@@ -72,7 +72,8 @@ def start_api():
     raise RuntimeError("tsim-api readiness timeout")
 
 
-def evaluate_one(client, job, cache=None, *, idle_executor=None):
+def evaluate_one(client, job, cache=None, *, idle_executor=None, output_loader=None,
+                 hosted=False):
     start = time.monotonic()
     deadline = start + min(CANDIDATE_DEADLINE_S, job.get("deadline_s", CANDIDATE_DEADLINE_S))
     task = job["task"]
@@ -80,6 +81,7 @@ def evaluate_one(client, job, cache=None, *, idle_executor=None):
     primary = None
     refusals = []
     cache = cache or BlobCache()
+    output_loader = output_loader or load_output
 
     def result(status, **kw):
         return {"status": status, "checks": checks, "active_s": time.monotonic() - start,
@@ -97,7 +99,7 @@ def evaluate_one(client, job, cache=None, *, idle_executor=None):
 
         def run_case(case, api):
             case_id, dims, seed = case
-            expected = load_output(job, case_id, dims)
+            expected = output_loader(job, case_id, dims)
             data = inputs(task, dims, seed, job["bank_key"])
             shapes = buffer_shapes(task, dims)
             buffers = {
@@ -177,7 +179,7 @@ def evaluate_one(client, job, cache=None, *, idle_executor=None):
         return result("ok", timing_cv=0.0, **primary)
     except (TimeoutError, URLError) as exc:
         timeout = isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError)
-        return result("timeout" if timeout else "infra_error",
+        return result("timeout" if timeout and not hosted else "infra_error",
                       error=f"TSim transport {type(exc).__name__}", http_status=getattr(exc, "code", None))
     except (KeyError, ValueError, RuntimeError, OSError) as exc:
         return result("infra_error", error=f"TSim protocol: {str(exc)[:500]}")

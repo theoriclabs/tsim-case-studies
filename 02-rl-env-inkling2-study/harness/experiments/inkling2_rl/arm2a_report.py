@@ -201,7 +201,9 @@ def main():
         raise ValueError("expected an Arm 2a run")
     billing = asyncio.run(reconcile(run, metadata))
     lock_json(RESULTS / "arm2a_modal_billing.json", billing)
-    (RESULTS / "arm2a_summary.md").write_text(summary(run, result, billing))
+    hosted = (metadata.get("tsim_backend") or {}).get("mode") == "hosted"
+    backend = "hosted TSim" if hosted else "CPU-only"
+    (RESULTS / "arm2a_summary.md").write_text(summary(run, result, billing, backend=backend))
     print(json.dumps({k: v for k, v in billing.items() if k != "items"}))
     if billing["status"] != "provider_snapshot" or billing["workspace_running_containers"]:
         raise SystemExit(2)

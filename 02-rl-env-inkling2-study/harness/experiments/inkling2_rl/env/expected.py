@@ -40,12 +40,13 @@ def save_outputs(staging, job, root=ROOT):
     return hashes
 
 
-def load_output(job, case, dims, root=ROOT):
+def load_output(job, case, dims, root=ROOT, *, read_bytes=None):
     hashes = job.get("expected_sha256") or {}
     digest = hashes.get(case)
     if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         raise ValueError(f"Missing expected output digest for {case}")
-    data = (root / output_key(job, case) / digest).read_bytes()
+    path = output_key(job, case) / digest
+    data = read_bytes(path) if read_bytes is not None else (root / path).read_bytes()
     shape = buffer_shapes(job["task"], dims)["out"]
     if sha256(data).hexdigest() != digest or len(data) != np.prod(shape) * 4:
         raise ValueError(f"Expected output failed SHA-256 or shape check for {case}")

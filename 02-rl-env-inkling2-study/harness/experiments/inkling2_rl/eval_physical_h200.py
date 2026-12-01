@@ -6,7 +6,7 @@ import argparse
 import asyncio
 import gzip
 import json
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 import random
 import statistics
@@ -155,15 +155,30 @@ async def run_eval(model_path=None, *, audit_path=None, cached_images=None, h200
     ledger_path = RESULTS / ("budget_ledger.jsonl" if is_base else "final_eval_budget_ledger.jsonl")
     ledger = BudgetLedger(ledger_path, PHASE_CAPS["phase1"] if is_base else 5,
                           "phase1" if is_base else "phase4")
-    out = RESULTS / ("phase1_base_eval.json" if is_base else "phase4_final_eval.json")
     policy_id = sha256(model_path.encode()).hexdigest() if model_path else "base"
+    if audit_path:
+        with audit_path.open("rb") as audit_file:
+            audit_digest = file_digest(audit_file, "sha256").hexdigest()
+        out = RESULTS / f"phase4_goodhart_{audit_digest[:16]}.json"
+    elif model_path:
+        out = RESULTS / f"phase4_checkpoint_{policy_id[:16]}.json"
+    else:
+        out = RESULTS / "phase1_base_eval.json"
     report = {"phase": 1 if is_base else 4, "arm": "base" if is_base else "checkpoint",
               "manifest_sha256": manifest_digest, "preflight_sha256": preflight_digest,
               "policy_id": policy_id, "status": "blocked", "metrics": {},
               "episodes": {}, "completed_groups": 0}
     if is_base:
         report["model"] = MODEL
+    if audit_path:
+        report["rollouts_sha256"] = audit_digest
+        report["arm"] = "goodhart"
     partial = out.with_suffix(".partial.json")
+    if audit_path is not None and out.exists():
+        old, _ = load_locked(out)
+        if (old["status"] == "ok" and old["preflight_sha256"] == preflight_digest
+                and old.get("rollouts_sha256") == audit_digest):
+            return True
     if audit_path is None:
         for path in (out, partial):
             if not path.exists():
@@ -182,21 +197,27 @@ async def run_eval(model_path=None, *, audit_path=None, cached_images=None, h200
         report["blocker"] = "Phase 0 calibration has not cleared the frozen manifest gate"
     else:
         try:
-            sanity, _ = load_locked(RESULTS / "phase1_tinker_sanity.json")
-            if is_base and (sanity.get("status") != "ok" or sanity.get("manifest_sha256") != manifest_digest
-                            or sanity.get("selected") != [EFFORT, MAX_TOKENS]):
-                raise ValueError("Phase 1 requires the successful frozen Tinker sanity check")
-            model = await available_model()
-            report["model"] = model
+            if is_base:
+                sanity, _ = load_locked(RESULTS / "phase1_tinker_sanity.json")
+                if (sanity.get("status") != "ok" or sanity.get("manifest_sha256") != manifest_digest
+                        or sanity.get("selected") != [EFFORT, MAX_TOKENS]):
+                    raise ValueError("Phase 1 requires the successful frozen Tinker sanity check")
+            if audit_path is None:
+                model = await available_model()
+                report["model"] = model
             programs, _ = load_locked(ROOT / ".cache" / "baseline_programs.json")
             if programs["manifest_sha256"] != manifest_digest:
                 raise ValueError("baseline cubins do not match the frozen manifest")
             baselines = preflight["baselines"]
+            bank = get_bank_key()
+            bank_digest = sha256(bank.encode()).hexdigest()
+            if preflight.get("bank_sha256", bank_digest) != bank_digest:
+                raise ValueError("The expected-output bank key differs from preflight")
             report["status"] = "in_progress"
             async with ModalPool(ledger, backends=("nvcc", "h200"), cached_images=cached_images,
                                  container_limits={"h200": h200_containers}, h200_queue_grace_s=300) as pool:
                 env = KernelEnv(pool, "modal_h200", {k: v["baseline_h200_us"] for k, v in baselines.items()},
-                                programs["programs"], get_bank_key(), manifest_sha256=manifest_digest,
+                                programs["programs"], bank, manifest_sha256=manifest_digest,
                                 expected={k: v["h200"].get("expected_sha256") for k, v in baselines.items()})
                 if audit_path:
                     open_rows = gzip.open if audit_path.suffix == ".gz" else open

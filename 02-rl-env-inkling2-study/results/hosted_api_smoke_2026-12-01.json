@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "case": "seed_0",
+      "comparator": "allclose",
+      "failure_reason": null,
+      "max_abs_err": 0,
+      "max_rel_err": 0,
+      "output_refs": {},
+      "passed": true
+    },
+    {
+      "case": "seed_1",
+      "comparator": "allclose",
+      "failure_reason": null,
+      "max_abs_err": 0,
+      "max_rel_err": 0,
+      "output_refs": {},
+      "passed": true
+    },
+    {
+      "case": "seed_2",
+      "comparator": "allclose",
+      "failure_reason": null,
+      "max_abs_err": 0,
+      "max_rel_err": 0,
+      "output_refs": {},
+      "passed": true
+    },
+    {
+      "case": "boundary",
+      "comparator": "allclose",
+      "failure_reason": null,
+      "max_abs_err": 0,
+      "max_rel_err": 0,
+      "output_refs": {},
+      "passed": true
+    }
+  ],
+  "correct_reward_at_parity": 1.0,
+  "evaluations_recorded": 9,
+  "incorrect_reward": 0.0,
+  "incorrect_status": "numerical_mismatch",
+  "latency_us": 0.938424,
+  "status": "ok",
+  "study_baseline": {
+    "checks": 4,
+    "historical_local_latency_us": 1.028919,
+    "latency_us": 1.426303,
+    "task": "kb1-021/train"
+  },
+  "temporary_key_revoked": true,
+  "tsim_backend": {
+    "hardware_sha256": "84905c0349d9228374b15cb1aab6b844159552ccc75e536a44d6152c011a177a",
+    "mode": "hosted",
+    "target": "nvidia/h200_sxm",
+    "url": "https://api.sim.theoric.com",
+    "version": "tsim-1.0.0"
+  },
+  "verified_at": "2026-12-01T15:11:52+00:00"
+}

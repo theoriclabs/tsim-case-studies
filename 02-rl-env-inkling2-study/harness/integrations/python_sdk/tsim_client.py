@@ -35,9 +35,11 @@ class TSimClient:
         transport: str = "auto",
         api_key: str | None = None,
         timeout: float = 180.0,
+        opener: urllib.request.OpenerDirector | None = None,
     ) -> None:
         self.url = url.rstrip("/")
         self.timeout = timeout
+        self._open = opener.open if opener is not None else urllib.request.urlopen
         self.tsim_cli = tsim_cli or os.environ.get("TSIM_CLI", "tsim-cli")
         if transport == "auto":
             has_cli = os.path.isfile(self.tsim_cli) and os.access(self.tsim_cli, os.X_OK)
@@ -50,18 +52,18 @@ class TSimClient:
         self.api_key = key if key else None
 
     def healthz(self) -> dict[str, Any]:
-        with urllib.request.urlopen(f"{self.url}/healthz", timeout=15) as resp:
+        with self._open(f"{self.url}/healthz", timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
     def readyz(self, authenticated: bool = True) -> dict[str, Any]:
         hdrs = self._auth_headers() if authenticated else {}
         req = urllib.request.Request(f"{self.url}/readyz", headers=hdrs)
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with self._open(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
     def whoami(self) -> dict[str, Any]:
         req = urllib.request.Request(f"{self.url}/v2/auth/whoami", headers=self._auth_headers())
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with self._open(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
     def _auth_headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
@@ -94,7 +96,7 @@ class TSimClient:
     def list_hardware(self) -> dict[str, Any]:
         if self.transport == "http":
             req = urllib.request.Request(f"{self.url}/v2/hardware", headers=self._auth_headers())
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._open(req, timeout=self.timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         out = self._run_cli(["hardware", "--url", self.url])
         return json.loads(out.decode("utf-8"))
@@ -102,7 +104,7 @@ class TSimClient:
     def get_hardware(self, target: str) -> dict[str, Any]:
         if self.transport == "http":
             req = urllib.request.Request(f"{self.url}/v2/hardware/{target}", headers=self._auth_headers())
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._open(req, timeout=self.timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         out = self._run_cli(["hardware", "--url", self.url, "--target", target])
         return json.loads(out.decode("utf-8"))
@@ -115,7 +117,7 @@ class TSimClient:
                 method="HEAD",
             )
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                with self._open(req, timeout=self.timeout) as resp:
                     return resp.status == 200
             except urllib.error.HTTPError as exc:
                 if exc.code == 404:
@@ -136,7 +138,7 @@ class TSimClient:
                 headers=self._auth_headers({"Content-Type": "application/octet-stream"}),
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._open(req, timeout=self.timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
 
         with tempfile.NamedTemporaryFile("wb", suffix=".bin", delete=False) as tf:
@@ -159,7 +161,7 @@ class TSimClient:
     def get_blob(self, blob_ref: str) -> bytes:
         if self.transport == "http":
             req = urllib.request.Request(f"{self.url}/v2/blobs/{blob_ref}", headers=self._auth_headers())
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._open(req, timeout=self.timeout) as resp:
                 return resp.read()
         return self._run_cli(["blob", "get", "--url", self.url, "--ref", blob_ref])
 
@@ -185,7 +187,7 @@ class TSimClient:
                     method="POST",
                 )
                 try:
-                    with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    with self._open(req, timeout=self.timeout) as resp:
                         return json.loads(resp.read().decode("utf-8"))
                 except urllib.error.HTTPError as exc:
                     if exc.code == 429 and attempt + 1 < retries:
@@ -249,7 +251,7 @@ class TSimClient:
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=max(30, timeout_s + 15)) as resp:
+                with self._open(req, timeout=max(30, timeout_s + 15)) as resp:
                     return json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 if exc.code == 429 and attempt < 3:

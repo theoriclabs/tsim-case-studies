@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import gzip
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -22,7 +23,7 @@ from .config import (GROUP_SIZE, KL, LR, PROMPTS_PER_STEP, RANK, RESULTS, ROOT, 
 from .dataset.build_kernelbench_raw import MANIFEST
 from .env.kernel_rl_env import KernelEnv, RolloutInfrastructureError, episode_record, joined_gather, rollout
 from .modal_billing import h200_usage
-from .preflight import get_bank_key, parse_cached_images
+from .preflight import get_bank_key, parse_cached_images, read_hosted_tsim
 from .tinker_policy import TinkerPolicy, available_model, cispo_datum, sampling_client
 
 
@@ -182,6 +183,16 @@ async def train(args):
         base and base["manifest_sha256"] != manifest_hash
     ):
         raise ValueError("training artifacts disagree on the manifest")
+    bank = get_bank_key()
+    bank_digest = sha256(bank.encode()).hexdigest()
+    if preflight.get("bank_sha256", bank_digest) != bank_digest:
+        raise ValueError("The expected-output bank key differs from preflight")
+    hosted = args.hosted_tsim
+    backend_identity = preflight.get("tsim_backend")
+    if args.arm != "modal_h200":
+        identity = await hosted.identify() if hosted else None
+        if identity != backend_identity:
+            raise ValueError("TSim backend must match the frozen preflight; recalibrate after a backend change")
     deferred = base.get("status") != "ok"
     if preflight["status"] != "ok" or (deferred and not (args.allow_deferred_base_eval and args.arm == "tsim_parity")):
         raise ValueError("training requires verified preflight and an explicit Arm 2a base-eval deferral")
@@ -204,7 +215,8 @@ async def train(args):
         run_id = uuid4().hex[:12]
         out = RESULTS / f"{args.arm}-{run_id}"
         metadata = {"run_id": run_id, "arm": args.arm, "manifest_sha256": manifest_hash,
-                    "preflight_sha256": preflight_hash, "base_eval_deferred": deferred,
+                    "preflight_sha256": preflight_hash, "tsim_backend": backend_identity,
+                    "base_eval_deferred": deferred,
                     "started_at": time.time(), "budget_usd": args.budget_usd,
                     "max_wall_hours": args.max_wall_hours, "max_steps": args.max_steps,
                     "iso_checkpoint_step": args.iso_checkpoint_step, "seed": SEED}
@@ -451,10 +463,10 @@ async def train(args):
     try:
         async with ModalPool(ledger, backends=("nvcc", backend), cached_images=args.cached_images,
                              h200_queue_grace_s=300 if backend == "h200" else 0,
-                             strict_h200_errors=False, experiment_run_id=run_id) as pool:
+                             strict_h200_errors=False, experiment_run_id=run_id, hosted_tsim=hosted) as pool:
             append_jsonl(out / "modal_apps.jsonl", {"app_id": pool.app_id, "time": time.time()})
             env = KernelEnv(pool, args.arm, {k: v[field] for k, v in preflight["baselines"].items()},
-                            binaries["programs"], get_bank_key(), manifest_sha256=manifest_hash,
+                            binaries["programs"], bank, manifest_sha256=manifest_hash,
                             expected={k: v["h200"].get("expected_sha256") for k, v in preflight["baselines"].items()},
                             refusals_path=out / "refusals.jsonl", launch_floor_us=launch_floor_us)
             try:
@@ -517,6 +529,7 @@ def main():
     parser.add_argument("--allow-deferred-base-eval", action="store_true")
     parser.add_argument("--concurrency", type=int, choices=(8, 12, 16), default=16)
     parser.add_argument("--cached-image", action="append", default=[], metavar="BACKEND=im-ID")
+    parser.add_argument("--hosted-tsim", action="store_true", help="use TSIM_API_KEY and the hosted H200 oracle")
     parser.add_argument("--execute-training", action="store_true",
                         help="enable a later training phase after supervisor approval")
     args = parser.parse_args()
@@ -526,8 +539,13 @@ def main():
         parser.error("invalid budget, step limit, or wall clock limit")
     if args.progress_log and (Path(args.progress_log).name != args.progress_log or not args.progress_log.endswith(".log")):
         parser.error("--progress-log must be a .log filename")
-    args.cached_images = parse_cached_images(parser, args.cached_image,
-                                             {"nvcc", "h200" if args.arm == "modal_h200" else "tsim"})
+    if args.hosted_tsim and args.arm == "modal_h200":
+        parser.error("--hosted-tsim is for the virtual arms")
+    backends = {"nvcc", "h200" if args.arm == "modal_h200" else "tsim"}
+    if args.hosted_tsim:
+        backends.remove("tsim")
+    args.cached_images = parse_cached_images(parser, args.cached_image, backends)
+    args.hosted_tsim = read_hosted_tsim(parser) if args.hosted_tsim else None
     with tinker_run_lock():
         asyncio.run(train(args))
 

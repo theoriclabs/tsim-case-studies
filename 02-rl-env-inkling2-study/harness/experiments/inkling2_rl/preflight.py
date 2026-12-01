@@ -198,12 +198,15 @@ def calibration_gate(value, counts):
             "arm0_eligible": audit_ok and baseline_ok}
 
 
-async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=False, cached_images=None):
+async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=False, cached_images=None,
+                   hosted_tsim=None):
     from .env.modal_runtime import ModalPool
 
     ledger = BudgetLedger(RESULTS / "budget_ledger.jsonl", PHASE_CAPS["phase0"], "phase0")
-    prior_billing, _ = load_locked(RESULTS / "stage1_modal_billing.json")
-    ledger.anchor_provider_usage(prior_billing)
+    prior_billing = RESULTS / "stage1_modal_billing.json"
+    if prior_billing.exists():
+        snapshot, _ = load_locked(prior_billing)
+        ledger.anchor_provider_usage(snapshot)
     latest_billing = RESULTS / "stage1b_modal_billing.json"
     if latest_billing.exists():
         snapshot, _ = load_locked(latest_billing)
@@ -212,7 +215,9 @@ async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=F
     probe, _ = load_locked(RESULTS / "phase0a_tinker_probe.json")
     manifest, digest = load_locked(MANIFEST)
     out = RESULTS / "phase0_preflight.json"
+    backend = await hosted_tsim.identify() if hosted_tsim else None
     report = {"manifest_sha256": digest, "status": "in_progress", "baselines": {},
+              "tsim_backend": backend,
               "correlation": correlation([]), "audit": [], "tinker_probe_status": probe["status"]}
     if probe["status"] != "ok":
         report.update(status="blocked", blocker="Phase 0a did not verify sampling and CISPO",
@@ -220,6 +225,7 @@ async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=F
         lock_json(out, report)
         return False
     bank = get_bank_key()
+    report["bank_sha256"] = sha256(bank.encode()).hexdigest()
     tasks = manifest["tasks"]
     if tier_c_first:
         tasks = sorted(tasks, key=lambda task: task["split"] != "tier_c")
@@ -229,6 +235,10 @@ async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=F
     if out.exists():
         previous, _ = load_locked(out)
         if previous["manifest_sha256"] == digest:
+            if previous.get("tsim_backend") != backend:
+                raise ValueError("Preflight backend changed; use a fresh working copy for recalibration")
+            if previous.get("bank_sha256", report["bank_sha256"]) != report["bank_sha256"]:
+                raise ValueError("The expected-output bank changed; restore the bank key or recalibrate")
             if previous["status"] == "ok":
                 return True
             for key in ("audit", "correlation", "baselines", "manifest_amendment", "tsim_audit_strategy"):
@@ -348,7 +358,7 @@ async def main_run(baseline_wave_size=4, torch_wave_timeout=None, tier_c_first=F
     save()
     try:
         async with ModalPool(ledger, backends=("nvcc", "torch", "h200", "tsim"),
-                             cached_images=cached_images) as pool:
+                             cached_images=cached_images, hosted_tsim=hosted_tsim) as pool:
             cache = ROOT / ".cache" / "baseline_programs.json"
             cached = load_locked(cache)[0] if cache.exists() else None
             if cached and cached["manifest_sha256"] == digest:
@@ -460,10 +470,22 @@ def main():
     parser.add_argument("--torch-wave-timeout", type=int, default=None)
     parser.add_argument("--tier-c-first", action="store_true")
     parser.add_argument("--cached-image", action="append", default=[], metavar="BACKEND=im-ID")
+    parser.add_argument("--hosted-tsim", action="store_true", help="use TSIM_API_KEY and the hosted H200 oracle")
     args = parser.parse_args()
-    images = parse_cached_images(parser, args.cached_image, {"nvcc", "tsim", "h200", "torch"})
-    if not asyncio.run(main_run(args.baseline_wave_size, args.torch_wave_timeout, args.tier_c_first, images)):
+    backends = {"nvcc", "h200", "torch"} if args.hosted_tsim else {"nvcc", "tsim", "h200", "torch"}
+    images = parse_cached_images(parser, args.cached_image, backends)
+    hosted = read_hosted_tsim(parser) if args.hosted_tsim else None
+    if not asyncio.run(main_run(args.baseline_wave_size, args.torch_wave_timeout, args.tier_c_first, images, hosted)):
         raise SystemExit(2)
+
+
+def read_hosted_tsim(parser):
+    from .env.hosted_tsim import HostedTSim
+
+    try:
+        return HostedTSim.from_env()
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 def parse_cached_images(parser, values, backends):

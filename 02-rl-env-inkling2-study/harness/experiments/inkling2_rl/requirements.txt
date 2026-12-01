@@ -1,4 +1,5 @@
 tinker==0.40.1
+tokenizers==0.23.3
 modal==1.6.4
 numpy==2.5.5
 scipy==1.18.1

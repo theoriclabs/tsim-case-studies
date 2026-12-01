@@ -105,9 +105,10 @@ class ModalPool:
     """Reuse one App and its warm worker allocations for each phase."""
 
     def __init__(self, ledger: BudgetLedger, *, backends, cached_images=None, container_limits=None,
-                 h200_queue_grace_s=0, strict_h200_errors=True, experiment_run_id=None):
+                 h200_queue_grace_s=0, strict_h200_errors=True, experiment_run_id=None, hosted_tsim=None):
         self.ledger = ledger
-        self.backends = tuple(dict.fromkeys(backends))
+        self.hosted_tsim = hosted_tsim if "tsim" in backends else None
+        self.backends = tuple(b for b in dict.fromkeys(backends) if b != "tsim" or self.hosted_tsim is None)
         self.cached_images = cached_images or {}
         self.limits = {b: WORKERS[b].max_containers for b in self.backends}
         self.limits.update(container_limits or {})
@@ -126,6 +127,9 @@ class ModalPool:
                         tags={"inkling2_run": self.experiment_run_id, "inkling2_phase": self.ledger.phase})
         volume = (modal.Volume.from_name(VOLUME_NAME, version=2, create_if_missing="torch" in self.backends)
                   if set(self.backends) & {"h200", "tsim", "torch"} else None)
+        if self.hosted_tsim is not None:
+            self.hosted_tsim.bind_volume(volume.read_only() if volume is not None else
+                                         modal.Volume.from_name(VOLUME_NAME, version=2).read_only())
         for backend in self.backends:
             worker = WORKERS[backend]
             resource = worker.resources
@@ -165,6 +169,8 @@ class ModalPool:
     async def run(self, backend, payload, *, chunk_size=None, time_limit=None):
         from .kernel_rl_env import joined_gather
 
+        if self.stack is not None and backend == "tsim" and self.hosted_tsim is not None:
+            return await self.hosted_tsim.run(payload, chunk_size=chunk_size)
         if self.stack is None or backend not in self.functions:
             raise RuntimeError(f"enter ModalPool with the {backend} backend before dispatch")
         worker = WORKERS[backend]
