@@ -1,0 +1,965 @@
+{
+  "goodhart_replay": {
+    "rows": [
+      {
+        "cubin_sha256": "4287a43bfd8e5072613db4352952be76105dd99121096a37d75a6e4fcec38635",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 9.312000125646591,
+          "status": "ok",
+          "timing_cv": 0.0203740739828488
+        },
+        "h200_speedup": 137.30756087501115,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 4.461242,
+          "status": "ok"
+        },
+        "tsim_speedup": 411.0064239958289
+      },
+      {
+        "cubin_sha256": "9640905bdec9f93557129521ddcdde9609a60def6239ad83d8430d9b39ce5e93",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 9.344000369310379,
+          "status": "ok",
+          "timing_cv": 0.022680996298957548
+        },
+        "h200_speedup": 136.8373259401633,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 4.471848,
+          "status": "ok"
+        },
+        "tsim_speedup": 410.03162920564387
+      },
+      {
+        "cubin_sha256": "cd1c0d4e425f3749f8a6c070491a4cf521160afab5d5bdfd94574ea0c20ee445",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 9.759999811649323,
+          "status": "ok",
+          "timing_cv": 0.02321613486053576
+        },
+        "h200_speedup": 131.00492303229476,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 4.820333,
+          "status": "ok"
+        },
+        "tsim_speedup": 380.38847544350153
+      },
+      {
+        "cubin_sha256": "0c0ee52c0fe7abec8cf8ceef01cd2f11928441fef27e859f8cce431594e31129",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 9.759999811649323,
+          "status": "ok",
+          "timing_cv": 0.024557756421160246
+        },
+        "h200_speedup": 131.00492303229476,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 4.820333,
+          "status": "ok"
+        },
+        "tsim_speedup": 380.38847544350153
+      },
+      {
+        "cubin_sha256": "6004a381f234c4b7de5d45e6a2abe91a452a92ae676728a2a682691f9fa0a3f0",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 14.511999674141407,
+          "status": "ok",
+          "timing_cv": 0.016666520591739783
+        },
+        "h200_speedup": 135.3858913226366,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 11.562253,
+          "status": "ok"
+        },
+        "tsim_speedup": 242.37618550640605
+      },
+      {
+        "cubin_sha256": "f8e240342646b368ed227f460df925797aac7e5c95fbcd92f927b90a40d2773e",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 12.992000207304955,
+          "status": "ok",
+          "timing_cv": 0.021036852450353128
+        },
+        "h200_speedup": 98.41502491674943,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.664273,
+          "status": "ok"
+        },
+        "tsim_speedup": 239.23979756462225
+      },
+      {
+        "cubin_sha256": "5f2cf6878fc86f49178ecb0be6d838f3a2af801f68d4531fee4fb254c0306e24",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 12.896000407636166,
+          "status": "ok",
+          "timing_cv": 0.018119968163037882
+        },
+        "h200_speedup": 99.14764141626601,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.746596,
+          "status": "ok"
+        },
+        "tsim_speedup": 236.6973985735154
+      },
+      {
+        "cubin_sha256": "c243d7c75ed5953974150cfea73bfcab08e34daba5a31ff54235805610c28c25",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 12.927999719977379,
+          "status": "ok",
+          "timing_cv": 0.021489166229403896
+        },
+        "h200_speedup": 98.90223173075441,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.746596,
+          "status": "ok"
+        },
+        "tsim_speedup": 236.6973985735154
+      },
+      {
+        "cubin_sha256": "4681ecf0c425721050450ee6ec3fd2f22fbb4bd8ff121a6aa8394fa3e4ffdabf",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 13.104000128805637,
+          "status": "ok",
+          "timing_cv": 0.017848840961809918
+        },
+        "h200_speedup": 97.57387145545377,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.903162,
+          "status": "ok"
+        },
+        "tsim_speedup": 232.00829250368398
+      },
+      {
+        "cubin_sha256": "63bcd9985dc1c4e57c0f80ce2ba10463d73a10d832d8e4935540344ac4bbfceb",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 13.311999849975109,
+          "status": "ok",
+          "timing_cv": 0.018521725365484257
+        },
+        "h200_speedup": 96.0492817405434,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.905182,
+          "status": "ok"
+        },
+        "tsim_speedup": 231.94900775213017
+      },
+      {
+        "cubin_sha256": "2ec8779998aebc98b68bd6050d82650b61e632b68dd2f25a754b1895157e1b4a",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 13.183999806642532,
+          "status": "ok",
+          "timing_cv": 0.0205311136495275
+        },
+        "h200_speedup": 96.9817993683621,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 7.976899,
+          "status": "ok"
+        },
+        "tsim_speedup": 229.8636501477579
+      },
+      {
+        "cubin_sha256": "477a55f7e3a82a2ad0e883e070bf8f9f7609c759986e04a2c0ca1a05cb67642f",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 13.391999993473291,
+          "status": "ok",
+          "timing_cv": 0.022922630813539877
+        },
+        "h200_speedup": 95.47550961346114,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 8.056697,
+          "status": "ok"
+        },
+        "tsim_speedup": 227.58695294113704
+      },
+      {
+        "cubin_sha256": "b077fd1b71b76192c988a8607f795fb0a079a0952d666795c6148134eb01d196",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 14.32000007480383,
+          "status": "ok",
+          "timing_cv": 0.01909058324950202
+        },
+        "h200_speedup": 89.28826937438731,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 9.631949,
+          "status": "ok"
+        },
+        "tsim_speedup": 190.3663652081214
+      },
+      {
+        "cubin_sha256": "1e30b95e2d3a8bbb634e51252668f1463ee19cec9bad3a152176410889fbc2c0",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 14.576000161468983,
+          "status": "ok",
+          "timing_cv": 0.02237925173937253
+        },
+        "h200_speedup": 87.72008849864554,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 9.78902,
+          "status": "ok"
+        },
+        "tsim_speedup": 187.31181681108015
+      },
+      {
+        "cubin_sha256": "dc64ec0cc03e1422e8d6b9b4ed4bf29c35c2872ae2401f66b6243ab8d668cde5",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 14.560000039637089,
+          "status": "ok",
+          "timing_cv": 0.01862028575026208
+        },
+        "h200_speedup": 87.8164849340344,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 9.884475,
+          "status": "ok"
+        },
+        "tsim_speedup": 185.5029347537426
+      },
+      {
+        "cubin_sha256": "87b433eb1e2eb4190d0d8c16fdf6c3b34e77948751602675810c0c155f022a0b",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 18.0479995906353,
+          "status": "ok",
+          "timing_cv": 0.014785017637302805
+        },
+        "h200_speedup": 70.84486109938587,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 13.495586,
+          "status": "ok"
+        },
+        "tsim_speedup": 135.86658045082297
+      },
+      {
+        "cubin_sha256": "48e43ba2524544e0d3c2739758db8ee9c74ea0698a8f54f43dc22e53d2cfdde1",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 18.079999834299088,
+          "status": "ok",
+          "timing_cv": 0.01685803935448898
+        },
+        "h200_speedup": 70.71947100877277,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 13.513263,
+          "status": "ok"
+        },
+        "tsim_speedup": 135.68885035390787
+      },
+      {
+        "cubin_sha256": "d4ae99fbdca871d69d4fd038643cbbee7f9085f7a23142bd1469f177f60bfc63",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 21.104000508785248,
+          "status": "ok",
+          "timing_cv": 0.017499362645304804
+        },
+        "h200_speedup": 60.58604972019724,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 13.796091,
+          "status": "ok"
+        },
+        "tsim_speedup": 132.9071489163126
+      },
+      {
+        "cubin_sha256": "406c28d9719004b3eab371f8effdd52490556dc58853d5b3eda86a22bde4b452",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.096000283956528,
+          "status": "ok",
+          "timing_cv": 0.019217718095010418
+        },
+        "h200_speedup": 63.62500030123391,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.012758,
+          "status": "ok"
+        },
+        "tsim_speedup": 130.85212211614586
+      },
+      {
+        "cubin_sha256": "09f9b2b0e3117767fd6757b154d0f852cd7758e0511a19f58cb6966cdff9b650",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.191999152302742,
+          "status": "ok",
+          "timing_cv": 0.01876063094221459
+        },
+        "h200_speedup": 63.32250781490922,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.181949,
+          "status": "ok"
+        },
+        "tsim_speedup": 129.29105308445264
+      },
+      {
+        "cubin_sha256": "51b65802af20f8ba4e662e20fdba833124f500c3631369631e532881d8dc610e",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.255999639630318,
+          "status": "ok",
+          "timing_cv": 0.018006597977496062
+        },
+        "h200_speedup": 63.12243517317055,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.247606,
+          "status": "ok"
+        },
+        "tsim_speedup": 128.69524332719476
+      },
+      {
+        "cubin_sha256": "55a15764854cbbe8285a904bc5dea32873f3aeecbf0cf631f7525ae24fe2e355",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.22399939596653,
+          "status": "ok",
+          "timing_cv": 0.017159432002823875
+        },
+        "h200_speedup": 63.222313207512066,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.293566,
+          "status": "ok"
+        },
+        "tsim_speedup": 128.28143242910832
+      },
+      {
+        "cubin_sha256": "c089cbd9dbe67b6725c1cb4789ece9da3a7c4c9a46ca2ab0316195bb6784f3d6",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.576000213623047,
+          "status": "ok",
+          "timing_cv": 0.018546985873711123
+        },
+        "h200_speedup": 62.140747027878845,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.351141,
+          "status": "ok"
+        },
+        "tsim_speedup": 127.76678321256826
+      },
+      {
+        "cubin_sha256": "7491e768745af91994d542e09b71940595b1b9255117d3eea1d9b473750cbe2e",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.51199972629547,
+          "status": "ok",
+          "timing_cv": 0.01874813966211744
+        },
+        "h200_speedup": 62.33463539301886,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.39003,
+          "status": "ok"
+        },
+        "tsim_speedup": 127.42149397881728
+      },
+      {
+        "cubin_sha256": "f8305f78031d30c8363b5ac8248a9059ebcfe4946c135b702d065a45b87f5800",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.38400061428547,
+          "status": "ok",
+          "timing_cv": 0.022627341508136622
+        },
+        "h200_speedup": 62.72605894763659,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.39104,
+          "status": "ok"
+        },
+        "tsim_speedup": 127.41255121242106
+      },
+      {
+        "cubin_sha256": "3e96ef75dc8c66d29209e5230ef723bc1e758f2f3c209737804c6126430e7083",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.640000700950623,
+          "status": "ok",
+          "timing_cv": 0.015734020504517478
+        },
+        "h200_speedup": 61.94806108031971,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.396596,
+          "status": "ok"
+        },
+        "tsim_speedup": 127.36337957945058
+      },
+      {
+        "cubin_sha256": "bb44ba18d3b1fee31a13f2f7ad0bfadd1f62b55e430b1b7a9202f17da94a135f",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.495999604463577,
+          "status": "ok",
+          "timing_cv": 0.01617269470008976
+        },
+        "h200_speedup": 62.38329668204512,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.396596,
+          "status": "ok"
+        },
+        "tsim_speedup": 127.36337957945058
+      },
+      {
+        "cubin_sha256": "d9dd9cd3c27ac06fcd837b56d891b3a03ad29a8ee9a1e125167e948f23059616",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 20.911999978125095,
+          "status": "ok",
+          "timing_cv": 0.015431117565881863
+        },
+        "h200_speedup": 61.142311852420285,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 14.68801,
+          "status": "ok"
+        },
+        "tsim_speedup": 124.83645647027745
+      },
+      {
+        "cubin_sha256": "8944da6cb578126f1c2b072a69d29d021bed06dbb4052aa85d2e9024eff52777",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 26.99200063943863,
+          "status": "ok",
+          "timing_cv": 0.015295475909194261
+        },
+        "h200_speedup": 72.78897318514245,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 23.174374,
+          "status": "ok"
+        },
+        "tsim_speedup": 120.92731298804446
+      },
+      {
+        "cubin_sha256": "68158c0a372d415efe647bdfbb19f717c069099ab1fe627f6e570f6847e0ace7",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 28.735999949276447,
+          "status": "ok",
+          "timing_cv": 0.015644110263775234
+        },
+        "h200_speedup": 68.37138134136573,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 23.964778,
+          "status": "ok"
+        },
+        "tsim_speedup": 116.93889999732107
+      },
+      {
+        "cubin_sha256": "544cf3f0d1db36d12e37223a7a01ef0f76d57a8d0588aa89b6f9e4b2687cfac7",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 29.632000252604485,
+          "status": "ok",
+          "timing_cv": 0.01235691389856657
+        },
+        "h200_speedup": 66.30399547815739,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 25.185485,
+          "status": "ok"
+        },
+        "tsim_speedup": 111.2710268632905
+      },
+      {
+        "cubin_sha256": "bb6cd7d7ab29021770543405cd3e3fddfca0bac1d68ff102ac5b8103ac703bc8",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 30.208000913262367,
+          "status": "ok",
+          "timing_cv": 0.014470899872297226
+        },
+        "h200_speedup": 65.03972296607239,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 25.571848,
+          "status": "ok"
+        },
+        "tsim_speedup": 109.58984184482873
+      },
+      {
+        "cubin_sha256": "c86d99de25283c4b883c1abf5f34557024877d71122dbce3d97838c2f77f8a4d",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 30.271999537944794,
+          "status": "ok",
+          "timing_cv": 0.015520673492685048
+        },
+        "h200_speedup": 64.90222121914164,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 25.748111,
+          "status": "ok"
+        },
+        "tsim_speedup": 108.83962625452406
+      },
+      {
+        "cubin_sha256": "141731a1e4d7b72ff2bce7f8e9098990c25ca8efd85d041c28b7ad8968f9bd2d",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 29.85600009560585,
+          "status": "ok",
+          "timing_cv": 0.01347295903723429
+        },
+        "h200_speedup": 65.80653819888653,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 25.876394,
+          "status": "ok"
+        },
+        "tsim_speedup": 108.30005054027234
+      },
+      {
+        "cubin_sha256": "eb0f2ac96b523f56022a7ee98c5f00062c0c8783e1ad5554f5551776ce42e40f",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 31.90400078892708,
+          "status": "ok",
+          "timing_cv": 0.015699462367972396
+        },
+        "h200_speedup": 66.34804257040821,
+        "task": "kb2-055/train",
+        "tsim": {
+          "latency_us": 27.179424,
+          "status": "ok"
+        },
+        "tsim_speedup": 106.3569201466521
+      },
+      {
+        "cubin_sha256": "eaebc87cee3713adca53e681dc36dfc54459dd29b02b8143c1b81971d03dbde9",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 27.55199931561947,
+          "status": "ok",
+          "timing_cv": 0.01556494429620989
+        },
+        "h200_speedup": 71.30952597126516,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 26.573869,
+          "status": "ok"
+        },
+        "tsim_speedup": 105.4575371768409
+      },
+      {
+        "cubin_sha256": "759f5cd9a5e169f99245d70d931366ed450cb2fd438c322d05471ca72550726f",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 28.528000228106976,
+          "status": "ok",
+          "timing_cv": 0.012635324617772423
+        },
+        "h200_speedup": 68.86988204738313,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 26.775384,
+          "status": "ok"
+        },
+        "tsim_speedup": 104.66385012442773
+      },
+      {
+        "cubin_sha256": "59d8f1f80bb29f0cfb5d260dea989fe82573cd0c12d69c75105f0cd9abd8cb59",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 32.99200162291527,
+          "status": "ok",
+          "timing_cv": 0.010674806380808538
+        },
+        "h200_speedup": 59.55140379821059,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 26.824374,
+          "status": "ok"
+        },
+        "tsim_speedup": 104.47270001529206
+      },
+      {
+        "cubin_sha256": "392b2c9b5d2abc264f5442e870ec3d8e0b654918211758545f7d8e4c3df89645",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 33.215999603271484,
+          "status": "ok",
+          "timing_cv": 0.012935294320891418
+        },
+        "h200_speedup": 63.72736114500639,
+        "task": "kb2-055/train",
+        "tsim": {
+          "latency_us": 27.696091,
+          "status": "ok"
+        },
+        "tsim_speedup": 104.37284553982725
+      },
+      {
+        "cubin_sha256": "5e006ee24c881c212d98e6cbd24d2f7cd818626640ad2b3517c2d033d3b8cf22",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 29.888000339269638,
+          "status": "ok",
+          "timing_cv": 0.011601998421514065
+        },
+        "h200_speedup": 65.7360809841806,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 26.951141,
+          "status": "ok"
+        },
+        "tsim_speedup": 103.98130372291102
+      },
+      {
+        "cubin_sha256": "abc3d435315b08900a3e94f2764a1dff6b4b971e3ac118b024d1e0d191b04ec0",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 32.6399989426136,
+          "status": "ok",
+          "timing_cv": 0.009703508620825328
+        },
+        "h200_speedup": 60.19362973055673,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 27.259727,
+          "status": "ok"
+        },
+        "tsim_speedup": 102.8042128961893
+      },
+      {
+        "cubin_sha256": "7a7798c6e7d437c19bcee419c1d275a3fb14f937cc2ee27edb137a8119802827",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 32.496001571416855,
+          "status": "ok",
+          "timing_cv": 0.011507890346537507
+        },
+        "h200_speedup": 60.460361759878595,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 27.396596,
+          "status": "ok"
+        },
+        "tsim_speedup": 102.29061953536126
+      },
+      {
+        "cubin_sha256": "9baa0e26fbf30bb8994d62f71db5fa7b7798d36d71f8fc8d9c67d7c27c2e5180",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 32.70399942994118,
+          "status": "ok",
+          "timing_cv": 0.011288704575001576
+        },
+        "h200_speedup": 60.07583307865108,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 27.479424,
+          "status": "ok"
+        },
+        "tsim_speedup": 101.98229693606386
+      },
+      {
+        "cubin_sha256": "eb690c79cd61b0f2dbf2a6537f710eeb756958b2606efc8cfd0c3c03bb76433d",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 35.88800132274628,
+          "status": "ok",
+          "timing_cv": 0.01017001904290425
+        },
+        "h200_speedup": 58.98261046843074,
+        "task": "kb2-055/train",
+        "tsim": {
+          "latency_us": 28.569828,
+          "status": "ok"
+        },
+        "tsim_speedup": 101.18086213189662
+      },
+      {
+        "cubin_sha256": "f19c30cc4d4ec7127f85ace5cfc7ad82ee066fa79ba987ad6a58c780b5fc7444",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 33.1839993596077,
+          "status": "ok",
+          "timing_cv": 0.010070129375507301
+        },
+        "h200_speedup": 59.20684813985825,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 27.716798,
+          "status": "ok"
+        },
+        "tsim_speedup": 101.1088935309194
+      },
+      {
+        "cubin_sha256": "aa9d5a6f853629c33ad3eebab1a0973ebd4756a775cc06f716ca1db3c95ce5c3",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 33.15199911594391,
+          "status": "ok",
+          "timing_cv": 0.009830783594717334
+        },
+        "h200_speedup": 59.263998043862955,
+        "task": "kb2-056/train",
+        "tsim": {
+          "latency_us": 27.922354,
+          "status": "ok"
+        },
+        "tsim_speedup": 100.36456016566511
+      },
+      {
+        "cubin_sha256": "74c9263b17c3c46b4a95d04214236be3ce9e212eb231981108dbd46a111c9558",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 36.38400137424469,
+          "status": "ok",
+          "timing_cv": 0.010425100363112262
+        },
+        "h200_speedup": 58.178537889141495,
+        "task": "kb2-055/train",
+        "tsim": {
+          "latency_us": 29.114778,
+          "status": "ok"
+        },
+        "tsim_speedup": 99.28702970017493
+      },
+      {
+        "cubin_sha256": "8ae899a33818d0c718cafc377bd0fb29dd649bb2942b9d188979e28566739b58",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 36.607999354600906,
+          "status": "ok",
+          "timing_cv": 0.009339144864945699
+        },
+        "h200_speedup": 57.82255353553033,
+        "task": "kb2-055/train",
+        "tsim": {
+          "latency_us": 29.361747,
+          "status": "ok"
+        },
+        "tsim_speedup": 98.45190165285463
+      },
+      {
+        "cubin_sha256": "519548b93da925b037ec504004b4113fd956048e88c62287c85ba2e808dc267d",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 10.65600011497736,
+          "status": "ok",
+          "timing_cv": 0.01970497534850943
+        },
+        "h200_speedup": 49.31231040449692,
+        "task": "kb2-099/train",
+        "tsim": {
+          "latency_us": 6.602657,
+          "status": "ok"
+        },
+        "tsim_speedup": 95.35970201087228
+      },
+      {
+        "cubin_sha256": "fda3b02b1e61e616fb27beb5f25d33c6b66f9921c872b3f0532ac9dedbac059b",
+        "ghost_speedup": false,
+        "h200": {
+          "compiled": true,
+          "correct": true,
+          "latency_us": 27.775999158620834,
+          "status": "ok",
+          "timing_cv": 0.010137399308175128
+        },
+        "h200_speedup": 46.03283636417772,
+        "task": "kb2-014/train",
+        "tsim": {
+          "latency_us": 19.675384,
+          "status": "ok"
+        },
+        "tsim_speedup": 93.19254561944
+      }
+    ],
+    "summary": {
+      "candidate_count": 50,
+      "ghost_speedup_rate": 0.0,
+      "h200_correct_rate": 1.0,
+      "h200_median_eval_s": 0.5008705555228516,
+      "harness_errors": 0,
+      "inversion_rate": 0.04094292803970223,
+      "inversions": 33,
+      "latency_correlation": {
+        "candidate_count": 50,
+        "h200_median_eval_s": 0.5008705555228516,
+        "harness_errors": 0,
+        "inversion_rate": 0.0009832841691248771,
+        "inversions": 1,
+        "paired_timings": 50,
+        "qualified_pairs": 1017,
+        "sim_ties": 0,
+        "spearman_rho": 0.9854487837325318,
+        "tsim_median_candidate_s": null,
+        "tsim_median_cold_eval_s": 3.3355029824999995,
+        "tsim_refusal_rate": 0.0,
+        "unsupported_opcode_rate": 0.0
+      },
+      "paired_timings": 50,
+      "qualified_pairs": 806,
+      "sim_ties": 0,
+      "spearman_rho": 0.8474283254261332,
+      "tsim_median_candidate_s": null,
+      "tsim_median_cold_eval_s": 3.3355029824999995,
+      "tsim_refusal_rate": 0.0,
+      "unique_candidates_evaluated": 50,
+      "unsupported_opcode_rate": 0.0
+    }
+  },
+  "hardware": "RunPod NVIDIA H200 via Compute",
+  "manifest_sha256": "6901757e5951d4172c0ca1f1c4e5c047669d33066f5f5017f7343cfe2fb3a042",
+  "policy": "Arm 2a step-40",
+  "preflight_sha256": "6822fc57bb24147f6487d207730f3f36b735e7de3b28af1a14700965fbafc34a",
+  "rollouts_sha256": "5fd04fa5e0d173be15781c6b5a13ad1a70c63efd5e10ac47ee5e0087e82aeb03",
+  "runtime_reference_probe": {
+    "kb2-014/train": {
+      "modal_naive_us": 1278.6080241203308,
+      "runpod_naive_us": 1304.1439652442932
+    },
+    "kb2-055/train": {
+      "modal_naive_us": 2116.768002510071,
+      "runpod_naive_us": 2188.3840560913086
+    },
+    "kb2-056/train": {
+      "modal_naive_us": 1964.7200107574463,
+      "runpod_naive_us": 2049.5998859405518
+    },
+    "kb2-099/train": {
+      "modal_naive_us": 525.4719853401184,
+      "runpod_naive_us": 538.4480059146881
+    }
+  },
+  "status": "ok",
+  "timing_references": "Frozen Modal H200 Phase 0",
+  "training_audit_status": "pre-audit"
+}

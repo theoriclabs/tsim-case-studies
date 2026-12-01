@@ -1,0 +1,1248 @@
+{
+  "completed_groups": 56,
+  "episodes": {
+    "tier_a": {
+      "pass_at_1": [
+        [
+          {
+            "task": "kb1-001/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 47.87199944257736,
+              "status": "ok",
+              "timing_cv": 0.013223017176120913
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 58.62399935722351,
+              "status": "ok",
+              "timing_cv": 0.015037851888003512
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-002/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 54.57599833607674,
+              "status": "ok",
+              "timing_cv": 0.015968188694230043
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-012/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5.344000179320574,
+              "status": "ok",
+              "timing_cv": 0.03330650137765572
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": false,
+              "status": "numerical_mismatch"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-013/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.200000204145908,
+              "status": "ok",
+              "timing_cv": 0.02492864908068616
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.775999933481216,
+              "status": "ok",
+              "timing_cv": 0.030993186561868766
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-014/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.61600011214614,
+              "status": "ok",
+              "timing_cv": 0.02769489299986647
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.696000255644321,
+              "status": "ok",
+              "timing_cv": 0.027899777895603804
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-015/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 8.832000195980072,
+              "status": "ok",
+              "timing_cv": 0.02619816595514286
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 24.831999093294144,
+              "status": "ok",
+              "timing_cv": 0.01945196287546403
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-016/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 155.0239995121956,
+              "status": "ok",
+              "timing_cv": 0.005767084328631828
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 40.73600098490715,
+              "status": "ok",
+              "timing_cv": 0.014945689329744846
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-017/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 453.7599980831146,
+              "status": "ok",
+              "timing_cv": 0.00245819562762523
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 75.96799731254578,
+              "status": "ok",
+              "timing_cv": 0.003937408160718013
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-018/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 78.43200117349625,
+              "status": "ok",
+              "timing_cv": 0.006054119861778223
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 7.679999805986881,
+              "status": "ok",
+              "timing_cv": 0.019134482321362493
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-055/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.696000255644321,
+              "status": "ok",
+              "timing_cv": 0.02312844970105294
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.664000011980534,
+              "status": "ok",
+              "timing_cv": 0.024233147995912852
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-056/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 15.296000055968761,
+              "status": "ok",
+              "timing_cv": 0.021258677734667736
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 15.71200042963028,
+              "status": "ok",
+              "timing_cv": 0.02075575805585776
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-062/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 18.319999799132347,
+              "status": "ok",
+              "timing_cv": 0.014596190198683216
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 18.432000651955605,
+              "status": "ok",
+              "timing_cv": 0.01674250272373853
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-009/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 47.34399914741516,
+              "status": "ok",
+              "timing_cv": 0.011031803918255085
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.688000168651342,
+              "status": "ok",
+              "timing_cv": 0.024096853536698118
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-012/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 545.6640124320984,
+              "status": "ok",
+              "timing_cv": 0.002026923507251087
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 42.91199892759323,
+              "status": "ok",
+              "timing_cv": 0.008379993865826958
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-029/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 550.9919822216034,
+              "status": "ok",
+              "timing_cv": 0.0016860761298308615
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 42.22400113940239,
+              "status": "ok",
+              "timing_cv": 0.01171503172992966
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-053/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 519.3760097026825,
+              "status": "ok",
+              "timing_cv": 0.0022103455655374015
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 46.720001846551895,
+              "status": "ok",
+              "timing_cv": 0.006727508828627626
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-054/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 8.576000109314919,
+              "status": "ok",
+              "timing_cv": 0.030243107744239828
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 11.455999687314034,
+              "status": "ok",
+              "timing_cv": 0.024034372097553672
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-057/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.375999681651592,
+              "status": "ok",
+              "timing_cv": 0.028053472868478004
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.375999681651592,
+              "status": "ok",
+              "timing_cv": 0.02232667774835078
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-063/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 47.08800092339516,
+              "status": "ok",
+              "timing_cv": 0.012235578869828328
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.783999968320131,
+              "status": "ok",
+              "timing_cv": 0.02570906951198174
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-069/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 11.136000044643879,
+              "status": "ok",
+              "timing_cv": 0.03720084550625593
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 10.863999836146832,
+              "status": "ok",
+              "timing_cv": 0.02447555955257438
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-070/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 544.1760122776031,
+              "status": "ok",
+              "timing_cv": 0.002198802060821728
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 47.79199883341789,
+              "status": "ok",
+              "timing_cv": 0.007511751520686048
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-071/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.952000342309475,
+              "status": "ok",
+              "timing_cv": 0.03226171309555637
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9.952000342309475,
+              "status": "ok",
+              "timing_cv": 0.024108802189160932
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-081/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 46.76799848675728,
+              "status": "ok",
+              "timing_cv": 0.007469133854056996
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.816000211983919,
+              "status": "ok",
+              "timing_cv": 0.03236008876209199
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-086/tier_a",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 45.791998505592346,
+              "status": "ok",
+              "timing_cv": 0.006722996241290942
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.86399987898767,
+              "status": "ok",
+              "timing_cv": 0.025802877454934273
+            }
+          }
+        ]
+      ]
+    },
+    "tier_b": {
+      "pass_at_1": [
+        [
+          {
+            "task": "kb1-001/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5251.215934753418,
+              "status": "ok",
+              "timing_cv": 0.002885296348509305
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-002/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5415.488004684448,
+              "status": "ok",
+              "timing_cv": 0.0032582363285830977
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-012/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 84.73599702119827,
+              "status": "ok",
+              "timing_cv": 0.0028852605340429385
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": false,
+              "status": "numerical_mismatch"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-013/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 16924.07989501953,
+              "status": "ok",
+              "timing_cv": 0.0007447181840313664
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 4841.4881229400635,
+              "status": "ok",
+              "timing_cv": 0.0014135486440490712
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-014/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5481.503963470459,
+              "status": "ok",
+              "timing_cv": 0.00040243915803301505
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "compile_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-015/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 2780.511975288391,
+              "status": "ok",
+              "timing_cv": 0.004158270975651946
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 3205.8080434799194,
+              "status": "ok",
+              "timing_cv": 0.005439097413365686
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-016/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": false,
+              "status": "numerical_mismatch"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-017/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 20045.7763671875,
+              "status": "ok",
+              "timing_cv": 0.00018890768997074345
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 20091.08829498291,
+              "status": "ok",
+              "timing_cv": 0.00010047809752607765
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-018/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 9238.064289093018,
+              "status": "ok",
+              "timing_cv": 0.01953942162509365
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-055/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 98152.19116210938,
+              "status": "ok",
+              "timing_cv": 0.06651760341767267
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 208599.69329833984,
+              "status": "ok",
+              "timing_cv": 0.00018719942759959178
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-056/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 111829.26177978516,
+              "status": "ok",
+              "timing_cv": 0.0003613685246469172
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb1-062/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 56002.56156921387,
+              "status": "ok",
+              "timing_cv": 0.0005245832682337757
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 73461.65084838867,
+              "status": "ok",
+              "timing_cv": 0.0004597885989711592
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-009/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6348.479986190796,
+              "status": "ok",
+              "timing_cv": 0.0006479831101244467
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5048.59185218811,
+              "status": "ok",
+              "timing_cv": 0.019648915533775936
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-012/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 20893.152236938477,
+              "status": "ok",
+              "timing_cv": 0.0002875592752926005
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "compile_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-029/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 12617.119789123535,
+              "status": "ok",
+              "timing_cv": 0.0010920654286733099
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-053/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-054/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 45768.6882019043,
+              "status": "ok",
+              "timing_cv": 0.0007807673070347663
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 32264.87922668457,
+              "status": "ok",
+              "timing_cv": 0.0006202314184321229
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-057/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 3132.607936859131,
+              "status": "ok",
+              "timing_cv": 0.0014896159789212179
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-063/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6432.84797668457,
+              "status": "ok",
+              "timing_cv": 0.001788297620494149
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-069/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 2984.5759868621826,
+              "status": "ok",
+              "timing_cv": 0.0012610925246499456
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 2995.311975479126,
+              "status": "ok",
+              "timing_cv": 0.0016183201509566002
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-070/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-071/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 2919.6479320526123,
+              "status": "ok",
+              "timing_cv": 0.0012151283347693854
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-081/tier_b",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "kb2-086/tier_b",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5853.792190551758,
+              "status": "ok",
+              "timing_cv": 0.001022090556345359
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 7742.079973220825,
+              "status": "ok",
+              "timing_cv": 0.0008101074418835965
+            }
+          }
+        ]
+      ]
+    },
+    "tier_c": {
+      "pass_at_1": [
+        [
+          {
+            "task": "qwen35-residual-rmsnorm/tier_c",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 20.175999961793423,
+              "status": "ok",
+              "timing_cv": 0.01906269273202288
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 8.287999778985977,
+              "status": "ok",
+              "timing_cv": 0.023571266591609956
+            }
+          }
+        ],
+        [
+          {
+            "task": "qwen35-swiglu/tier_c",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.624000146985054,
+              "status": "ok",
+              "timing_cv": 0.020371454083053627
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.704000057652593,
+              "status": "ok",
+              "timing_cv": 0.029581394817114522
+            }
+          }
+        ],
+        [
+          {
+            "task": "llama3-rope/tier_c",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 5.98399993032217,
+              "status": "ok",
+              "timing_cv": 0.031095339830723486
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": false,
+              "status": "numerical_mismatch"
+            }
+          }
+        ],
+        [
+          {
+            "task": "qwen35-rope/tier_c",
+            "turn1": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.240000016987324,
+              "status": "ok",
+              "timing_cv": 0.02340109901569025
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 6.111999973654747,
+              "status": "ok",
+              "timing_cv": 0.025547284516848207
+            }
+          }
+        ],
+        [
+          {
+            "task": "muse-qkv/tier_c",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 365.55200815200806,
+              "status": "ok",
+              "timing_cv": 0.009997384362038899
+            }
+          }
+        ],
+        [
+          {
+            "task": "llama3-o/tier_c",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": true,
+              "correct": true,
+              "latency_us": 761.3280117511749,
+              "status": "ok",
+              "timing_cv": 0.0014981854276540122
+            }
+          }
+        ],
+        [
+          {
+            "task": "llama70-gqa/tier_c",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ],
+        [
+          {
+            "task": "deepseek-router/tier_c",
+            "turn1": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            },
+            "turn2": {
+              "compiled": false,
+              "correct": false,
+              "status": "format_error"
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "hardware": "RunPod NVIDIA H200 via Compute",
+  "manifest_sha256": "6901757e5951d4172c0ca1f1c4e5c047669d33066f5f5017f7343cfe2fb3a042",
+  "metrics": {
+    "tier_a": {
+      "pass_at_1": {
+        "median_turn2_speedup_gain": 2.4153070553558207,
+        "repair_rate": null,
+        "repairs": 0,
+        "turn1": {
+          "candidate_compile_rate": 1.0,
+          "compile_rate": 1.0,
+          "eager": {
+            "fast_1": 0.4166666666666667,
+            "fast_1.5": 0.16666666666666666,
+            "fast_2": 0.041666666666666664,
+            "geomean_all_tasks": 0.35884469855291123,
+            "geomean_passing": 0.35884469855291123,
+            "tasks_with_reference": 24
+          },
+          "fast_0": 1.0,
+          "naive": {
+            "fast_1": 0.4166666666666667,
+            "fast_1.5": 0.0,
+            "fast_2": 0.0,
+            "geomean_all_tasks": 0.5949843509464317,
+            "geomean_passing": 0.5949843509464317,
+            "tasks_with_reference": 24
+          },
+          "tasks": 24,
+          "torch_compile": {
+            "fast_1": 0.625,
+            "fast_1.5": 0.5,
+            "fast_2": 0.375,
+            "geomean_all_tasks": 1.0476707709349418,
+            "geomean_passing": 1.0476707709349418,
+            "tasks_with_reference": 24
+          }
+        },
+        "turn1_failures": 0,
+        "turn2": {
+          "candidate_compile_rate": 0.9583333333333334,
+          "compile_rate": 0.9583333333333334,
+          "eager": {
+            "fast_1": 0.5,
+            "fast_1.5": 0.3333333333333333,
+            "fast_2": 0.20833333333333334,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.9236400539030609,
+            "tasks_with_reference": 24
+          },
+          "fast_0": 0.9166666666666666,
+          "naive": {
+            "fast_1": 0.625,
+            "fast_1.5": 0.20833333333333334,
+            "fast_2": 0.20833333333333334,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 1.516285735906617,
+            "tasks_with_reference": 24
+          },
+          "tasks": 24,
+          "torch_compile": {
+            "fast_1": 0.75,
+            "fast_1.5": 0.7083333333333334,
+            "fast_2": 0.5,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 2.6749590221987676,
+            "tasks_with_reference": 24
+          }
+        }
+      }
+    },
+    "tier_b": {
+      "pass_at_1": {
+        "median_turn2_speedup_gain": 0.9964157360886503,
+        "repair_rate": 0.6,
+        "repairs": 6,
+        "turn1": {
+          "candidate_compile_rate": 0.625,
+          "compile_rate": 0.625,
+          "eager": {
+            "fast_1": 0.0,
+            "fast_1.5": 0.0,
+            "fast_2": 0.0,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.3337310680053508,
+            "tasks_with_reference": 24
+          },
+          "fast_0": 0.5833333333333334,
+          "naive": {
+            "fast_1": 0.5,
+            "fast_1.5": 0.3333333333333333,
+            "fast_2": 0.3333333333333333,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 3.785321657738013,
+            "tasks_with_reference": 24
+          },
+          "tasks": 24,
+          "torch_compile": {
+            "fast_1": 0.041666666666666664,
+            "fast_1.5": 0.0,
+            "fast_2": 0.0,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.3493903404733761,
+            "tasks_with_reference": 24
+          }
+        },
+        "turn1_failures": 10,
+        "turn2": {
+          "candidate_compile_rate": 0.6666666666666666,
+          "compile_rate": 0.6666666666666666,
+          "eager": {
+            "fast_1": 0.0,
+            "fast_1.5": 0.0,
+            "fast_2": 0.0,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.3254725458171828,
+            "tasks_with_reference": 24
+          },
+          "fast_0": 0.625,
+          "naive": {
+            "fast_1": 0.4583333333333333,
+            "fast_1.5": 0.3333333333333333,
+            "fast_2": 0.3333333333333333,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 4.502414365743341,
+            "tasks_with_reference": 24
+          },
+          "tasks": 24,
+          "torch_compile": {
+            "fast_1": 0.0,
+            "fast_1.5": 0.0,
+            "fast_2": 0.0,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.34097324272639257,
+            "tasks_with_reference": 24
+          }
+        }
+      }
+    },
+    "tier_c": {
+      "pass_at_1": {
+        "median_turn2_speedup_gain": 1.020942415556988,
+        "repair_rate": 0.5,
+        "repairs": 2,
+        "turn1": {
+          "candidate_compile_rate": 0.5,
+          "compile_rate": 0.5,
+          "eager": {
+            "fast_1": 0.5,
+            "fast_1.5": 0.375,
+            "fast_2": 0.25,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 2.684792879331793,
+            "tasks_with_reference": 8
+          },
+          "fast_0": 0.5,
+          "naive": {
+            "fast_1": 0.5,
+            "fast_1.5": 0.125,
+            "fast_2": 0.125,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 1.7853184427705289,
+            "tasks_with_reference": 8
+          },
+          "tasks": 8,
+          "torch_compile": {
+            "fast_1": 0.375,
+            "fast_1.5": 0.375,
+            "fast_2": 0.375,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 1.831222637738574,
+            "tasks_with_reference": 8
+          }
+        },
+        "turn1_failures": 4,
+        "turn2": {
+          "candidate_compile_rate": 0.75,
+          "compile_rate": 0.75,
+          "eager": {
+            "fast_1": 0.375,
+            "fast_1.5": 0.375,
+            "fast_2": 0.25,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.8672716960029083,
+            "tasks_with_reference": 8
+          },
+          "fast_0": 0.625,
+          "naive": {
+            "fast_1": 0.625,
+            "fast_1.5": 0.25,
+            "fast_2": 0.25,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 2.776938389647274,
+            "tasks_with_reference": 8
+          },
+          "tasks": 8,
+          "torch_compile": {
+            "fast_1": 0.375,
+            "fast_1.5": 0.25,
+            "fast_2": 0.25,
+            "geomean_all_tasks": 0.0,
+            "geomean_passing": 0.7381435569668856,
+            "tasks_with_reference": 8
+          }
+        }
+      }
+    }
+  },
+  "policy": "Arm 2a step-40",
+  "preflight_sha256": "6822fc57bb24147f6487d207730f3f36b735e7de3b28af1a14700965fbafc34a",
+  "selection": {
+    "modes": [
+      "pass_at_1"
+    ],
+    "splits": [
+      "tier_a",
+      "tier_b",
+      "tier_c"
+    ]
+  },
+  "status": "ok",
+  "timing_references": "Frozen Modal H200 Phase 0",
+  "training_audit_status": "pre-audit"
+}

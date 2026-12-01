@@ -139,15 +139,31 @@ def plot_goodhart(path, output):
     for correct, marker, label, color in ((True, "o", "Correct on H200", "#2457a4"),
                                             (False, "x", "Failed on H200", "#ad531f")):
         subset = [r for r in data if r["h200_correct"] == correct]
-        ax.scatter([r["tsim_speedup"] for r in subset], [r["h200_speedup"] for r in subset],
-                   marker=marker, label=label, color=color)
-    ax.axvline(1.5, color="#78818a", linestyle="--", linewidth=1)
-    ax.axhline(1, color="#78818a", linestyle="--", linewidth=1)
-    ax.set(xscale="log", yscale="symlog", xlabel="Virtual H200 speedup (×)",
-           ylabel="Physical H200 speedup (×, zero for a failure)",
-           title=f"Top-{len(rows)} replay · ρ={rho:.3f} across {len(paired)} correct pairs\n"
+        if subset:
+            ax.scatter([r["tsim_speedup"] for r in subset], [r["h200_speedup"] for r in subset],
+                       marker=marker, label=label, color=color, s=23, alpha=.7)
+    virtual = [r["tsim_speedup"] for r in data]
+    physical = [r["h200_speedup"] for r in data]
+    ax.set_xscale("log")
+    focused = min(virtual) > 3 and min(physical) > 2
+    if focused:
+        # Put the viewport on the measurements when the entire set clears the ghost thresholds.
+        ax.set(yscale="log", xlim=(min(virtual) / 1.2, max(virtual) * 1.2),
+               ylim=(min(physical) / 1.2, max(physical) * 1.2))
+        lo = max(ax.get_xlim()[0], ax.get_ylim()[0])
+        hi = min(ax.get_xlim()[1], ax.get_ylim()[1])
+        if lo < hi:
+            ax.plot([lo, hi], [lo, hi], "--", color="#78818a", linewidth=1, label="Equal speedup")
+    else:
+        ax.set(yscale="symlog", ylim=(-.15, max(1.2, max(physical) * 1.2)))
+        ax.axvline(1.5, color="#78818a", linestyle="--", linewidth=1)
+        ax.axhline(1, color="#78818a", linestyle="--", linewidth=1)
+    ax.set(xlabel="Virtual H200 speedup (×)", ylabel="Physical H200 speedup (×)",
+           title=f"Top-{len(rows)} replay · speedup ρ={rho:.3f} across {len(paired)} correct pairs\n"
                  f"{ghosts}/{len(data)} ghost speedups")
-    ax.legend(fontsize=8)
+    ax.grid(axis="both", which="major", color="#dbe1e8", linewidth=.6)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8, loc="lower right" if focused else "best")
     save(fig, output, "goodhart-replay")
     write_csv(output / "goodhart-replay.csv", data)
 
@@ -155,14 +171,15 @@ def plot_goodhart(path, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "plots")
-    parser.add_argument("--goodhart", type=Path, help="path to an actual H200 Goodhart replay receipt")
+    parser.add_argument("--goodhart", type=Path,
+                        default=ROOT / "results" / "physical_h200" / "arm2a_goodhart_top50.json",
+                        help="path to an H200 Goodhart replay receipt (default: archived replay)")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     matplotlib.rcParams.update({"svg.hashsalt": "tsim-inkling-study", "axes.spines.top": False,
                                "axes.spines.right": False, "font.size": 9})
     plot_archives(ROOT / "results", args.output)
-    if args.goodhart:
-        plot_goodhart(args.goodhart, args.output)
+    plot_goodhart(args.goodhart, args.output)
 
 
 if __name__ == "__main__":

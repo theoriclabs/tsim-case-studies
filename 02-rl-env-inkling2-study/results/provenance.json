@@ -254,5 +254,41 @@
       "export_sha256": "d9f9494277eb8d6b6c296542f62529c8e8a8ab98ddca43859f317fba09a357e9",
       "sanitized": false
     }
+  },
+  "physical_h200_export": {
+    "source_commit": "9fa6d6c36cba24b792f73a55b68c1f737eb71b77",
+    "source_tree": "experiments/inkling2_rl/results/fast_physical_eval/compute_h200",
+    "files": {
+      "physical_h200/arm2a_step40_pass1.json": {
+        "source_sha256": "d30bc5036a710f48d350b188ff70fc2c4ce22cf63590ba8eeacc40e2070f7f38",
+        "source_sidecar_verified": true,
+        "sanitized": true,
+        "export_sha256": "eff1cd0c0d6034b9f121fec60f03958454ef2f57a31d92a04496af43d49b8e66"
+      },
+      "physical_h200/arm1_v1_step40_pass1.json": {
+        "source_sha256": "e3ea1b6fc28bf81cae46e98d9d1e58b8af5474abf022e224bd1b91a3e1e8ef06",
+        "source_sidecar_verified": true,
+        "sanitized": true,
+        "export_sha256": "aa09baf5eb9b0151c99ffdccad2ba49b84a0b62bd997253e515212cb2b3b0816"
+      },
+      "physical_h200/arm1_v2_step22_pass1.json": {
+        "source_sha256": "768dfac1d3fe25216ebb97e36de959751627f9ba9f3a443c7bbbff08365f5bf1",
+        "source_sidecar_verified": true,
+        "sanitized": true,
+        "export_sha256": "f781e1476c7b920ba60cacba51ff78b65dc9abbb2bd80f932aa5a1a936d25fb2"
+      },
+      "physical_h200/arm2a_goodhart_top50.json": {
+        "source_sha256": "b4dfe89f2e6a402944b471e4c5f8803d8abf93514788a692404b799f02aaeef3",
+        "source_sidecar_verified": true,
+        "sanitized": true,
+        "export_sha256": "17dcdbfe344d31c249f9ace91379c43409eeee06e15601556cdab39992f83f13"
+      },
+      "physical_h200/compute_spend.json": {
+        "source_sha256": "efeeda8535697ec23a7e868ba2499242b987a741a044b12ad9a302fcb9a7ccb2",
+        "source_sidecar_verified": true,
+        "sanitized": true,
+        "export_sha256": "19b1eb3fef614b7d5de46c888ca02ac9460324dda2c79434c386baa509ee6705"
+      }
+    }
   }
 }
