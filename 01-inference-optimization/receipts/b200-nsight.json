@@ -1,0 +1,629 @@
+{
+  "suite": "tsim_ncu_6_archetype_profile_shape_v1",
+  "sku": "b200",
+  "arch": "sm_100a",
+  "timer_backend": "cupti_concurrent_kernel_32ns",
+  "cupti_kernel_struct": "CUpti_ActivityKernel10",
+  "l2_flush_mib": 160,
+  "gpu_wall_seconds": 46.43,
+  "quantization_audit": {
+    "sample_count": 9,
+    "quantum_us": 2.048,
+    "near_quantum_count": 0,
+    "near_quantum_fraction": 0.0,
+    "distinct_values": 9,
+    "quantized_detected": false
+  },
+  "device": {
+    "name": "NVIDIA B200",
+    "compute_capability": "10.0",
+    "sm_count": 148,
+    "l2_cache_bytes": 132644864,
+    "nvidia_smi": "NVIDIA B200, 620.70.06, 1965 MHz, 1965 MHz"
+  },
+  "archetype_profiles": [
+    {
+      "id": "compute_bf16_gemm",
+      "entry": "compute_bf16_gemm",
+      "expected_bottleneck": "compute",
+      "grid": [
+        132,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "n_elems": 33792,
+      "arg3": 512,
+      "cubin_sha256": "9fbada39888438af3825df431082be2915fe0de51fdbd83b58ebfa4e0c616223",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": false,
+        "median_us": 6.0,
+        "p10_us": 5.824,
+        "p90_us": 6.208
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "compute_bf16_gemm",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.01,
+              "lts__t_sector_hit_rate.pct": 14.86,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 9.23,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.02,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 3.85,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 32.8
+            },
+            "dominant_bottleneck": "latency"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.01,
+          "lts__t_sector_hit_rate.pct": 14.86,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 9.23,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.02,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 3.85,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 32.8
+        },
+        "dominant_bottleneck": "latency",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "compute_bf16_gemm.bin",
+          "132"
+        ]
+      }
+    },
+    {
+      "id": "hbm_streaming_rmsnorm",
+      "entry": "hbm_streaming_rmsnorm",
+      "expected_bottleneck": "memory_bw",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "n_elems": 67108864,
+      "arg3": 16777216,
+      "cubin_sha256": "748fa693cc7ed348c0bacfde80e38a542a1656ceda2b7dc5f33b0364467e1b93",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": true,
+        "median_us": 85.568,
+        "p10_us": 85.216,
+        "p90_us": 85.92
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "hbm_streaming_rmsnorm",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 78.55,
+              "lts__t_sector_hit_rate.pct": 0.03,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 93.93,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.11,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.27,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 0.88,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 2.85
+            },
+            "dominant_bottleneck": "memory_bw"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 78.55,
+          "lts__t_sector_hit_rate.pct": 0.03,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 93.93,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.11,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.27,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 0.88,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 2.85
+        },
+        "dominant_bottleneck": "memory_bw",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "hbm_streaming_rmsnorm.bin",
+          "4096"
+        ]
+      }
+    },
+    {
+      "id": "l2_resident_swizzled",
+      "entry": "l2_resident_swizzled",
+      "expected_bottleneck": "l2_cache",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "n_elems": 1048576,
+      "arg3": 32,
+      "cubin_sha256": "11b588585dcacc76b7ef6562e620a6076e37e40e8b5b5ec87c6264bce913c4e6",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": false,
+        "median_us": 3.904,
+        "p10_us": 3.744,
+        "p90_us": 4.064
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "l2_resident_swizzled",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 4.69,
+              "lts__t_sector_hit_rate.pct": 74.28,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 74.86,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.59,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.1,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 3.3,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 4.59
+            },
+            "dominant_bottleneck": "l2_cache"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 4.69,
+          "lts__t_sector_hit_rate.pct": 74.28,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 74.86,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.59,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.1,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 3.3,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 4.59
+        },
+        "dominant_bottleneck": "l2_cache",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "l2_resident_swizzled.bin",
+          "256"
+        ]
+      }
+    },
+    {
+      "id": "barrier_heavy_reduction",
+      "entry": "barrier_heavy_reduction",
+      "expected_bottleneck": "sync",
+      "grid": [
+        132,
+        1,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "n_elems": 67584,
+      "arg3": 256,
+      "cubin_sha256": "75d8e5461018955fcf025600f08d76ea48456cc11c287ddc72cb3f22820e8516",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": false,
+        "median_us": 19.264,
+        "p10_us": 19.04,
+        "p90_us": 19.456
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "barrier_heavy_reduction",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.16,
+              "lts__t_sector_hit_rate.pct": 13.84,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 46.5,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 2.04,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.04,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.05,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 29.42,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 10.11
+            },
+            "dominant_bottleneck": "sync"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.16,
+          "lts__t_sector_hit_rate.pct": 13.84,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 46.5,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 2.04,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.04,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.05,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 29.42,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 10.11
+        },
+        "dominant_bottleneck": "sync",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "barrier_heavy_reduction.bin",
+          "132"
+        ]
+      }
+    },
+    {
+      "id": "tma_tensor_pipeline",
+      "entry": "tma_tensor_pipeline",
+      "expected_bottleneck": "smem_or_mio",
+      "grid": [
+        132,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "n_elems": 16896,
+      "arg3": 128,
+      "cubin_sha256": "0738c05d387f93ab15640e7b026cbd28f582a6843257f6be667a62f384ec0292",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": false,
+        "median_us": 5.712,
+        "p10_us": 5.504,
+        "p90_us": 5.92
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "tma_tensor_pipeline",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.11,
+              "lts__t_sector_hit_rate.pct": 15.15,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 18.35,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 9.87,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 35.41,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 17.86
+            },
+            "dominant_bottleneck": "smem_or_mio"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.11,
+          "lts__t_sector_hit_rate.pct": 15.15,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 18.35,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 9.87,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 35.41,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 17.86
+        },
+        "dominant_bottleneck": "smem_or_mio",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "tma_tensor_pipeline.bin",
+          "132"
+        ]
+      }
+    },
+    {
+      "id": "multi_cta_scaling_1_132_g1",
+      "entry": "multi_cta_scaling_1_132",
+      "expected_bottleneck": "scaling_ladder",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "n_elems": 16896,
+      "arg3": 64,
+      "cubin_sha256": "5c14b116d160f4b3d1a72f3dad5c769e586aecd655a991052b560d76f8ce1ef9",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": true,
+        "median_us": 2.192,
+        "p10_us": 1.888,
+        "p90_us": 2.464
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "multi_cta_scaling_1_132",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.01,
+              "lts__t_sector_hit_rate.pct": 46.31,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 44.61,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 6.54,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 16.33
+            },
+            "dominant_bottleneck": "memory_bw"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.01,
+          "lts__t_sector_hit_rate.pct": 46.31,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 44.61,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 6.54,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 16.33
+        },
+        "dominant_bottleneck": "memory_bw",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "multi_cta_scaling_1_132.bin",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "multi_cta_scaling_1_132_g16",
+      "entry": "multi_cta_scaling_1_132",
+      "expected_bottleneck": "scaling_ladder",
+      "grid": [
+        16,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "n_elems": 16896,
+      "arg3": 64,
+      "cubin_sha256": "5c14b116d160f4b3d1a72f3dad5c769e586aecd655a991052b560d76f8ce1ef9",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": true,
+        "median_us": 2.208,
+        "p10_us": 1.92,
+        "p90_us": 2.336
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "multi_cta_scaling_1_132",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.03,
+              "lts__t_sector_hit_rate.pct": 31.44,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 42.67,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 6.96,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.91
+            },
+            "dominant_bottleneck": "memory_bw"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.03,
+          "lts__t_sector_hit_rate.pct": 31.44,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 42.67,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 6.96,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.91
+        },
+        "dominant_bottleneck": "memory_bw",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "multi_cta_scaling_1_132.bin",
+          "16"
+        ]
+      }
+    },
+    {
+      "id": "multi_cta_scaling_1_132_g64",
+      "entry": "multi_cta_scaling_1_132",
+      "expected_bottleneck": "scaling_ladder",
+      "grid": [
+        64,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "n_elems": 16896,
+      "arg3": 64,
+      "cubin_sha256": "5c14b116d160f4b3d1a72f3dad5c769e586aecd655a991052b560d76f8ce1ef9",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": true,
+        "median_us": 2.256,
+        "p10_us": 2.016,
+        "p90_us": 2.336
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "multi_cta_scaling_1_132",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.1,
+              "lts__t_sector_hit_rate.pct": 14.56,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 43.76,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 7.99,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.16
+            },
+            "dominant_bottleneck": "memory_bw"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.1,
+          "lts__t_sector_hit_rate.pct": 14.56,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 43.76,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 7.99,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.16
+        },
+        "dominant_bottleneck": "memory_bw",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "multi_cta_scaling_1_132.bin",
+          "64"
+        ]
+      }
+    },
+    {
+      "id": "multi_cta_scaling_1_132_g132",
+      "entry": "multi_cta_scaling_1_132",
+      "expected_bottleneck": "scaling_ladder",
+      "grid": [
+        132,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "n_elems": 16896,
+      "arg3": 64,
+      "cubin_sha256": "5c14b116d160f4b3d1a72f3dad5c769e586aecd655a991052b560d76f8ce1ef9",
+      "cupti": {
+        "launches": 60,
+        "cold_l2": true,
+        "median_us": 2.304,
+        "p10_us": 2.08,
+        "p90_us": 2.464
+      },
+      "ncu": {
+        "kernels": [
+          {
+            "kernel": "multi_cta_scaling_1_132",
+            "metrics": {
+              "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.18,
+              "lts__t_sector_hit_rate.pct": 8.92,
+              "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 40.7,
+              "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+              "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 8.64,
+              "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.04
+            },
+            "dominant_bottleneck": "memory_bw"
+          }
+        ],
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.18,
+          "lts__t_sector_hit_rate.pct": 8.92,
+          "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 40.7,
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct": 0.0,
+          "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 8.64,
+          "smsp__warp_issue_stalled_wait_per_warp_active.pct": 15.04
+        },
+        "dominant_bottleneck": "memory_bw",
+        "ok": true,
+        "cmd": [
+          "/usr/local/cuda/bin/ncu",
+          "--clock-control",
+          "none",
+          "--csv",
+          "--target-processes",
+          "all",
+          "--metrics",
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct",
+          "multi_cta_scaling_1_132.bin",
+          "132"
+        ]
+      }
+    }
+  ]
+}

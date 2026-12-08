@@ -1,0 +1,2 @@
+modal>=0.73.0
+matplotlib==3.11.2

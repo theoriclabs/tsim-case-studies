@@ -10,6 +10,7 @@ from lib.cuda_harness import measure_preregistered_bundle_cupti
 ROOT = Path(__file__).resolve().parent
 DEVICES = {
     "h200": ("H200", 4.54, 96, "h200"),
+    "b200": ("B200", 6.25, 160, "gpu"),
     "b300": ("B300", 6.25, 160, "gpu"),
 }
 

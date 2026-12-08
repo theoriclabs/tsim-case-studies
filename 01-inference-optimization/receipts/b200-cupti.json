@@ -1,0 +1,363 @@
+{
+  "platform": "modal/B200",
+  "timer_backend": "cupti_concurrent_kernel_32ns",
+  "cupti_kernel_struct": "CUpti_ActivityKernel10",
+  "interleaved_trials": true,
+  "interleave_seed": 20261127,
+  "device": {
+    "name": "NVIDIA B200",
+    "compute_capability": "10.0",
+    "sm_count": 148,
+    "l2_cache_bytes": 132644864,
+    "nvidia_smi_before": "NVIDIA B200, 620.70.06, 1965 MHz, 1965 MHz, 183359 MiB, 30.69, 210.46 W",
+    "nvidia_smi_warm": "1965 MHz, 1965 MHz, P0",
+    "nvidia_smi_after": "1965 MHz, 32.12, 319.49 W"
+  },
+  "gpu_wall_seconds": 1.57,
+  "estimated_modal_usd": 0.0027,
+  "cold_l2": true,
+  "l2_flush_mib": 160,
+  "warmup": 20,
+  "launches": 200,
+  "preregistered_sha256": "e16b355a4c2c6c1cbf03a63ea3065548411f81773a591bda22bc555f10be2e15",
+  "quantization_audit": {
+    "sample_count": 19,
+    "quantum_us": 2.048,
+    "near_quantum_count": 0,
+    "near_quantum_fraction": 0.0,
+    "distinct_values": 19,
+    "quantized_detected": false
+  },
+  "results": [
+    {
+      "task": "llm_fused_res_rmsnorm_d4096",
+      "candidates": [
+        {
+          "id": "r00_naive_1t_row",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "f0df4f2d4f0ee3e9045526c7b17785a395129384e3370de6c2b772546a448bc3",
+          "tsim_cycles": 642198,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 239.389,
+          "gpu_p10_us": 237.694,
+          "gpu_p90_us": 240.83
+        },
+        {
+          "id": "r14_vec4_1pass_b512",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "cb13bad38dc1f6ce92c507a6aec314ad95d79abbe06c6b7ec6f841553d72a5a4",
+          "tsim_cycles": 3848,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06,
+          "gpu_median_us": 3.584,
+          "gpu_p10_us": 3.488,
+          "gpu_p90_us": 3.776
+        },
+        {
+          "id": "r05_scalar_shfl_b512",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "c27e5f2248ddd98d6a410136df2e2dd4b0994b9a2e10f84133f31fe4aafee433",
+          "tsim_cycles": 4580,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06,
+          "gpu_median_us": 4.207,
+          "gpu_p10_us": 4.096,
+          "gpu_p90_us": 4.384
+        },
+        {
+          "id": "r10_vec4_2pass_b256",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "e77f7b9d37ef702c8bf452a5c32798feafa8073286df713f1658552874c5fbd9",
+          "tsim_cycles": 6154,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06,
+          "gpu_median_us": 5.056,
+          "gpu_p10_us": 4.895,
+          "gpu_p90_us": 5.248
+        },
+        {
+          "id": "r07_vec2_shfl_b256",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "505b6b909bc6b2d9a48dcf9c4c43cd6b961e063d269f5d7a5dab7da81191631d",
+          "tsim_cycles": 7394,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06,
+          "gpu_median_us": 6.016,
+          "gpu_p10_us": 5.824,
+          "gpu_p90_us": 6.176
+        },
+        {
+          "id": "r06_vec2_shfl_b128",
+          "entry": "fused_res_rmsnorm",
+          "cubin_sha256": "69b395dde158f9f6ee59b2403a217277932bd5f9490b8102bc89bcae136ee25d",
+          "tsim_cycles": 13131,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 1e-06,
+          "gpu_median_us": 9.28,
+          "gpu_p10_us": 9.12,
+          "gpu_p90_us": 9.472
+        }
+      ],
+      "ranking_metrics": {
+        "n": 6,
+        "spearman_rho": 1.0,
+        "kendall_tau_b": 1.0,
+        "inversions_all": 0,
+        "pairs_nontied": 15,
+        "inversions_gt10pct": 0,
+        "pairs_gt10pct": 15,
+        "actual_ties": 0,
+        "mae_pct": 145002.98,
+        "mean_signed_err_pct": 145002.98,
+        "max_abs_err_pct": 268165.46,
+        "top1_match": true
+      }
+    },
+    {
+      "task": "llm_fused_swiglu_d14336",
+      "candidates": [
+        {
+          "id": "r00_naive_scalar_b64",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "3d20df10ff1ecc106f89cb85f6611a4f231548f7e6056f5519e3440ad663c127",
+          "tsim_cycles": 1776,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 3.648,
+          "gpu_p10_us": 3.488,
+          "gpu_p90_us": 3.68
+        },
+        {
+          "id": "r06_vec2_fastexp_b512",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "f7fd52fb9183a319eccfd453b85fc1341377579e8b3b6f2443dbd92aa9a892f9",
+          "tsim_cycles": 1695,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 2.496,
+          "gpu_p10_us": 2.4,
+          "gpu_p90_us": 2.624
+        },
+        {
+          "id": "r09_vec4_fastexp_b512",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "a7105107388a07d73a3c91d76625de6891186e89f9cb8682e3e3022301b70f9d",
+          "tsim_cycles": 1725,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 2.464,
+          "gpu_p10_us": 2.4,
+          "gpu_p90_us": 2.656
+        },
+        {
+          "id": "r01_scalar_b128",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "931327e430f3231a0a6998ddf19967b77de5a14f158420fdfb9d699a37c63a7a",
+          "tsim_cycles": 1792,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 2.784,
+          "gpu_p10_us": 2.655,
+          "gpu_p90_us": 2.816
+        },
+        {
+          "id": "r03_scalar_b512",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "a5790843010cfca54d0848239ec8c5074c69b55180beaf81fd09b106e79effc0",
+          "tsim_cycles": 1877,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 2.592,
+          "gpu_p10_us": 2.432,
+          "gpu_p90_us": 2.752
+        },
+        {
+          "id": "r11_vec4_ilp4_b256",
+          "entry": "fused_swiglu",
+          "cubin_sha256": "6de8875e97c85df6781bdc5649c902fc963067c1b694684abf0cac2287951274",
+          "tsim_cycles": 3506,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 3.471,
+          "gpu_p10_us": 3.392,
+          "gpu_p90_us": 3.616
+        }
+      ],
+      "ranking_metrics": {
+        "n": 6,
+        "spearman_rho": 0.5429,
+        "kendall_tau_b": 0.3333,
+        "inversions_all": 5,
+        "pairs_nontied": 15,
+        "inversions_gt10pct": 2,
+        "pairs_gt10pct": 10,
+        "actual_ties": 0,
+        "mae_pct": 70632.05,
+        "mean_signed_err_pct": 70632.05,
+        "max_abs_err_pct": 100908.35,
+        "top1_match": false
+      }
+    },
+    {
+      "task": "llm_decode_proj_m16_n256_k512",
+      "candidates": [
+        {
+          "id": "r00_naive_scalar_gemm",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "174aa6023710195eab39bc13c355c9fd2ac028a69290061a12d90e3cbf285571",
+          "tsim_cycles": 74327,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 46.463,
+          "gpu_p10_us": 45.727,
+          "gpu_p90_us": 47.2
+        },
+        {
+          "id": "r11_warp_stream_smem_a_w8",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "6f0142c6359493cd665b9632f96a318b9a8e00372e45190a133b7d2e767a86b4",
+          "tsim_cycles": 17900,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 12.383,
+          "gpu_p10_us": 12.128,
+          "gpu_p90_us": 12.672
+        },
+        {
+          "id": "r01_vec4_direct_16x16",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "06831d0724f5664607da2d7d48cad18fee135bce89e2e6cc17672b9e6e1fdd1e",
+          "tsim_cycles": 50515,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 1e-06,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 32.912,
+          "gpu_p10_us": 31.263,
+          "gpu_p90_us": 34.208
+        },
+        {
+          "id": "r09_regtile_16x32_k64_t4x2",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "5d9f75d1180367822cfff8057707947ff4f7e91911e827fbf35672b4571e3e68",
+          "tsim_cycles": 56012,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 34.623,
+          "gpu_p10_us": 34.207,
+          "gpu_p90_us": 35.007
+        },
+        {
+          "id": "r08_regtile_16x64_k64_t2x4",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "6f90899720cb9793a28d333c7c35aa61d1f418007282b86b5baad449e25cf57e",
+          "tsim_cycles": 62271,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 45.871,
+          "gpu_p10_us": 45.472,
+          "gpu_p90_us": 46.208
+        },
+        {
+          "id": "r07_regtile_16x64_k32_t2x4",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "8b62b976f7dcca19079a6928b306f7a18205b74f7492bc3bf3b548d22f3f3779",
+          "tsim_cycles": 84141,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 67.695,
+          "gpu_p10_us": 66.879,
+          "gpu_p90_us": 68.607
+        },
+        {
+          "id": "r03_smem_tile_16x16_k32",
+          "entry": "proj_gemm_nt",
+          "cubin_sha256": "2e6e1389ad796cf326a8152101e6266121c34105920b250670efa96f147e9ce1",
+          "tsim_cycles": 187405,
+          "tsim_predicted_us": null,
+          "correct": true,
+          "max_abs_err": 0.0,
+          "max_rel_l2_err": 0.0,
+          "gpu_median_us": 75.04,
+          "gpu_p10_us": 74.655,
+          "gpu_p90_us": 75.423
+        }
+      ],
+      "ranking_metrics": {
+        "n": 7,
+        "spearman_rho": 1.0,
+        "kendall_tau_b": 1.0,
+        "inversions_all": 0,
+        "pairs_nontied": 21,
+        "inversions_gt10pct": 0,
+        "pairs_gt10pct": 19,
+        "actual_ties": 0,
+        "mae_pct": 161267.44,
+        "mean_signed_err_pct": 161267.44,
+        "max_abs_err_pct": 249640.14,
+        "top1_match": true
+      }
+    }
+  ],
+  "multilaunch_layer": {
+    "baseline": {
+      "ids": [
+        "r00_naive_1t_row",
+        "r00_naive_scalar_b64",
+        "r00_naive_scalar_gemm"
+      ],
+      "gpu_median_us": 289.053,
+      "gpu_p10_us": 287.581,
+      "gpu_p90_us": 290.621,
+      "kernel_sum_median_us": 288.51
+    },
+    "winner": {
+      "ids": [
+        "r14_vec4_1pass_b512",
+        "r06_vec2_fastexp_b512",
+        "r11_warp_stream_smem_a_w8"
+      ],
+      "gpu_median_us": 33.808,
+      "gpu_p10_us": 33.28,
+      "gpu_p90_us": 35.359,
+      "kernel_sum_median_us": 18.72
+    },
+    "gpu_speedup": 8.55
+  },
+  "published_preregistered_sha256": "72181d8c7d8c87fd1df72f2d034251349992497173197c2ace505e35abc4af06"
+}

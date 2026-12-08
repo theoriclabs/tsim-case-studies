@@ -1,10 +1,12 @@
 # Provenance and notices
 
-## TSim campaigns
+## TSim campaigns (H200, B200, B300)
 
-The inference evidence comes from TSim revision `8aad534`. The CUPTI verifier and receipts were introduced at `6851642`. The earlier CUDA-event receipts came from `482aeec`. The round source reconstruction uses `b842c3e` for H200 and `482aeec` for B300. Each of the 38 matched physical receipts points to a Cubin compiled from an archived Theoric CUDA source. The public bundles retain these matched sources and Cubins. The compiled payloads are CUDA ELF device objects from the campaign source. Running the physical verifier requires a separately installed NVIDIA driver, CUDA toolkit, and CUPTI. [CUDA Toolkit license](https://docs.nvidia.com/cuda/archive/12.9.1/eula/index.html)
+The historical inference campaign evidence comes from TSim revision `8aad534`. The CUPTI verifier and receipts were introduced at `6851642`. The earlier CUDA-event receipts came from `482aeec`. The round source reconstruction uses `b842c3e` for H200 and B200, and `482aeec` for B300. Each of the **57 matched physical receipts** (`20` H200, `19` B200, `18` B300) points to a Cubin compiled from an archived Theoric CUDA source. The public bundles retain these matched sources and Cubins. The compiled payloads are CUDA ELF device objects from the campaign source. Running the physical verifier requires either Modal (`modal_verify.py` / `modal_compare.py`) or a separately installed NVIDIA driver, CUDA toolkit, and CUPTI (`verify_silicon.py`). [CUDA Toolkit license](https://docs.nvidia.com/cuda/archive/12.9.1/eula/index.html)
 
-The [release provenance map](01-inference-optimization/receipts/release-provenance.json) records original and public digests for the inference receipts and traces that had deployment URLs, provider call IDs, or temporary paths removed. The physical receipts retain the historical preregistration digest and identify the public bundle digest separately. Cubin bytes, per-candidate digests, and measurements are preserved.
+The calibrated replay ([01-inference-optimization/receipts/calibrated-replay.json](01-inference-optimization/receipts/calibrated-replay.json)) originates from TSim revision `93320f7f6bd793757c80c1859582de29abf21813` (`docs/benchmarks/current_simulator_replay.json`, post-`THE-270..273` fair-share HBM queueing, warm L1.5 ICache, and predicated-off issue fixes) replaying the exact 57 immutable preregistered `.cubin` digests against their physical `32 ns` Modal CUPTI receipts without mutating any historical bundle or measurement.
+
+The [release provenance map](01-inference-optimization/receipts/release-provenance.json) records original and public digests for the inference receipts, calibrated replay, and traces that had deployment URLs, provider call IDs, or temporary paths removed. The physical receipts retain the historical preregistration digest and identify the public bundle digest separately. Cubin bytes, per-candidate digests, and measurements are preserved.
 
 ## Qwen3.5 serving evidence
 

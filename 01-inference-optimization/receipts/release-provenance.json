@@ -37,6 +37,26 @@
     "receipts/historical-events/b300.json": {
       "source_sha256": "88ca34e26563be3cab1196dc32a7d355973e69c42f0c8654eda71b0c7ef1eedc",
       "export_sha256": "df6e0de6de5a3ac9b8317a21cccd3a7aca96384248cd84a51cd5e583eac6afaf"
+    },
+    "receipts/b200-preregistered.json": {
+      "source_sha256": "e16b355a4c2c6c1cbf03a63ea3065548411f81773a591bda22bc555f10be2e15",
+      "export_sha256": "72181d8c7d8c87fd1df72f2d034251349992497173197c2ace505e35abc4af06"
+    },
+    "receipts/b200-cupti.json": {
+      "source_sha256": "a656606e5b2cad66af341cdb17707a7c45a573b743eb8a617c9e04d57dc47bfb",
+      "export_sha256": "bc008847cfd4775fc99f1ef05a8f3da1090e7a93ae8b6d319ed82680292cd141"
+    },
+    "receipts/b200-nsight.json": {
+      "source_sha256": "16ceb9ed696b62124dacaf77db11e30994e86c345e519a6eda9ae5d51c02b99d",
+      "export_sha256": "d1f28ddee13b12d6415d2c67a787ae413ac631972c4f6f04c99932ed410a78d4"
+    },
+    "traces/b200-campaign.json": {
+      "source_sha256": "fed8068670223d026838a9260efb4abf716e318097686eea68266b508423d29e",
+      "export_sha256": "10982a9736ad184777bf10dfc650d5fda1f613d93f89cd1c9d6c4ce46ccef727"
+    },
+    "receipts/calibrated-replay.json": {
+      "source_sha256": "ca5df55905e227a5ab0fdb215c76f59b7b643606babe5667bf5512a28faa23fc",
+      "export_sha256": "79c87a8af671b583aeda3b70fac5e1759ab9f4096924685acbc6cc4f0127b00a"
     }
   }
 }

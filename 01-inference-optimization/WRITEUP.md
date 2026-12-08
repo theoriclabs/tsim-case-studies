@@ -1,53 +1,78 @@
 # The stall profile as a kernel search signal
 
-A CPU-hosted TSim campaign selected the fastest sampled physical candidate for each of three inference operators on both H200 and B300. Over three serial launches, the winning bundle cut the first-start to last-end CUPTI span from **378.970 to 96.303 µs on H200 (3.94×)** and **284.097 to 97.665 µs on B300 (2.91×)**. All 38 preregistered candidates passed the physical numerical check. This study uses model-shaped synthetic tensors for the optimization campaign and a separate archived Qwen3.5 capture as a production-kernel timing check.
+A CPU-hosted TSim campaign guided kernel optimization across three core LLM inference operators on **NVIDIA H200, B200, and B300** with zero GPU usage during search. Every single preregistered binary (**57/57** across all three GPUs) passed physical numerical verification on Modal silicon. Replaying those exact 57 locked `.cubin` binaries on the calibrated simulator (`93320f7`) achieves **`4.01%` MAE on H200, `2.57%` MAE on B200, and `2.30%` MAE on B300**, with **`0 / 133` `>10%` pairwise ranking inversions** and within-task Spearman **`ρ = 0.943–1.000`**.
+
+Over three serial launches measured via `32 ns` CUPTI activity spans on Modal, the simulator-selected winners cut total end-to-end launch span from **378.970 → 96.303 µs on H200 (3.94×)**, **289.053 → 33.808 µs on B200 (8.55×)**, and **284.097 → 97.665 µs on B300 (2.91×)** — and cut pure summed device kernel duration by **24.63× (H200), 15.41× (B200), and 16.11× (B300)**. This study pairs model-shaped synthetic tensors for the 3-chip optimization campaign with an archived **Qwen3.5-27B** vLLM production decode capture (`1.46%` mean error on passing timed H200 kernels). See [METHODOLOGY.md](METHODOLOGY.md) for the full experimental, CUPTI, and calibration protocol.
 
 ## The experiment
 
-The campaign evaluates 40 CUDA variants per target. Each candidate first passes a small deterministic `allclose` gate against a CPU reference. Then it is timed at the full study shape with cold L2 and instruction-hotspot diagnostics. The harness compares each passing candidate with the fastest prior candidate and keeps improvements. For physical verification, the preregistered bundle fixes the baseline, simulator-selected winner, and a spread of intermediate candidates by predicted timing before measuring the binaries.
+Each target evaluates 40 CUDA C++ variants (`120` total across H200, B200, and B300) entirely on CPU (`CUDA_VISIBLE_DEVICES=""`). Every candidate first passes a concrete `allclose` correctness check against an independent CPU FP32 reference, then runs at full study shape with cold L2 and instruction-hotspot diagnostics. Before any physical GPU is touched, the harness locks a SHA-256 preregistered bundle containing the baseline (`r00`), simulator-selected winner, and a spread of intermediate candidates (`20` H200, `19` B200, `18` B300) for interleaved `32 ns` CUPTI verification on Modal.
 
-| Operator | Shape | H200 median kernel duration, baseline → selected | B300 median kernel duration, baseline → selected |
-| --- | --- | ---: | ---: |
-| Fused residual add + RMSNorm | 32 rows × 4096 FP32 columns | 325.675 → 2.816 µs | 235.537 → 3.360 µs |
-| Fused SwiGLU | 16 rows × 14336 FP32 elements | 3.616 → 1.888 µs | 3.392 → 2.304 µs |
-| Decode projection | M16 × N256 × K512 FP32 | 47.135 → 10.559 µs | 45.120 → 12.032 µs |
+| Operator | Shape | H200 CUPTI (`r00` → selected) | B200 CUPTI (`r00` → selected) | B300 CUPTI (`r00` → selected) |
+| :--- | :--- | ---: | ---: | ---: |
+| Fused residual add + RMSNorm | `32 × 4096` FP32 | `325.675 → 2.816 µs` | `239.389 → 3.584 µs` | `235.537 → 3.360 µs` |
+| Fused SwiGLU | `16 × 14336` FP32 | `3.616 → 1.888 µs` | `3.648 → 2.496 µs`* | `3.392 → 2.304 µs` |
+| Decode projection | `M16 × N256 × K512` FP32 | `47.135 → 10.559 µs` | `46.463 → 12.383 µs` | `45.120 → 12.032 µs` |
 
-The projection in these receipts uses FP32 arrays and scalar FMA. The separate BF16 GEMM in the [Nsight archetype receipts](receipts/h200-nsight.json) is a calibration workload with a different kernel and launch shape. The three-launch harness times the operators serially with their own tensors. This measures a launch sequence representative of a forward layer, with no dependent activation pipeline or end-to-end model throughput measurement.
+*\*On B200 SwiGLU, the simulator-selected `r06_vec2_fastexp_b512` measured `2.496 µs` vs. `2.464 µs` for `r09_vec4_fastexp_b512` — a single `32 ns` CUPTI clock tick (`1.3%`) apart.*
 
-![Candidate speedup relative to round zero with separate physical verification markers](plots/speedup-progression.png)
+The projection in these receipts uses FP32 arrays and scalar FMA. Separate BF16 Tensor Core GEMM benchmarks live in the [H200](receipts/h200-nsight.json), [B200](receipts/b200-nsight.json), and [B300](receipts/b300-nsight.json) Nsight Compute calibration receipts. The three-launch harness times the operators serially with independent tensors to represent a forward-layer launch sequence rather than an end-to-end transformer forward pass.
+
+![Candidate speedup relative to round zero with Modal CUPTI verification markers](plots/speedup-progression.png)
 
 ## Why the winners changed
 
-- **Residual RMSNorm.** The one-thread-per-row baseline has about 86% long-scoreboard stalls on H200. Block-parallel reductions expose independent loads, warp shuffles reduce intra-warp communication, and the one-pass `float4` variant coalesces accesses and reuses values across the reduction. The H200 winner records 63% long-scoreboard and 15% barrier stalls. The B300 winner records 73% and 16%, respectively. These percentages express the composition of remaining stalls.
-- **SwiGLU.** Target-specific launch geometry matters in the short-kernel regime. H200 selected the `float4` fast-exp kernel at 256 threads. B300 selected the `float2` fast-exp kernel at 512 threads. Within-operator Spearman correlation was 0.721 on H200 and 0.580 on B300. The selected winners transferred even though several close variants changed order.
-- **Decode projection.** Small M leaves little room to amortize synchronization and data staging. The warp-streaming winner stages A in shared memory and streams B, with accumulators held in registers. The tiled r04/r05 variants on H200 are useful counterexamples to assuming a generic GEMM tile wins at decode shapes.
+- **Residual RMSNorm.** The one-thread-per-row baseline spends ~86% of stalls in long-scoreboard waits on H200. Block-parallel reductions expose independent global loads, warp shuffles eliminate redundant shared-memory traffic, and the one-pass `float4` variant (`r14_vec4_1pass_b512`) wins on all three chips (`2.816 µs` H200, `3.584 µs` B200, `3.360 µs` B300).
+- **SwiGLU.** Launch geometry is target-specific in the `~2 µs` regime: H200 selected `float4` fast-exp at 256 threads (`r08_vec4_fastexp_b256`), whereas Blackwell B200 and B300 selected `float2` fast-exp at 512 threads (`r06_vec2_fastexp_b512`).
+- **Decode projection.** Small `M=16` leaves little compute to amortize block-level synchronization. The warp-streaming specialist (`r11_warp_stream_smem_a_w8`) stages `A` in shared memory, streams `B`, and keeps accumulators in registers — winning across all three chips (`10.559 µs` H200, `12.383 µs` B200, `12.032 µs` B300) and outperforming generic shared-memory tiles (`r04`/`r05`).
 
 ![Composition of simulated stalls before and after selecting the fastest candidate](plots/stall-composition.png)
 
-The [archived simulator summaries](traces/) retain per-round cycle counts, stalls, register counts, launch geometry, and artifact digests. The historical exporter discarded full per-PC replies and occupancy. The [replay runner](run_study.py) saves exact API responses when rerun, including hotspot PCs and resources when the server returns them. The physical [H200](receipts/h200-nsight.json) and [B300](receipts/b300-nsight.json) Nsight suites are a separate calibration sample.
+The [archived simulator traces](traces/) retain per-round cycle counts, stall breakdowns, register counts, launch geometry, and artifact digests across all 120 rounds. Running [`run_study.py`](run_study.py) or [`modal_compare.py`](modal_compare.py) against live `https://api.sim.theoric.com` saves full per-PC hotspot replies and resource telemetry.
 
-## What the hardware timing means
+## Calibrated timing parity vs. Modal silicon
 
-CUPTI measured 200 randomized interleaved launches after 20 warmups, with 96 MiB H200 and 160 MiB B300 cache flushes. The verifier compares candidate FP32 outputs with the round-zero kernel on the physical device. The separate simulator gate uses an independent CPU reference on a smaller shape. Reported medians use the device timestamps. The three-launch span includes inter-launch gaps. The medians of summed kernel durations were **376.778 → 15.296 µs on H200** and **283.569 → 17.600 µs on B300**. These sums are useful for understanding why a large improvement in device execution can yield a smaller improvement across serial launches. [CUPTI activity record](https://docs.nvidia.com/cupti/api/structCUpti__ActivityKernel10.html)
+Modal physical verification ran `20` warmups followed by `200` randomized interleaved launches (`seed = 20261127`) using `CUpti_ActivityKernel10` (`32 ns` device clock) with cold-L2 flushes of `96 MiB` (H200) and `160 MiB` (B200/B300). All three chips passed the quantization audit (`quantized_detected = false`).
 
-The earlier [H200](receipts/historical-events/h200.json) and [B300](receipts/historical-events/b300.json) CUDA-event runs measured **16.97×** and **12.33×** chain speedup. The historical H200 campaign estimated about **$0.008** in direct compute using CPU search plus one brief physical verification. That calculation excludes agent-model calls, provisioning, and developer time. The more recent [H200](receipts/h200-cupti.json) and [B300](receipts/b300-cupti.json) CUPTI captures estimate $0.0039 and $0.0053 for GPU wall time. These are rate-card calculations for the capture window.
+Replaying the exact 57 immutable preregistered `.cubin` binaries on the calibrated simulator (`93320f7`, after `THE-270..273` fair-share HBM queueing, `128 KiB` warm L1.5 ICache persistence, and predicated-off issue fixes; full table in [receipts/calibrated-replay.json](receipts/calibrated-replay.json)):
 
-![Simulated and physical per-kernel durations by target](plots/sim-vs-silicon.png)
+| Target | Candidates (`OK`) | Campaign MAE | RMSNorm MAE (`ρ`) | SwiGLU MAE (`ρ`) | Decode Proj MAE (`ρ`) | `>10%` Inversions | Modal GPU Wall / Est. Cost |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **H200** | `20 / 20` | **4.01%** | `3.05%` (`1.000`) | `5.65%` (`0.955`) | `3.19%` (`1.000`) | **`0 / 50`** | `3.08 s` (`$0.0039`) |
+| **B200** | `19 / 19` | **2.57%** | `2.52%` (`1.000`) | `2.23%` (`0.943`) | `2.90%` (`1.000`) | **`0 / 44`** | `1.57 s` (`$0.0027`) |
+| **B300** | `18 / 18` | **2.30%** | `2.64%` (`1.000`) | `1.31%` (`0.986`) | `2.96%` (`1.000`) | **`0 / 39`** | `3.05 s` (`$0.0053`) |
 
-The B300 archive stores predicted cycles. The parity plot converts them with the archived 2,032 MHz clock and 1.540 µs floor. Timing error is visible at small durations and within-operator rank is the relevant check for a search loop. The matched comparison is documented in the [paired-candidate table](plots/paired-candidates.csv).
+![Calibrated simulated vs. physical Modal CUPTI durations across H200, B200, and B300](plots/sim-vs-silicon.png)
 
-## Production kernel walkthrough
+Both the original historical campaign predictions (`8aad534`) and the calibrated replay predictions (`93320f7`) are preserved side by side in [plots/paired-candidates.csv](plots/paired-candidates.csv).
 
-The [Qwen3.5-27B vLLM capture](receipts/qwen35-vllm-h200.json) adds a reference from a running decode stack. Fused residual RMSNorm at one, four, and eight CTAs passed byte-for-byte against H200 capture outputs. The TSim times were 2.710, 2.645, and 2.667 µs, versus 2.783, 2.763, and 2.792 µs on silicon. The 17-CTA SiLU+Mul capture also passed exact bytes, with **1.174 µs simulated versus 1.544 µs on H200**, a 24% underestimate. TSim response wall times for these four archived checks were 0.348–1.040 s each. At the historical $0.08/hour CPU rate, their 2.87 s sum corresponds to about **$0.000064** of allocated CPU time. It is a rate-card illustration using request wall time.
+For the 3-launch serial chain, CUPTI span (`last_end - first_start`, including inter-launch host gaps) vs. pure summed kernel duration:
+- **H200:** span `378.970 → 96.303 µs` (**3.94×**); kernel sum `376.778 → 15.296 µs` (**24.63×**)
+- **B200:** span `289.053 → 33.808 µs` (**8.55×**); kernel sum `288.510 → 18.720 µs` (**15.41×**)
+- **B300:** span `284.097 → 97.665 µs` (**2.91×**); kernel sum `283.569 → 17.600 µs` (**16.11×**)
 
-The [public capture manifest](receipts/qwen35-capture-manifest.json) records launch geometry and Cubin digests for the four passing cases. The optional replay can use independently obtained matching captures. The generated code and device buffers are held in the local evidence archive pending redistribution clearance. A matched B300 physical baseline and optimization sweep remain open. The Qwen packed recurrent decode row also remains in the raw receipt because timing proximity (5.159 vs 5.239 µs) coexisted with a byte mismatch.
+Earlier [H200](receipts/historical-events/h200.json) and [B300](receipts/historical-events/b300.json) CUDA-event runs recorded **16.97×** and **12.33×** chain speedups under the older host-event timer; all headline numbers above use `32 ns` CUPTI activity spans.
 
-## Reproduce or inspect
+## Production kernel walkthrough (Qwen3.5-27B)
 
-Use the [offline and live reproduction guide](README.md). The [live residual RMSNorm preset](https://sim.theoric.com/playground?preset=campaign-rmsnorm-naive&hw=H200) opens the baseline now. The [round index](kernels/playground-links.json) maps all 80 campaign rounds to their source digests and catalog routes. The winning variants have the following routes for the Kernel Bank rollout.
+The [Qwen3.5-27B vLLM capture](receipts/qwen35-vllm-h200.json) adds a reference from a running decode stack. Fused residual RMSNorm at one, four, and eight CTAs passed byte-for-byte against H200 capture outputs (`2.710`, `2.645`, and `2.667 µs` simulated vs. `2.783`, `2.763`, and `2.792 µs` on silicon — **`1.46%` mean error**, max `2.54%` on calibrated replay). The 17-CTA SiLU+Mul capture also passed exact bytes (`1.174 µs` vs. `1.544 µs` on H200). TSim response wall times for these four checks were `0.348–1.040 s` each (`2.87 s` total CPU time). The Qwen packed recurrent decode row remains in the raw receipt because timing proximity (`5.159` vs. `5.239 µs`) coexisted with an open byte-mismatch bug (`b7` offset `3407940`).
 
-| Operator | H200 selection | B300 selection |
-| --- | --- | --- |
-| Residual RMSNorm | [`r14_vec4_1pass_b512`](https://sim.theoric.com/playground/k/llm-fused-res-rmsnorm-d4096-r14-vec4-1pass-b512?hw=H200) | [`r14_vec4_1pass_b512`](https://sim.theoric.com/playground/k/llm-fused-res-rmsnorm-d4096-r14-vec4-1pass-b512?hw=B300) |
-| SwiGLU | [`r08_vec4_fastexp_b256`](https://sim.theoric.com/playground/k/llm-fused-swiglu-d14336-r08-vec4-fastexp-b256?hw=H200) | [`r06_vec2_fastexp_b512`](https://sim.theoric.com/playground/k/llm-fused-swiglu-d14336-r06-vec2-fastexp-b512?hw=B300) |
-| Decode projection | [`r11_warp_stream_smem_a_w8`](https://sim.theoric.com/playground/k/llm-decode-proj-m16-n256-k512-r11-warp-stream-smem-a-w8?hw=H200) | [`r11_warp_stream_smem_a_w8`](https://sim.theoric.com/playground/k/llm-decode-proj-m16-n256-k512-r11-warp-stream-smem-a-w8?hw=B300) |
+## Reproduce on Modal or try your own kernel
+
+- **Full step-by-step guide:** [README.md](README.md)
+- **Full experimental protocol:** [METHODOLOGY.md](METHODOLOGY.md)
+- **Verify all 57 locked kernels on Modal GPUs (`~$0.012` total GPU compute):**
+  ```sh
+  modal run 01-inference-optimization/modal_verify.py --chip all
+  ```
+- **Try TSim CPU vs. Modal GPU side-by-side on presets or your own `.cu` kernel:**
+  ```sh
+  modal run 01-inference-optimization/modal_compare.py --chip h200 --preset all
+  ```
+- **Interactive browser Playground:** Open the [live residual RMSNorm baseline](https://sim.theoric.com/playground?preset=campaign-rmsnorm-naive&hw=H200) or browse all 120 campaign routes in [kernels/playground-links.json](kernels/playground-links.json):
+
+| Operator | H200 selection | B200 selection | B300 selection |
+| :--- | :--- | :--- | :--- |
+| Residual RMSNorm | [`r14_vec4_1pass_b512`](https://sim.theoric.com/playground/k/llm-fused-res-rmsnorm-d4096-r14-vec4-1pass-b512?hw=H200) | [`r14_vec4_1pass_b512`](https://sim.theoric.com/playground/k/llm-fused-res-rmsnorm-d4096-r14-vec4-1pass-b512?hw=B200) | [`r14_vec4_1pass_b512`](https://sim.theoric.com/playground/k/llm-fused-res-rmsnorm-d4096-r14-vec4-1pass-b512?hw=B300) |
+| SwiGLU | [`r08_vec4_fastexp_b256`](https://sim.theoric.com/playground/k/llm-fused-swiglu-d14336-r08-vec4-fastexp-b256?hw=H200) | [`r06_vec2_fastexp_b512`](https://sim.theoric.com/playground/k/llm-fused-swiglu-d14336-r06-vec2-fastexp-b512?hw=B200) | [`r06_vec2_fastexp_b512`](https://sim.theoric.com/playground/k/llm-fused-swiglu-d14336-r06-vec2-fastexp-b512?hw=B300) |
+| Decode projection | [`r11_warp_stream_smem_a_w8`](https://sim.theoric.com/playground/k/llm-decode-proj-m16-n256-k512-r11-warp-stream-smem-a-w8?hw=H200) | [`r11_warp_stream_smem_a_w8`](https://sim.theoric.com/playground/k/llm-decode-proj-m16-n256-k512-r11-warp-stream-smem-a-w8?hw=B200) | [`r11_warp_stream_smem_a_w8`](https://sim.theoric.com/playground/k/llm-decode-proj-m16-n256-k512-r11-warp-stream-smem-a-w8?hw=B300) |

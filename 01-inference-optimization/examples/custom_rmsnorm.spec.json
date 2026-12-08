@@ -1,0 +1,17 @@
+{
+  "name": "custom_rmsnorm_d4096",
+  "candidate_id": "vec4_2pass_b256",
+  "entry": "custom_fused_res_rmsnorm",
+  "grid": [32, 1, 1],
+  "block": [256, 1, 1],
+  "shared_mem_bytes": 0,
+  "flags": ["-O3"],
+  "seed": 111,
+  "buffers": {
+    "x": {"dtype": "fp32", "shape": [32, 4096], "access": "ro", "scale": 0.25},
+    "res": {"dtype": "fp32", "shape": [32, 4096], "access": "ro", "scale": 0.25},
+    "w": {"dtype": "fp32", "shape": [4096], "access": "ro", "scale": 0.25},
+    "out": {"dtype": "fp32", "shape": [32, 4096], "access": "wo"}
+  },
+  "args": ["buf:x", "buf:res", "buf:w", "buf:out", {"u64": 32}, {"u64": 4096}]
+}

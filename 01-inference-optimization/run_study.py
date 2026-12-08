@@ -382,7 +382,7 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run Phase 4 unattended CPU optimization campaigns against live tsim-api")
     ap.add_argument("--url", default=os.environ.get("TSIM_API_URL") or os.environ.get("TSIM_URL") or "https://api.sim.theoric.com")
-    ap.add_argument("--target", default="nvidia/h200_sxm", choices=("nvidia/h200_sxm", "nvidia/b300_sxm"))
+    ap.add_argument("--target", default="nvidia/h200_sxm", choices=("nvidia/h200_sxm", "nvidia/b200_sxm", "nvidia/b300_sxm"))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--output", type=Path, required=True, help="new directory for traces and predictions")
     ap.add_argument("--run-tag", default=time.strftime("%Y%m%d_%H%M%S", time.gmtime()))
