@@ -1,0 +1,35 @@
+{
+  "source_repository": "theoriclabs/tsim",
+  "source_revision": "0cfd0c9",
+  "scope": "Provider call/app IDs, internal deployment URLs, and local filesystem paths are omitted. Raw 200-sample arrays in the 357-case microarchitectural probe suite are compacted to exact percentiles and sample counts.",
+  "files": {
+    "receipts/blackwell-256bit-tmem-silicon.json": {
+      "source_sha256": "5af1d3c5c7d48540ffb297023d0b931eb60259b4ed721c3e6b9566a84877b182",
+      "export_sha256": "bcf121a1cbb13a0b3d73e5f1f740f09454a6dcf5a0f354a3de1ca613ffb253ef"
+    },
+    "receipts/h100-racecheck-parity.json": {
+      "source_sha256": "5df41f0f8473b4056e1941966c10c2871867fe54598b67c4ac3e59ab4168a2e8",
+      "export_sha256": "a2141a34545619fdbb1ab4453c30be1bf3abf8397d84122809583b92cbcbf457"
+    },
+    "receipts/blackwell-8w-racecheck.json": {
+      "source_sha256": "9407531e427600be1375aa416428e243222be48797a669797b94e1fa3ad8569f",
+      "export_sha256": "77e140204f32995c55bd8a0de9f92d0c5bf2ddae01372ff60a733da3300147fe"
+    },
+    "receipts/microarch-probes-357.json": {
+      "source_sha256": "95954605a656793117a63318f6c42ca688ec3f9221616c3ac244b3ec05293fe7",
+      "export_sha256": "efa5a8cf4b5b86d4b5798cff4c6a831a4913a84e580e0a5924e04b42fc78cbd2"
+    },
+    "receipts/h100-attention-holdout.json": {
+      "source_sha256": "81a626e68e04ce49cf509f028f27f7d3ca02a296048995ea16d09558fc07620a",
+      "export_sha256": "8e9391a14e2f8bc90ec6ebec1065399c4bb551226e0f63c86d98b46f1e5b3ec3"
+    },
+    "receipts/cpu-throughput-and-corpus.json": {
+      "source_sha256": {
+        "railway_load_v1.json": "7bca9d893332b6faeb7a9da7a60d6fc63ff6c7573598e65ff330d0d5b0242982",
+        "curated_89_run.json": "60d58130d8b5dd1b2f9ff878b685a3efb65f791525a293c097843d4581004e1c",
+        "full_3263_summary.json": "4c5c4d29aaf01a7b8b61382cb825eab97e6a5650837ee52461cb053c87029066"
+      },
+      "export_sha256": "da6addabc196b82397fe5faba6cce921cb287073765734e433927a6f7ab2b9bd"
+    }
+  }
+}

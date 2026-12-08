@@ -1,0 +1,3413 @@
+{
+  "schema_version": "tsim_cpu_throughput_and_corpus_v1",
+  "cpu_concurrency_and_determinism": {
+    "git_commit": "dd5a42f",
+    "timestamp_utc": "2026-11-25T18:49:46Z",
+    "burst_sweep": [
+      {
+        "concurrency": 1,
+        "http_200": 1,
+        "http_429": 0,
+        "http_5xx_or_err": 0,
+        "batch_wall_ms": 1300.9,
+        "p50_ms": 1291.2,
+        "p95_ms": 1291.2,
+        "throughput_evals_per_s": 0.769,
+        "scaling_vs_c1": 1.0,
+        "deterministic_cycles": [
+          30981
+        ],
+        "rss_mb": 78,
+        "blob_ram_cache_mb": 1
+      },
+      {
+        "concurrency": 4,
+        "http_200": 4,
+        "http_429": 0,
+        "http_5xx_or_err": 0,
+        "batch_wall_ms": 1358.2,
+        "p50_ms": 1313.0,
+        "p95_ms": 1313.0,
+        "throughput_evals_per_s": 2.945,
+        "scaling_vs_c1": 3.83,
+        "deterministic_cycles": [
+          30981
+        ],
+        "rss_mb": 84,
+        "blob_ram_cache_mb": 1
+      },
+      {
+        "concurrency": 8,
+        "http_200": 8,
+        "http_429": 0,
+        "http_5xx_or_err": 0,
+        "batch_wall_ms": 1420.8,
+        "p50_ms": 1355.0,
+        "p95_ms": 1389.5,
+        "throughput_evals_per_s": 5.63,
+        "scaling_vs_c1": 7.32,
+        "deterministic_cycles": [
+          30981
+        ],
+        "rss_mb": 91,
+        "blob_ram_cache_mb": 1
+      },
+      {
+        "concurrency": 16,
+        "http_200": 8,
+        "http_429": 8,
+        "http_5xx_or_err": 0,
+        "batch_wall_ms": 1420.3,
+        "p50_ms": 1386.8,
+        "p95_ms": 1400.7,
+        "throughput_evals_per_s": 5.633,
+        "scaling_vs_c1": 7.33,
+        "deterministic_cycles": [
+          30981
+        ],
+        "rss_mb": 92,
+        "blob_ram_cache_mb": 1
+      },
+      {
+        "concurrency": 32,
+        "http_200": 8,
+        "http_429": 24,
+        "http_5xx_or_err": 0,
+        "batch_wall_ms": 1561.7,
+        "p50_ms": 1532.2,
+        "p95_ms": 1551.2,
+        "throughput_evals_per_s": 5.123,
+        "scaling_vs_c1": 6.66,
+        "deterministic_cycles": [
+          30981
+        ],
+        "rss_mb": 95,
+        "blob_ram_cache_mb": 1
+      }
+    ],
+    "soak_32_rounds": {
+      "rounds": 32,
+      "workers": 8,
+      "http_200": 32,
+      "http_429": 0,
+      "http_5xx_or_err": 0,
+      "total_wall_s": 9.26,
+      "p50_ms": 2183.3,
+      "p95_ms": 2358.3,
+      "throughput_evals_per_s": 3.455,
+      "rss_samples": [
+        {
+          "completed": 8,
+          "rss_mb": 102,
+          "blob_ram_cache_mb": 1
+        },
+        {
+          "completed": 16,
+          "rss_mb": 104,
+          "blob_ram_cache_mb": 1
+        },
+        {
+          "completed": 24,
+          "rss_mb": 100,
+          "blob_ram_cache_mb": 1
+        },
+        {
+          "completed": 32,
+          "rss_mb": 89,
+          "blob_ram_cache_mb": 1
+        }
+      ]
+    }
+  },
+  "curated_89_multi_dsl_benchmark": {
+    "git_commit": "0cfd0c9",
+    "timestamp_utc": "2026-12-08T05:15:06Z",
+    "cpu_cores": 8,
+    "workers": 8,
+    "passed_cases": 89,
+    "total_cases": 89,
+    "pass_rate_pct": 100.0,
+    "tsim_bug_runs": 0,
+    "wall_seconds": 2.09,
+    "cpu_seconds": 15.53,
+    "median_case_wall_ms": 111.28,
+    "p90_case_wall_ms": 327.05,
+    "per_dsl": {
+      "triton": {
+        "passed": 33,
+        "total": 33
+      },
+      "cuda": {
+        "passed": 19,
+        "total": 19
+      },
+      "cuteCpp": {
+        "passed": 18,
+        "total": 18
+      },
+      "mojo": {
+        "passed": 11,
+        "total": 11
+      },
+      "sass": {
+        "passed": 6,
+        "total": 6
+      },
+      "tileLang": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "per_arch": {
+      "sm_90a": {
+        "passed": 41,
+        "total": 41
+      },
+      "sm_100a": {
+        "passed": 38,
+        "total": 38
+      },
+      "sm_103a": {
+        "passed": 10,
+        "total": 10
+      }
+    }
+  },
+  "theorickb_3263_timing_audit": {
+    "total_catalog_kernels": 3263,
+    "rollup_counts": {
+      "simulated_clean": 783,
+      "multi_gpu_gap": 119,
+      "device_helper_not_entrypoint": 448,
+      "simulated_partial_tsim_error": 177,
+      "compile_or_lowering_blocker": 978,
+      "tsim_runtime_or_timeout": 72,
+      "non_cuda_dsl_or_target": 661,
+      "tsim_simulator_error": 21,
+      "simulated_partial_runtime_or_timeout": 4
+    },
+    "dsl_rollup": {
+      "cuda::compile_or_lowering_blocker": 333,
+      "cuda::device_helper_not_entrypoint": 11,
+      "cuda::multi_gpu_gap": 114,
+      "cuda::simulated_clean": 95,
+      "cuda::simulated_partial_runtime_or_timeout": 2,
+      "cuda::simulated_partial_tsim_error": 3,
+      "cuda::tsim_runtime_or_timeout": 1,
+      "cuda::tsim_simulator_error": 6,
+      "cuteCpp::compile_or_lowering_blocker": 21,
+      "cuteCpp::device_helper_not_entrypoint": 37,
+      "cuteCpp::simulated_clean": 21,
+      "cuteCpp::tsim_simulator_error": 2,
+      "cutePython::compile_or_lowering_blocker": 80,
+      "cutePython::device_helper_not_entrypoint": 146,
+      "cutePython::simulated_clean": 13,
+      "cutePython::tsim_simulator_error": 1,
+      "hip::non_cuda_dsl_or_target": 44,
+      "mojo::non_cuda_dsl_or_target": 594,
+      "mojo::simulated_clean": 11,
+      "sass::simulated_clean": 6,
+      "thunderKittens::compile_or_lowering_blocker": 35,
+      "thunderKittens::device_helper_not_entrypoint": 12,
+      "thunderKittens::multi_gpu_gap": 4,
+      "thunderKittens::simulated_clean": 2,
+      "thunderKittens::tsim_runtime_or_timeout": 2,
+      "tileLang::compile_or_lowering_blocker": 114,
+      "tileLang::non_cuda_dsl_or_target": 2,
+      "tileLang::simulated_clean": 25,
+      "tileLang::tsim_runtime_or_timeout": 5,
+      "tileLang::tsim_simulator_error": 2,
+      "triton::compile_or_lowering_blocker": 395,
+      "triton::device_helper_not_entrypoint": 242,
+      "triton::multi_gpu_gap": 1,
+      "triton::non_cuda_dsl_or_target": 21,
+      "triton::simulated_clean": 610,
+      "triton::simulated_partial_runtime_or_timeout": 2,
+      "triton::simulated_partial_tsim_error": 174,
+      "triton::tsim_runtime_or_timeout": 64,
+      "triton::tsim_simulator_error": 10
+    },
+    "cycle_stats_across_passing_runs": {
+      "n_arch_runs": 1636,
+      "min": 66,
+      "median": 3534.0,
+      "max": 1583549
+    },
+    "top_non_simulated_blockers": [
+      {
+        "dsl": "mojo",
+        "outcome": "non_cuda_dsl_or_target",
+        "reason": "mojo_host_lacks_gpu_max_pkg",
+        "count": 594
+      },
+      {
+        "dsl": "triton",
+        "outcome": "device_helper_not_entrypoint",
+        "reason": "device_helper_not_entrypoint",
+        "count": 242
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "device_helper_not_entrypoint",
+        "reason": "device_helper_not_entrypoint",
+        "count": 146
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "multi_gpu_gap",
+        "reason": "multi_gpu_nvshmem_or_collective",
+        "count": 114
+      },
+      {
+        "dsl": "triton",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "load_err:SyntaxError:from __future__ imports must occur at the beginni",
+        "count": 72
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "requires_libtorch_or_nvshmem_headers",
+        "count": 61
+      },
+      {
+        "dsl": "hip",
+        "outcome": "non_cuda_dsl_or_target",
+        "reason": "hip_no_rocm_amdclang_on_build_host",
+        "count": 44
+      },
+      {
+        "dsl": "triton",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "triton_compile_timeout_or_abort",
+        "count": 42
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "nvrtcCompileProgram(compute_100a) failed (rc=6):",
+        "count": 39
+      },
+      {
+        "dsl": "cuteCpp",
+        "outcome": "device_helper_not_entrypoint",
+        "reason": "device_helper_not_entrypoint",
+        "count": 37
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "module_import_failed",
+        "count": 27
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "DSLUserCodeError: ",
+        "count": 22
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "phic error: cannot open source file \"torch/csrc/inductor/aoti_torch/c/",
+        "count": 21
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "tilelang_compile_timeout_or_abort",
+        "count": 21
+      },
+      {
+        "dsl": "triton",
+        "outcome": "non_cuda_dsl_or_target",
+        "reason": "non_cuda_ascend_npu",
+        "count": 21
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "utils.h(15): catastrophic error: cannot open source file \"torch/header",
+        "count": 15
+      },
+      {
+        "dsl": "triton",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "fn_load_failed",
+        "count": 12
+      },
+      {
+        "dsl": "thunderKittens",
+        "outcome": "device_helper_not_entrypoint",
+        "reason": "device_helper_not_entrypoint",
+        "count": 12
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "",
+        "count": 11
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "RuntimeError: :DataType::kFloat16, B_type=tl::DataType::kFloat16, C_ty",
+        "count": 11
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "device_helper_not_entrypoint",
+        "reason": "device_helper_not_entrypoint",
+        "count": 11
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "_vec(a, shared_a, lane_linear, block_row, kk_base, m, k);",
+        "count": 10
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "_DSLUserCodeMLIRError: ",
+        "count": 9
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "h)",
+        "count": 8
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "^",
+        "count": 8
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "RuntimeError: ::DataType::kFloat16, B_type=tl::DataType::kFloat16, C_t",
+        "count": 8
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "no_cubin_emitted",
+        "count": 8
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "InternalError: Check failed: pb->value != 0 (0 vs. 0) : Divide by zero",
+        "count": 8
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "d)=c++20\"",
+        "count": 7
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "  ^",
+        "count": 7
+      },
+      {
+        "dsl": "triton",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "RuntimeError: PassManager::run failed",
+        "count": 7
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "InternalError:  qkT holds on other threads, and fragments cannot excha",
+        "count": 7
+      },
+      {
+        "dsl": "cutePython",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "AssertionError: ",
+        "count": 6
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "_stubs/stdint.h)",
+        "count": 6
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "          ^",
+        "count": 6
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "os/flashinfer-ai_flashinfer/include/flashinfer/attention/../exception.",
+        "count": 6
+      },
+      {
+        "dsl": "triton",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "CompilationError: ",
+        "count": 6
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "RuntimeError: emplates/cuda/instruction/mma.h(282): error: expected an",
+        "count": 6
+      },
+      {
+        "dsl": "cuda",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": ")=c++20\"",
+        "count": 6
+      },
+      {
+        "dsl": "tileLang",
+        "outcome": "compile_or_lowering_blocker",
+        "reason": "NameError: name 'A_shape' is not defined",
+        "count": 6
+      }
+    ],
+    "tsim_non_ok_buckets": [
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "timeout",
+        "err_prefix": "timeout>120s",
+        "count": 14,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-gsa-bwd-kernel-intra-dvg",
+          "fla-linear-attn-chunk-chunk-abc-bwd-kernel-intra-kv",
+          "fla-linear-attn-chunk-chunk-abc-bwd-kernel-intra-v",
+          "fla-linear-attn-chunk-o-chunk-oja-bwd-kernel-dv-o",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dx",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dz",
+          "fla-linear-attn-ops-dynamic-conv1d-fwd-kernel",
+          "fla-linear-attn-ops-sinkhorn-bwd-kernel",
+          "fla-linear-attn-ops-sinkhorn-fwd-kernel",
+          "fla-linear-attn-parallel-parallel-stickbreaking-attn-bwd-kernel-dkv",
+          "flashinfer-cascade-merge-state-kernel",
+          "flashinfer-cascade-merge-states-kernel",
+          "flashinfer-cascade-variable-length-merge-states-kernel",
+          "linkedin-liger-kernel-fused-neighborhood-attention-dense-neighbor-dd27b6"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "timeout",
+        "err_prefix": "timeout>120s",
+        "count": 10,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-abc-bwd-kernel-intra-kv",
+          "fla-linear-attn-chunk-chunk-abc-bwd-kernel-intra-v",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dx",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dz",
+          "fla-linear-attn-ops-dynamic-conv1d-fwd-kernel",
+          "fla-linear-attn-ops-sinkhorn-bwd-kernel",
+          "fla-linear-attn-ops-sinkhorn-fwd-kernel",
+          "flashinfer-cascade-merge-state-kernel",
+          "flashinfer-cascade-merge-states-kernel",
+          "flashinfer-cascade-variable-length-merge-states-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "timeout",
+        "err_prefix": "timeout>60s",
+        "count": 6,
+        "slugs": [
+          "dao-flash-attention-rotary-rotary-kernel",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dw2",
+          "fla-linear-attn-packing-pack-head-first-kernel",
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbo-0b2c8c",
+          "linkedin-liger-kernel-fused-neighborhood-attention-sparse-neighbo-0501e6",
+          "linkedin-liger-kernel-mhc-mhc-split-sinkhorn-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "timeout",
+        "err_prefix": "timeout>60s",
+        "count": 6,
+        "slugs": [
+          "dao-flash-attention-rotary-rotary-kernel",
+          "fla-linear-attn-ops-dynamic-conv1d-bwd-kernel-dw2",
+          "fla-linear-attn-packing-pack-head-first-kernel",
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbo-0b2c8c",
+          "linkedin-liger-kernel-fused-neighborhood-attention-sparse-neighbo-0501e6",
+          "linkedin-liger-kernel-mhc-mhc-split-sinkhorn-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_100a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 121761 (pc:1968): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 4,
+        "slugs": [
+          "flashinfer-prefill-flat-fused-decode-kernel",
+          "flashinfer-prefill-flat-prepare-count-quant-kernel",
+          "flashinfer-prefill-fused-decode-kernel",
+          "flashinfer-prefill-prepare-hist-quant-m48-fused-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 247808, max 232448",
+        "count": 4,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-h-chunk-kda-fwd-kernel-h-o",
+          "fla-linear-attn-chunk-fwd-intra-chunk-gdn2-fwd-kernel-inter-solve-npu",
+          "fla-linear-attn-cumprod-householder-bwd-chunk-cumprod-householder-7f8ef1",
+          "fla-linear-attn-intra-chunk-preprocess-bwd-intra-chunk-preprocess-094483"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5236 (pc:27008): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 4,
+        "slugs": [
+          "hfhub-trimul-gpumode-trimul-mi300-bmm-coalesced-kernel",
+          "hfhub-trimul-gpumode-triton-a100-bmm-coalesced-kernel",
+          "hfhub-trimul-gpumode-triton-b200-bmm-coalesced-kernel",
+          "hfhub-trimul-gpumode-triton-h100-bmm-coalesced-kernel"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_100a",
+        "category": "timeout",
+        "err_prefix": "timeout>120s",
+        "count": 3,
+        "slugs": [
+          "fla-linear-attn-tilelang-kernel",
+          "fla-linear-attn-tilelang-sinkhorn-bwd-kernel",
+          "fla-linear-attn-tilelang-sinkhorn-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_90a",
+        "category": "timeout",
+        "err_prefix": "timeout>120s",
+        "count": 3,
+        "slugs": [
+          "fla-linear-attn-tilelang-kernel",
+          "fla-linear-attn-tilelang-sinkhorn-bwd-kernel",
+          "fla-linear-attn-tilelang-sinkhorn-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4550 (pc:24288): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 3,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-precond-kda-bwd-kernel-dav",
+          "fla-linear-attn-chunk-bwd-chunk-precond-kda-bwd-kernel-dav-d7593b",
+          "fla-linear-attn-chunk-bwd-o-chunk-kda-bwd-kernel-dav"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 25733 (pc:85120): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 3,
+        "slugs": [
+          "hfhub-trimul-gpumode-trimul-mi300-fused-final-kernel",
+          "hfhub-trimul-gpumode-triton-a100-fused-final-kernel",
+          "hfhub-trimul-gpumode-triton-h100-fused-final-kernel"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_100a",
+        "category": "tsim_missing_sass_isa_row",
+        "err_prefix": "trap at cycle 1010 (pc:688): no pure-data F2FP row matches operands and modifiers: F2FP.BF16.F32.PACK_AB.RS R8, R5, R4, ",
+        "count": 2,
+        "slugs": [
+          "deepseek-deepep-stochastic-rounding-get-stochastic-round-bf16-kernel",
+          "deepseek-deepep-stochastic-rounding-stochastic-round-bf16-kernel"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_90a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 109 (pc:144): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 2,
+        "slugs": [
+          "deepseek-deepep-stochastic-rounding-get-stochastic-round-bf16-kernel",
+          "deepseek-deepep-stochastic-rounding-stochastic-round-bf16-kernel"
+        ]
+      },
+      {
+        "dsl": "cuteCpp",
+        "sm_arch": "sm_100a",
+        "category": "tsim_elf_decode_error",
+        "err_prefix": "decode failed: .rela.nv.constant4: symbol '__assertfail' in section 0 is not a global-variable section",
+        "count": 2,
+        "slugs": [
+          "flashinfer-routingkernel-routingindicescoopkernel",
+          "flashinfer-routingkernel-routingindicescoopkernelwide"
+        ]
+      },
+      {
+        "dsl": "cuteCpp",
+        "sm_arch": "sm_90a",
+        "category": "tsim_elf_decode_error",
+        "err_prefix": "decode failed: .rela.nv.constant4: symbol '__assertfail' in section 0 is not a global-variable section",
+        "count": 2,
+        "slugs": [
+          "flashinfer-routingkernel-routingindicescoopkernel",
+          "flashinfer-routingkernel-routingindicescoopkernelwide"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1776, PC 0x170, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-ops-elementwise-mul-kernel-c71593",
+          "fla-linear-attn-triton-ascend-elementwise-mul-kernel-f8ceb0"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1470, PC 0x170, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-ops-elementwise-mul-kernel-c71593",
+          "fla-linear-attn-triton-ascend-elementwise-mul-kernel-f8ceb0"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 1596 (pc:10448): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-chunk-kkt-chunk-scaled-dot-kkt-fwd-kernel",
+          "fla-linear-attn-chunk-scaled-dot-kkt-chunk-scaled-dot-kkt-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 264192, max 232448",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-h-chunk-kda-bwd-kernel-dhu-dv",
+          "fla-linear-attn-chunk-bwd-intra-chunk-gdn2-bwd-kernel-intra"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 280624, max 232448",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-generalized-iplr-delta-rule-fwd-kernel-h",
+          "fla-linear-attn-chunk-h-fwd-chunk-dplr-fwd-kernel-h"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_shared_mem",
+        "err_prefix": "out-of-bounds shared-memory write at 0xc00, cycle 2125, PC 0x57f0, CTA 0, cluster rank 0, warp 3 (STS [R0+0x680], RZ)",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-wy-fast-fwd-prepare-wy-repr-fwd-kernel",
+          "fla-linear-attn-wy-fast-fwd-prepare-wy-repr-fwd-tl"
+        ]
+      },
+      {
+        "dsl": "tileLang",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_shared_mem",
+        "err_prefix": "out-of-bounds shared-memory write at 0xc00, cycle 2030, PC 0x2090, CTA 0, cluster rank 0, warp 3 (@!P0 STS [R126+0x680],",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-wy-fast-fwd-prepare-wy-repr-fwd-kernel",
+          "fla-linear-attn-wy-fast-fwd-prepare-wy-repr-fwd-tl"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 22173 (pc:55920): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-precond-kda-bwd-kernel-wy-dqkg",
+          "fla-linear-attn-chunk-bwd-chunk-precond-kda-bwd-kernel-wy-dqkg-a9be9a"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8925 (pc:30336): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-chunk-intra-chunk-precond-kda-fwd-kernel-intra-s-3d22b9",
+          "fla-linear-attn-chunk-intra-chunk-precond-kda-fwd-kernel-intra-sub-chunk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 171188 (pc:160304): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-h",
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-h-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6678 (pc:9616): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-66ed7d",
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-6904d2"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5500 (pc:9264): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-dense-neighbor-c42f84",
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-f3fd7c"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5300 (pc:8896): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-dense-neighbor-32029d",
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-7f8eb9"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 1133, PC 0x440, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 2,
+        "slugs": [
+          "hfhub-liger-kernels-geglu-geglu-tanh-backward-kernel",
+          "linkedin-liger-kernel-geglu-geglu-tanh-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 998, PC 0x450, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 2,
+        "slugs": [
+          "hfhub-liger-kernels-geglu-geglu-tanh-backward-kernel",
+          "linkedin-liger-kernel-geglu-geglu-tanh-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 1076, PC 0x350, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 2,
+        "slugs": [
+          "hfhub-liger-kernels-swiglu-swiglu-backward-kernel-94e33e",
+          "linkedin-liger-kernel-swiglu-swiglu-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 928, PC 0x370, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 2,
+        "slugs": [
+          "hfhub-liger-kernels-swiglu-swiglu-backward-kernel-94e33e",
+          "linkedin-liger-kernel-swiglu-swiglu-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5317 (pc:9200): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "hfhub-finegrained-fp8-batched-w8a8-tensor-fp8-matmul-batched-ker-355839",
+          "hfhub-finegrained-fp8-batched-w8a8-tensor-fp8-matmul-batched-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3213 (pc:14432): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 2,
+        "slugs": [
+          "hf-release-deepseek-v3-kernel-fp8-gemm-kernel",
+          "hfrel-deepseek-v3-kernel-fp8-gemm-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3735 (pc:23760): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "vllm-kernels-lightning-attn-fwd-diag-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2490 (pc:3856): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "vllm-kernels-lightning-attn-fwd-none-diag-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2496 (pc:9520): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "vllm-kernels-ssd-bmm-bmm-chunk-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100008000, cycle 4631, PC 0x17e0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "vllm-kernels-bailing-mrope-triton-bailing-mrope-forward"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100008000, cycle 3920, PC 0x17e0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "vllm-kernels-bailing-mrope-triton-bailing-mrope-forward"
+        ]
+      },
+      {
+        "dsl": "thunderKittens",
+        "sm_arch": "sm_90a",
+        "category": "other_runtime_error",
+        "err_prefix": "trap at cycle 213 (pc:864): TMA global read out of bounds at 0x10 (1B)",
+        "count": 1,
+        "slugs": [
+          "hazy-thunderkittens-linear-attention-la-kernel"
+        ]
+      },
+      {
+        "dsl": "thunderKittens",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x10, cycle 89, PC 0x70, CTA 0, cluster rank 0, warp 0 (LDG.E R92, desc[UR24][R92.64",
+        "count": 1,
+        "slugs": [
+          "hazy-thunderkittens-hedgehog-hedgehog-linear-attention-smd"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4078 (pc:8624): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "deepseek-deepgemm-a-fused-m-grouped-gemm-a-fused-m-grouped-bf16-g-3234ff"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3812 (pc:6928): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "deepseek-deepgemm-m-grouped-gemm-m-grouped-bf16-gemm-contiguous-tl-impl"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 104 (pc:160): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-grouped-q-quantizegroupedq"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory access at 0x804, cycle 2715, PC 0x17f0, CTA 0, cluster rank 0, warp 1 (LDGSTS.E.BYPASS.128 [",
+        "count": 1,
+        "slugs": [
+          "flashinfer-decode-kernel-k-gemm1"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory access at 0x804, cycle 2689, PC 0x1770, CTA 0, cluster rank 0, warp 1 (LDGSTS.E.BYPASS.128 [",
+        "count": 1,
+        "slugs": [
+          "flashinfer-decode-kernel-k-fused"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 93 (pc:112): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-decode-kernel-k-cvt-x"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_100a",
+        "category": "timeout",
+        "err_prefix": "step budget exhausted (1500000 steps)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-gemv-t1-v3-kernel"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "timeout",
+        "err_prefix": "step budget exhausted (1500000 steps)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-gemv-t1-v3-kernel"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_100a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 8737 (pc:14304): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-gemv-t1-fused-kernel"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 8459 (pc:14000): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-gemv-t1-fused-kernel"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_100a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 218 (pc:3968): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-prefill-prepare-prefix-scatter-kernel"
+        ]
+      },
+      {
+        "dsl": "cuda",
+        "sm_arch": "sm_90a",
+        "category": "tsim_control_bpt_trap",
+        "err_prefix": "trap at cycle 1635 (pc:26128): BPT: TSim.Engine.MicroFault.unsupportedControl (TSim.Spec.ControlSpec.trap)",
+        "count": 1,
+        "slugs": [
+          "flashinfer-kernels-moe-dec-k"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x400000000, cycle 2255, PC 0xea0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "flashinfer-norm-rms-norm-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x400000000, cycle 1931, PC 0xe80, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "flashinfer-norm-rms-norm-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3567 (pc:34064): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "flashinfer-sm-constraint-gemm-gemm-kernel-persistent"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_missing_sass_isa_row",
+        "err_prefix": "trap at cycle 778 (pc:2608): no pure-data DEPBAR row matches operands and modifiers: DEPBAR {5,4,3,2,1,0}",
+        "count": 1,
+        "slugs": [
+          "flashinfer-sm-constraint-gemm-gemm-kernel-descriptor-persistent"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "tsim_missing_sass_isa_row",
+        "err_prefix": "trap at cycle 577 (pc:1952): no pure-data DEPBAR row matches operands and modifiers: DEPBAR {5,4,3,2,1,0}",
+        "count": 1,
+        "slugs": [
+          "flashinfer-sm-constraint-gemm-gemm-kernel-descriptor-persistent"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2948 (pc:18624): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "flashinfer-sm-constraint-gemm-gemm-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5243 (pc:20720): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunkwise-bwd-kernel-dkg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3870 (pc:14496): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunkwise-bwd-kernel-dv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3290 (pc:8192): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunkwise-bwd-kernel-diag"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3823 (pc:15248): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-nsa-kernel-topk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5775 (pc:17536): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-nsa-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6497 (pc:22368): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-nsa-bwd-kernel-dq"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9730 (pc:35632): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-chunk-gka-bwd-kernel-dk-intra"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5427 (pc:28192): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-chunk-gka-bwd-kernel-dk-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5635 (pc:30832): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-fwd-chunk-gka-solve-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000410, cycle 932, PC 0x130, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-add-dg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000410, cycle 773, PC 0x140, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-add-dg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6051 (pc:13488): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-gka-bwd-state-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6768 (pc:36224): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-solve-bwd-gka-bwd-inter-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 1075, PC 0x1d0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-recurrent-gka-query-mix-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 928, PC 0x1d0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-recurrent-gka-query-mix-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2981 (pc:19072): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-chunk-scaled-dot-comba-pkt-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 19795 (pc:45584): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 32483 (pc:77056): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-recompute-w-u-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 429845 (pc:394016): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-chunk-transform-qk-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 382685 (pc:333248): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-bwd-kernel-8b3d8b"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3895 (pc:25152): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-attn-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5150 (pc:24112): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-attn-bwd-kernel-dq"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8044 (pc:25232): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-attn-bwd-kernel-dkv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7391 (pc:35904): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-decode-parallax-decode-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 30517 (pc:260816): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-parallax-bwd-kernel-dqr"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 10188 (pc:26704): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-parallax-bwd-kernel-dkv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 29153 (pc:218704): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-parallax-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9792 (pc:27344): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-parallax-bwd-kernel-dkv-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4906 (pc:24720): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-deltaformer-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5514 (pc:32928): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-deltaformer-bwd-kernel-u"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5449 (pc:34016): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-deltaformer-bwd-kernel-row-sum"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7364 (pc:36224): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-deltaformer-bwd-kernel-qk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x100800000, cycle 3522, PC 0x19e0, CTA 0, cluster rank 0, warp 0 (@!P5 LDG.E R68, d",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-fwd-a-kernel-intra-sub-intra-merge"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x100800000, cycle 3278, PC 0x1ac0, CTA 0, cluster rank 0, warp 0 (@!P1 LDG.E R174, ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-fwd-a-kernel-intra-sub-intra-merge"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4051 (pc:17888): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2177 (pc:13728): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-bwd-kernel-da"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 22307 (pc:76704): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-bwd-kernel-dv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7129 (pc:27520): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-gla-bwd-kernel-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9465 (pc:52592): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-triton-ascend-chunk-gla-fwd-kernel-o-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3346 (pc:22944): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-precond-kkt-fwd-chunk-precond-kkt-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9120 (pc:28928): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-precond-wy-bwd-prepare-precond-wy-repr-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5873 (pc:28496): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-decode-parallel-wall-attn-decode-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4023 (pc:19200): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-stickbreaking-attn-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4111 (pc:19664): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-stickbreaking-attn-bwd-kernel-dq"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 15833 (pc:50368): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-stickbreaking-attn-bwd-kernel-dkv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3158 (pc:14624): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-chunk-oja-fwd-kernel-h-blockdim64"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6869 (pc:38944): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-chunk-oja-bwd-kernel-dhu-blockdim64"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7943 (pc:25504): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-chunk-gsa-bwd-k-kernel-dqkvg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5429 (pc:21248): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-oja-fwd-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4289 (pc:19056): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-oja-bwd-kernel-dqk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 17681 (pc:47888): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-oja-bwd-kernel-dv-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 40481 (pc:35648): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-recompute-w-u-fwd-kernel-c102a3"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9220 (pc:33344): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-bwd-kernel-c91e6e"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4755 (pc:28176): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-cp-bwd-kernel-dh"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3416 (pc:22496): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-chunk-cp-fwd-kernel-h"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 88751 (pc:75152): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-wy-chunk-gdn2-bwd-kernel-wy-dqkg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9024 (pc:28432): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-intra-chunk-gdn2-fwd-kernel-intra-sub-chunk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2971 (pc:17392): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-wy-chunk-gdn2-fwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 247808, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-intra-chunk-gdn2-fwd-kernel-inter-solve-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 72153 (pc:45984): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-wy-chunk-gated-delta-rule-bwd-kernel-wy-dqkg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8118 (pc:28032): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-wy-chunk-gated-delta-rule-bwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 31217 (pc:77552): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-wy-chunk-gated-delta-rule-fwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 1224921 (pc:302176): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-chunk-triadic-gdn-fwd-kernel-intra"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3440 (pc:15840): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-simple-gla-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3954 (pc:21376): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-simple-gla-bwd-kernel-dq"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 13660 (pc:79792): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-parallel-parallel-simple-gla-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11627 (pc:57136): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-h-chunk-gated-delta-product-bwd-kernel-58eb79"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4063 (pc:24784): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-h-chunk-gated-delta-product-fwd-kernel-53c209"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6475 (pc:25264): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-o-chunk-gated-delta-product-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "other_runtime_error",
+        "err_prefix": "unawaited async hazard at cycle 12715 (sync 4, store 2)",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-o-chunk-gated-delta-product-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 176128 (pc:102336): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-a-bwd-chunk-dplr-bwd-kernel-intra-tensorcore"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 22123 (pc:52128): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-a-fwd-chunk-dplr-fwd-a-kernel-intra-tensorcore"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6265 (pc:37088): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-bwd-chunk-dplr-bwd-kernel-dhu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4571 (pc:23504): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-bwd-chunk-dplr-bwd-kernel-dau"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8786 (pc:31808): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-bwd-chunk-dplr-bwd-o-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3197 (pc:14304): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-bwd-chunk-dplr-bwd-kernel-dv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6338 (pc:18208): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-fwd-chunk-dplr-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5124 (pc:24256): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-bwd-prepare-wy-repr-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 325270 (pc:41520): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-fwd-prepare-wy-repr-fwd-kernel-chunk64"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4158 (pc:22896): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-fwd-wu-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5202 (pc:24560): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-generalized-iplr-delta-rule-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2015 (pc:12112): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-fwd-kernel-chunk32"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory write at 0x430, cycle 867425, PC 0x4f390, CTA 0, cluster rank 0, warp 3 (ST.E.64 desc[UR10][",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-fwd-kernel-chunk64"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory write at 0x438, cycle 1106977, PC 0x52970, CTA 0, cluster rank 0, warp 0 (ST.E desc[UR6][R12",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-prepare-wy-repr-fwd-kernel-chunk64"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4040 (pc:21968): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-wu-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2511 (pc:14816): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-fwd-cumsum-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x100808000, cycle 3533, PC 0x1950, CTA 0, cluster rank 0, warp 0 (@!P0 LDG.E R71, d",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-fwd-a-kernel-intra-sub-intra-merge"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x100808000, cycle 3099, PC 0x1980, CTA 0, cluster rank 0, warp 0 (@!P2 LDG.E R175, ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-fwd-a-kernel-intra-sub-intra-merge"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8345 (pc:39536): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-bwd-kernel-dh"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0xeffffc000, cycle 2690, PC 0x1a00, CTA 0, cluster rank 0, warp 0 (LDG.E R72, desc[U",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-bwd-kernel-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0xeffffc000, cycle 2125, PC 0x1150, CTA 0, cluster rank 0, warp 0 (LDG.E R3, desc[UR",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-rwkv6-bwd-kernel-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3069 (pc:18144): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-cyfa-bwd-dqk-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6824 (pc:26448): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-cyfa-bwd-dqk-dv-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7677 (pc:32928): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-cyfa-fused-readout-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4975 (pc:21200): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-cyfa-fused-readout-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5134 (pc:29616): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-cumprod-householder-fwd-chunk-cumprod-householder-8951f2"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8228 (pc:34256): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-intra-chunk-preprocess-bwd-intra-chunk-preprocess-094483"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5458 (pc:25760): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-intra-chunk-preprocess-bwd-prepare-chunk-transfor-878fd2"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6174 (pc:29136): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-intra-chunk-preprocess-fwd-intra-chunk-preprocess-16a1a8"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6506 (pc:37712): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-transform-q-transform-q-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1054, PC 0x1d0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-channel-mixing-relu-square-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 900, PC 0x1d0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-channel-mixing-relu-square-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x500004000, cycle 6363, PC 0x6790, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-atk-bwd-atk-backward-chunk-summary-split-d-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x500004000, cycle 5995, PC 0x66d0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-atk-bwd-atk-backward-chunk-summary-split-d-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 43692 (pc:36320): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-oja2-fwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 14060 (pc:36800): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-wy-fast-oja2-bwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9846 (pc:44784): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-cg-solver-bwd-chunk-fwd-mesa-cg-dim64-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 10258 (pc:44512): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-cg-solver-fwd-chunk-fwd-mesa-cg-dim64-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11824 (pc:38912): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-kk-intra-bwd-chunk-mesa-net-h-kk-bwd-intr-ead9fe"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 12193 (pc:44976): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-kv-intra-bwd-chunk-mesa-net-h-kv-bwd-intr-68e4de"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11875 (pc:41792): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-kv-intra-bwd-separate-chunk-mesa-net-h-kv-5e2436"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9797 (pc:43056): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-kv-intra-bwd-separate-chunk-mesa-net-h-kv-5ed005"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory access at 0x2ffffff00, cycle 613, PC 0x1050, CTA 0, cluster rank 0, warp 0 (@!P3 LDGSTS.E [R",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-abc-fwd-kernel-h"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory access at 0x2ffffff00, cycle 611, PC 0x10b0, CTA 0, cluster rank 0, warp 0 (@!P2 LDGSTS.E [R",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-abc-fwd-kernel-h"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7854 (pc:40896): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-h-chunk-kda-bwd-kernel-dhu-dv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6006 (pc:28912): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-wy-chunk-kda-bwd-kernel-wy-dqkg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 10551 (pc:34240): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-wy-chunk-kda-bwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 248336, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-h-chunk-kda-fwd-kernel-h-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3775 (pc:20752): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-wy-chunk-kda-fwd-kernel-wy"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5926 (pc:25760): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-gsa-bwd-kernel-dqkvg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 18114 (pc:49072): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-bwd-chunk-gsa-bwd-kernel-intra-dvg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8823 (pc:21664): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-fwd-chunk-gsa-fwd-kernel-inter"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x500000010, cycle 5960, PC 0x6510, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-hgrn-bwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x500000010, cycle 6115, PC 0x6520, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-hgrn-bwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2898 (pc:19456): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-ttt-linear-bwd-kernel-dv-local"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 297480, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-ttt-linear-bwd-kernel-norm"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 314376, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-ttt-linear-bwd-kernel-norm"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11865 (pc:34368): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-chunk-bwd-kernel-dqke"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 250888, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-dh"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 283144, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-dh"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 20030 (pc:36096): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-dh-part1"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 297496, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-dh-part2"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "hardware_launch_limit_smem_exceeded",
+        "err_prefix": "launch limit 'sharedPerBlockOptIn' broken: got 330760, max 232448",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-fused-chunk-fused-chunk-ttt-linear-bwd-kernel-dh-part2"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4697 (pc:27184): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-delta-h-chunk-gated-delta-rule-fwd-kernel-h-0ca1fb"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7423 (pc:38592): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-delta-h-chunk-gated-delta-rule-bwd-kernel-d-e653bc"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6101 (pc:30096): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-chunk-bwd-kernel-dh"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2150 (pc:6496): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-parallel-chunk-fwd-kernel-h-parallel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "tsim_missing_sass_isa_row",
+        "err_prefix": "trap at cycle 1914 (pc:5216): no pure-data HGMMA row matches operands and modifiers: HGMMA.64x8x16.F16 RZ, gdesc[URZ], R",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-parallel-chunk-fwd-kernel-h-parallel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4278 (pc:16832): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-parallel-chunk-bwd-kernel-dh-parallel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5553 (pc:28000): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-split-chunk-bwd-kernel-dh-split"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4642 (pc:18656): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-fwd-kernel-o"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5285 (pc:22400): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-bwd-kernel-dqkwg"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4119 (pc:25872): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-bwd-kernel-dv"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2370 (pc:15136): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-o-chunk-bwd-kernel-dv-local"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2833 (pc:13680): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "fla-linear-attn-chunk-h-chunk-h-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1153, PC 0x890, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-cross-entropy-rowwise-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 990, PC 0x820, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-cross-entropy-rowwise-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 7254, PC 0x4fc0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-linear-jsd-jsd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 7073, PC 0x5220, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-linear-jsd-jsd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory atomic at 0x200000000, cycle 1916, PC 0x1e60, CTA 0, cluster rank 0, warp 2 vs ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-moe-router-histogram-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory atomic at 0x200000000, cycle 1689, PC 0x1e40, CTA 0, cluster rank 0, warp 2 vs ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-moe-router-histogram-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9243 (pc:22640): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-fused-up-proj-swiglu-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6312 (pc:17664): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-fused-down-proj-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 9288 (pc:22400): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-moe-bwd-down-proj-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6981 (pc:21184): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-moe-kernels-moe-bwd-dx-expanded-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7672 (pc:9872): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-f091ef"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6646 (pc:9488): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-fused-neighbor-5660ed"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 2145, PC 0x840, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-llama4-rope-llama4-rope-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1875, PC 0x840, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-llama4-rope-llama4-rope-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7634 (pc:16288): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-mhc-mhc-mm-norm-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7616 (pc:24320): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-mhc-mhc-mm-norm-bwd-fused-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory write at 0x200004000, cycle 979, PC 0x11f0, CTA 0, cluster rank 0, warp 2 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-multi-token-attention-mask-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory write at 0x200004000, cycle 820, PC 0x11f0, CTA 0, cluster rank 0, warp 2 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-multi-token-attention-mask-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 1081, PC 0x3f0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-swiglu-swiglu-backward-kernel-tiled"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 923, PC 0x400, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-swiglu-swiglu-backward-kernel-tiled"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1070, PC 0x820, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-utils-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 907, PC 0x7a0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-utils-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 2917, PC 0x1a00, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-vocab-parallel-cross-entropy-liger-vocab-pa-21a4f5"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 2445, PC 0x1960, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-vocab-parallel-cross-entropy-liger-vocab-pa-21a4f5"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 3480, PC 0x1b30, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-add-rms-norm-fused-add-rms-norm-backw-8c46d0"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 3003, PC 0x1af0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-add-rms-norm-fused-add-rms-norm-backw-8c46d0"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1068, PC 0x1b0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-linear-jsd-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 920, PC 0x1b0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-linear-jsd-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5376 (pc:9472): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-dense-neighbor-a2aa28"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11516 (pc:19184): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-fused-neighborhood-attention-dense-neighbor-dd27b6"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000080, cycle 1873, PC 0x1260, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-llama4-rope-triton-llama4-rope-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000080, cycle 1729, PC 0x1270, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-llama4-rope-triton-llama4-rope-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5120 (pc:11152): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-mhc-mhc-mm-norm-fwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 16448 (pc:20288): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-mhc-mhc-mm-norm-bwd-kernel-npu"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x800000000, cycle 2467, PC 0x7d0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-rms-norm-rms-norm-backward-tiled"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x800000000, cycle 2156, PC 0x7d0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "linkedin-liger-kernel-rms-norm-rms-norm-backward-tiled"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3665 (pc:21488): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "dao-flash-attention-linear-kernel-fwd"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3401 (pc:23632): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "dao-flash-attention-linear-kernel-bwd"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100004000, cycle 2597, PC 0x2980, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-selective-state-update-selective-scan-update-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100004000, cycle 2031, PC 0x27d0, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-selective-state-update-selective-scan-update-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5480 (pc:29120): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-bmm-bmm-chunk-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5117 (pc:28496): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-bmm-bmm-chunk-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2563 (pc:13168): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 6454 (pc:30736): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-fwd-kernel-wip"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8136 (pc:23152): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-dc-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 7505 (pc:37200): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-dx-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5937 (pc:27216): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-dcb-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2303 (pc:11600): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-ddacs-stable-kernel-old"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 5220 (pc:22400): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-ddacs-stable-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 1622 (pc:7424): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-scan-chunk-scan-bwd-ddacs-prev-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 11064 (pc:34752): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-fwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2525 (pc:11824): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-bwd-dx-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 8121 (pc:23280): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-bwd-db-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x5ffffc000, cycle 7929, PC 0x5810, CTA 0, cluster rank 0, warp 0 (LDG.E R146, desc[",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-bwd-db-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 2360 (pc:11760): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-bwd-ddacs-stable-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 15782 (pc:45232): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-chunk-state-chunk-state-varlen-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x6ffffc000, cycle 2037, PC 0x3020, CTA 0, cluster rank 0, warp 1 (LDG.E R6, desc[UR",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-combined-chunk-scan-chunk-state-bwd-dx-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x6ffffc000, cycle 1498, PC 0x2a80, CTA 0, cluster rank 0, warp 0 (LDG.E R67, desc[U",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-ssd-combined-chunk-scan-chunk-state-bwd-dx-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "timeout",
+        "err_prefix": "step budget exhausted (1500000 steps)",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-mamba3-siso-bwd-mamba3-siso-bwd-kernel-rotary-2aa281"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "timeout",
+        "err_prefix": "step budget exhausted (1500000 steps)",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-mamba3-siso-bwd-mamba3-siso-bwd-kernel-rotary-2aa281"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0xfffffff0, cycle 1509, PC 0xa50, CTA 0, cluster rank 0, warp 0 (LDG.E R8, desc[UR10",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-mamba3-siso-step-mamba3-siso-step-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0xfffffff0, cycle 486, PC 0x9f0, CTA 0, cluster rank 0, warp 0 (LDG.E R6, desc[UR10]",
+        "count": 1,
+        "slugs": [
+          "state-spaces-mamba-mamba3-siso-step-mamba3-siso-step-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000100, cycle 1789, PC 0x1e0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-moe-new-models-moe-align-block-size-moe-align-block-size-stage1"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000100, cycle 1455, PC 0x1f0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-moe-new-models-moe-align-block-size-moe-align-block-size-stage1"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 1076, PC 0x330, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-liger-kernels-swiglu-swiglu-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x200000000, cycle 924, PC 0x340, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "hfhub-liger-kernels-swiglu-swiglu-backward-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1145, PC 0x820, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-liger-kernels-utils-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 982, PC 0x7a0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "hfhub-liger-kernels-utils-element-mul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3349 (pc:23648): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "hfhub-finegrained-fp8-matmul-w8a8-block-fp8-matmul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 3575 (pc:24176): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "hfhub-finegrained-fp8-matmul-w8a8-tensor-fp8-matmul-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4881 (pc:31552): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "hfhub-aiter-flash-attn-fwd-decode-fwd-kernel-splitk"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x6000000000, cycle 614, PC 0x1150, CTA 0, cluster rank 0, warp 0 (LDG.E R14, desc[U",
+        "count": 1,
+        "slugs": [
+          "hfhub-aiter-flash-attn-fwd-decode-splitk-reduce"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_oob_global_mem",
+        "err_prefix": "out-of-bounds global-memory read at 0x1c00000000, cycle 627, PC 0x1170, CTA 0, cluster rank 0, warp 0 (LDG.E R85, desc[U",
+        "count": 1,
+        "slugs": [
+          "hfhub-aiter-flash-attn-fwd-decode-splitk-reduce"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "tsim_tcgen05_utchmma_unsupported",
+        "err_prefix": "trap at cycle 4209 (pc:24928): tcgen05 shape, types, descriptor or lane mask not modelled",
+        "count": 1,
+        "slugs": [
+          "hfhub-optimizer-matmul-transpose-triton-mmt-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 1051, PC 0x1e0, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-optimizer-newton-schulz-fused-wd-add-contig-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory write at 0x100000000, cycle 894, PC 0x1e0, CTA 0, cluster rank 0, warp 0 vs CTA ",
+        "count": 1,
+        "slugs": [
+          "hfhub-optimizer-newton-schulz-fused-wd-add-contig-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory atomic at 0x800002000, cycle 13117, PC 0x71f0, CTA 0, cluster rank 0, warp 0 vs ",
+        "count": 1,
+        "slugs": [
+          "hfhub-flash-attention-1-triton-flash-attention-flash-attn-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_read) in global-memory atomic at 0x800002000, cycle 10166, PC 0x5c90, CTA 0, cluster rank 0, warp 0 vs ",
+        "count": 1,
+        "slugs": [
+          "hfhub-flash-attention-1-triton-flash-attention-flash-attn-bwd-kernel"
+        ]
+      },
+      {
+        "dsl": "cutePython",
+        "sm_arch": "sm_100a",
+        "category": "tsim_wireschema_small_tensormap_limit",
+        "err_prefix": "bad argument binding: multi-map CUtensorMap arg must be >= 128 bytes, got 24",
+        "count": 1,
+        "slugs": [
+          "hfhub-geometric-ai-kernels-cute-bnpo-loss-launch"
+        ]
+      },
+      {
+        "dsl": "cutePython",
+        "sm_arch": "sm_90a",
+        "category": "tsim_wireschema_small_tensormap_limit",
+        "err_prefix": "bad argument binding: multi-map CUtensorMap arg must be >= 128 bytes, got 24",
+        "count": 1,
+        "slugs": [
+          "hfhub-geometric-ai-kernels-cute-bnpo-loss-launch"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_100a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory write at 0x400000000, cycle 1020, PC 0x380, CTA 0, cluster rank 0, warp 0 vs CT",
+        "count": 1,
+        "slugs": [
+          "hfhub-dg-w4-kernels-fused-moe-w4-v2-align-finalize"
+        ]
+      },
+      {
+        "dsl": "triton",
+        "sm_arch": "sm_90a",
+        "category": "runtime_data_race",
+        "err_prefix": "data race (write_write) in global-memory write at 0x400000000, cycle 867, PC 0x380, CTA 0, cluster rank 0, warp 0 vs CTA",
+        "count": 1,
+        "slugs": [
+          "hfhub-dg-w4-kernels-fused-moe-w4-v2-align-finalize"
+        ]
+      }
+    ]
+  }
+}

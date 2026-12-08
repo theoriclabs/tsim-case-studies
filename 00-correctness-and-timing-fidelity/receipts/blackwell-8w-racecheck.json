@@ -1,0 +1,948 @@
+{
+  "finding": 3,
+  "entry": "p_dot_rowmax_store",
+  "m_n_k": [
+    64,
+    64,
+    64
+  ],
+  "seeds": [
+    358,
+    1729,
+    2903
+  ],
+  "racecheck_command": [
+    "compute-sanitizer",
+    "--tool",
+    "racecheck",
+    "--racecheck-report",
+    "all",
+    "--print-level",
+    "info",
+    "--print-limit",
+    "0",
+    "--error-exitcode",
+    "86"
+  ],
+  "chips": {
+    "b200": {
+      "device": {
+        "name": "NVIDIA B200",
+        "compute_capability": "10.0",
+        "sm_count": 148,
+        "l2_cache_bytes": 132644864,
+        "driver_version": "620.70.06"
+      },
+      "cuda_image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+      "triton_version": "3.9.0",
+      "tool_versions": {
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:30:01_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+        "nvdisasm": "nvdisasm: NVIDIA (R) CUDA disassembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul__2_10:34:40_AM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.39\nBuild cuda_13.0.r13.0/compiler.36195134_0",
+        "compute-sanitizer": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2025 NVIDIA Corporation\nVersion 2025.3.0.0 (build 36260728) (public-release)",
+        "triton_ptxas": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0"
+      },
+      "gpu_function_wall_seconds": 11.234421589,
+      "capture_sha256": "b6463816b0c9c432159425c9640cf90e3e51e7b78bff1b08f5eefa9ccd1129cd",
+      "kernels": {
+        "4": {
+          "ptx_target": "sm_100a",
+          "cubin_sha256": "5fac3f98f727230cce31e7c208e300090f104bf8cd6fe3c4f13f4dcb0f0bf31f",
+          "options": {
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "shared_mem_bytes": 16392,
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "bundle_ref": "sha256:7afaeba8030dc1f04a012c693247c140b6cf2b332549d80dd59f7a4175c5fd96",
+          "nvdisasm": [
+            "/*01d0*/                   ATOMS.OR RZ, [UR5+0x18], R4 ;",
+            "/*01e0*/                   STS [UR16], R2 ;",
+            "/*01f0*/                   WARPSYNC.ALL ;",
+            "/*0200*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0210*/                   LOP3.LUT R2, R0.reuse, 0x40, RZ, 0xc0, !PT ;",
+            "/*0220*/                   LOP3.LUT R3, R0, 0x3f, RZ, 0xc0, !PT ;",
+            "/*0280*/                   SHF.R.S32.HI R14, RZ, 0x6, R0 ;",
+            "/*0290*/                   IMAD.WIDE.U32 R6, R3.reuse, 0x2, R6 ;",
+            "/*02a0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*02b0*/                   SGXT R14, R14, 0x1 ;",
+            "/*02c0*/                   IMAD.SHL.U32 R49, R3, 0x2, RZ ;",
+            "/*0cd0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*0ce0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*0cf0*/                   @UP0 SYNCS.EXCH.64 URZ, [UR16+0x4000], UR4 ;",
+            "/*0d00*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0d10*/               @P0 BRA `(.L_x_5) ;",
+            "/*0d20*/                   UIADD3 UR5, UPT, UPT, UR16, 0x2000, URZ ;",
+            "/*0e30*/                   UMOV UR9, 0x40004040 ;",
+            "/*0e40*/                   UMOV UR23, 0x40004040 ;",
+            "/*0e50*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0e60*/                   UMOV UR11, 0x40004040 ;",
+            "/*0e70*/                   UMOV UR25, 0x40004040 ;",
+            "/*0e80*/                   UMOV UR13, 0x40004040 ;",
+            "/*0e90*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ea0*/                   UTCHMMA gdesc[UR22], gdesc[UR10], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0eb0*/                   UTCHMMA gdesc[UR24], gdesc[UR12], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ec0*/                   UTCBAR [UR19], URZ ;",
+            "/*0ed0*/                   NOP ;",
+            "/*0ee0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0ef0*/                   IMAD.SHL.U32 R4, R0.reuse, 0x10, RZ ;",
+            "/*0f00*/                   IMAD.SHL.U32 R37, R0, 0x8, RZ ;",
+            "/*0f10*/                   LOP3.LUT R40, R4, 0xf0, RZ, 0xc0, !PT ;",
+            "/*0f20*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R5 ;",
+            "/*0f30*/              @!P0 BRA `(.L_x_6) ;",
+            "/*0f40*/                   IMAD.SHL.U32 R38, R0, 0x40, RZ ;",
+            "/*0f50*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0f60*/                   LOP3.LUT R39, R40, 0x300, R37, 0xf8, !PT ;",
+            "/*0f70*/                   ELECT P0, URZ, PT ;",
+            "/*1090*/                   LOP3.LUT R41, R38.reuse, 0x10, RZ, 0x3c, !PT ;",
+            "/*10a0*/                   LOP3.LUT R44, R38, 0x50, RZ, 0x3c, !PT ;",
+            "/*10b0*/               @P0 SYNCS.CCTL.IV [UR16+0x4000] ;",
+            "/*10c0*/                   LOP3.LUT R40, R40, R37, RZ, 0x3c, !PT ;",
+            "/*10d0*/                   IMAD.SHL.U32 R37, R0, 0x20, RZ ;",
+            "/*1290*/                   FMNMX3 R45, R45, R46, R47, !PT ;",
+            "/*12a0*/                   FMNMX3 R13, R10, R33, R11, !PT ;",
+            "/*12b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*12c0*/                   FMNMX3 R48, R48, R9, R8, !PT ;",
+            "/*12d0*/                   FMNMX3 R39, R40, R39, R45, !PT ;",
+            "/*1620*/                   STG.E desc[UR28][R2.64+0x3400], R30 ;",
+            "/*1630*/                   STG.E desc[UR28][R2.64+0x3600], R31 ;",
+            "/*1640*/                   STG.E desc[UR28][R2.64+0x3800], R32 ;",
+            "/*1650*/                   STG.E desc[UR28][R2.64+0x3a00], R33 ;",
+            "/*1660*/                   STG.E desc[UR28][R2.64+0x3c00], R34 ;",
+            "/*1670*/                   STG.E desc[UR28][R2.64+0x3e00], R35 ;",
+            "/*1680*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1690*/                   NOP ;",
+            "/*16a0*/                   STSM.16.M88 [R41], R38 ;",
+            "/*16b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*16c0*/                   LDSM.16.M88 R7, [R36+UR16] ;",
+            "/*16d0*/              @!P2 STG.E desc[UR28][R4.64], R7 ;",
+            "/*16e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*16f0*/               @P1 BRA `(.L_x_7) ;",
+            "/*1700*/                   UMOV UR4, 0x40 ;",
+            "/*1710*/                   NOP ;",
+            "/*1720*/                   ULEA UR6, UR26, UR4, 0x18 ;",
+            "/*1950*/                   NOP ;",
+            "/*1960*/                   EXIT ;",
+            "/*1970*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R5 ;",
+            "/*1980*/              @!P0 BRA `(.L_x_6) ;",
+            "/*1990*/                   BRA `(.L_x_10) ;"
+          ]
+        },
+        "8": {
+          "ptx_target": "sm_100a",
+          "cubin_sha256": "78080b4e6cc687abd0dc4ec4ab292e3a349820472719aaf7d68bb26b2a005c2d",
+          "options": {
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "shared_mem_bytes": 16392,
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "bundle_ref": "sha256:ef7076673ba0ac9ee017b46b4d8dd1385714ba67b5231c634cea6eee11587c46",
+          "nvdisasm": [
+            "/*01d0*/                   ATOMS.OR RZ, [UR5+0x18], R4 ;",
+            "/*01e0*/                   STS [UR16], R0 ;",
+            "/*01f0*/                   WARPSYNC.ALL ;",
+            "/*0200*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0210*/                   LOP3.LUT R2, R3.reuse, 0xc0, RZ, 0xc0, !PT ;",
+            "/*0220*/                   LOP3.LUT R0, R3, 0x3f, RZ, 0xc0, !PT ;",
+            "/*0270*/                   IMAD.WIDE.U32 R6, R2, 0x2, R6 ;",
+            "/*0280*/                   IMAD.WIDE.U32 R6, R0, 0x2, R6 ;",
+            "/*0290*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*02a0*/                   IMAD.SHL.U32 R35, R3, 0x2, RZ ;",
+            "/*02b0*/                   LDG.E.U16 R17, desc[UR28][R6.64] ;",
+            "/*08d0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*08e0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*08f0*/                   @UP0 SYNCS.EXCH.64 URZ, [UR16+0x4000], UR4 ;",
+            "/*0900*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0910*/               @P0 BRA `(.L_x_5) ;",
+            "/*0920*/                   UIADD3 UR5, UPT, UPT, UR16, 0x2000, URZ ;",
+            "/*0a30*/                   UMOV UR9, 0x40004040 ;",
+            "/*0a40*/                   UMOV UR23, 0x40004040 ;",
+            "/*0a50*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0a60*/                   UMOV UR11, 0x40004040 ;",
+            "/*0a70*/                   UMOV UR25, 0x40004040 ;",
+            "/*0a80*/                   UMOV UR13, 0x40004040 ;",
+            "/*0a90*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0aa0*/                   UTCHMMA gdesc[UR22], gdesc[UR10], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ab0*/                   UTCHMMA gdesc[UR24], gdesc[UR12], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ac0*/                   UTCBAR [UR19], URZ ;",
+            "/*0ad0*/                   NOP ;",
+            "/*0ae0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0af0*/                   IMAD.SHL.U32 R21, R3.reuse, 0x10, RZ ;",
+            "/*0b00*/                   LOP3.LUT R5, R3.reuse, 0xe0, RZ, 0xc0, !PT ;",
+            "/*0bb0*/                   LOP3.LUT R26, R5, R4, RZ, 0x3c, !PT ;",
+            "/*0bc0*/                   LOP3.LUT R25, R7, R6, RZ, 0x3c, !PT ;",
+            "/*0bd0*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R9 ;",
+            "/*0be0*/              @!P0 BRA `(.L_x_6) ;",
+            "/*0bf0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0c00*/                   ELECT P0, URZ, PT ;",
+            "/*0c10*/                   LEA R24, R24, UR16, 0x3 ;",
+            "/*0d20*/                   IMAD.SHL.U32 R20, R20, 0x8, RZ ;",
+            "/*0d30*/                   LOP3.LUT R20, R20, 0xc0, RZ, 0xc0, !PT ;",
+            "/*0d40*/               @P0 SYNCS.CCTL.IV [UR16+0x4000] ;",
+            "/*0d50*/                   IADD3 R20, PT, PT, R20, UR16, R21 ;",
+            "/*0d60*/                   STS.128 [R26+UR16], R4 ;",
+            "/*0df0*/                   STS.128 [R33+UR16], R16 ;",
+            "/*0e00*/                   FMNMX3 R29, R30, R29, R19, !PT ;",
+            "/*0e10*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0e20*/                   FMNMX3 R34, R25, R28, R29, !PT ;",
+            "/*0e30*/                   IADD3 R12, P0, P2, R0, UR4, R37 ;",
+            "/*0fd0*/                   STG.E desc[UR28][R12.64+0x2400], R25 ;",
+            "/*0fe0*/                   STG.E desc[UR28][R12.64+0x2800], R26 ;",
+            "/*0ff0*/                   STG.E desc[UR28][R12.64+0x2c00], R27 ;",
+            "/*1000*/                   STG.E desc[UR28][R12.64+0x3000], R28 ;",
+            "/*1010*/                   STG.E desc[UR28][R12.64+0x3400], R29 ;",
+            "/*1020*/                   STG.E desc[UR28][R12.64+0x3800], R30 ;",
+            "/*1030*/                   STG.E desc[UR28][R12.64+0x3c00], R31 ;",
+            "/*1040*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1050*/                   STSM.16.M88 [R14], R35 ;",
+            "/*1060*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1070*/                   LDSM.16.M88 R4, [R4+UR16] ;",
+            "/*1080*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1090*/                   NOP ;",
+            "/*10a0*/                   SHFL.BFLY PT, R5, R4, 0x10, 0x1f ;",
+            "/*10b0*/                   FMNMX R5, R4, R5, !PT ;",
+            "/*10c0*/                   STSM.16.M88 [R20], R5 ;",
+            "/*10d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*10e0*/                   LDSM.16.M88 R7, [R6+UR16] ;",
+            "/*10f0*/              @!P0 STG.E desc[UR28][R2.64], R7 ;",
+            "/*1100*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1110*/               @P1 BRA `(.L_x_7) ;",
+            "/*1120*/                   UMOV UR4, 0x40 ;",
+            "/*1130*/                   NOP ;",
+            "/*1140*/                   ULEA UR6, UR26, UR4, 0x18 ;",
+            "/*1370*/                   NOP ;",
+            "/*1380*/                   EXIT ;",
+            "/*1390*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R9 ;",
+            "/*13a0*/              @!P0 BRA `(.L_x_6) ;",
+            "/*13b0*/                   BRA `(.L_x_10) ;"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "job_id": "fused8w-b200-4w-seed358",
+          "warps": 4,
+          "seed": 358,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 3.60433225,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3\", \"Z\": \"72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3",
+            "Z": "sha256:72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b200-4w-seed1729",
+          "warps": 4,
+          "seed": 1729,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 0.958014264,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2\", \"Z\": \"0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2",
+            "Z": "sha256:0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b200-4w-seed2903",
+          "warps": 4,
+          "seed": 2903,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.0991056539999997,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb\", \"Z\": \"878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb",
+            "Z": "sha256:878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b200-8w-seed358",
+          "warps": 8,
+          "seed": 358,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 0.9654850380000006,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3\", \"Z\": \"72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3",
+            "Z": "sha256:72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b200-8w-seed1729",
+          "warps": 8,
+          "seed": 1729,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.126071507999999,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2\", \"Z\": \"0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2",
+            "Z": "sha256:0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b200-8w-seed2903",
+          "warps": 8,
+          "seed": 2903,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 0.9537142000000003,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb\", \"Z\": \"878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb",
+            "Z": "sha256:878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    "b300": {
+      "device": {
+        "name": "NVIDIA B300 SXM6 PC",
+        "compute_capability": "10.3",
+        "sm_count": 148,
+        "l2_cache_bytes": 132644864,
+        "driver_version": "620.70.06"
+      },
+      "cuda_image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+      "triton_version": "3.9.0",
+      "tool_versions": {
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:30:01_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+        "nvdisasm": "nvdisasm: NVIDIA (R) CUDA disassembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul__2_10:34:40_AM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.39\nBuild cuda_13.0.r13.0/compiler.36195134_0",
+        "compute-sanitizer": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2025 NVIDIA Corporation\nVersion 2025.3.0.0 (build 36260728) (public-release)",
+        "triton_ptxas": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0"
+      },
+      "gpu_function_wall_seconds": 10.211149906,
+      "capture_sha256": "b7104f1f6606409c0c2341535171c9ad9d00e17dd990d65ef944a7f339061be7",
+      "kernels": {
+        "4": {
+          "ptx_target": "sm_103a",
+          "cubin_sha256": "94e5a91ac96913eb89992820af4e6f6fe45ddc1e2aba202d4806f9c7d6015713",
+          "options": {
+            "num_warps": 4,
+            "num_stages": 1
+          },
+          "shared_mem_bytes": 16392,
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "bundle_ref": "sha256:ed01e9e64eb186e11a1ce2b7304012762ce290163ccbe8ca7587617689a4d477",
+          "nvdisasm": [
+            "/*01d0*/                   ATOMS.OR RZ, [UR5+0x18], R4 ;",
+            "/*01e0*/                   STS [UR16], R2 ;",
+            "/*01f0*/                   WARPSYNC.ALL ;",
+            "/*0200*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0210*/                   LOP3.LUT R2, R0.reuse, 0x40, RZ, 0xc0, !PT ;",
+            "/*0220*/                   LOP3.LUT R3, R0, 0x3f, RZ, 0xc0, !PT ;",
+            "/*0280*/                   SHF.R.S32.HI R14, RZ, 0x6, R0 ;",
+            "/*0290*/                   IMAD.WIDE.U32 R6, R3.reuse, 0x2, R6 ;",
+            "/*02a0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*02b0*/                   SGXT R14, R14, 0x1 ;",
+            "/*02c0*/                   IMAD.SHL.U32 R49, R3, 0x2, RZ ;",
+            "/*0cd0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*0ce0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*0cf0*/                   @UP0 SYNCS.EXCH.64 URZ, [UR16+0x4000], UR4 ;",
+            "/*0d00*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0d10*/               @P0 BRA `(.L_x_5) ;",
+            "/*0d20*/                   UIADD3 UR5, UPT, UPT, UR16, 0x2000, URZ ;",
+            "/*0e30*/                   UMOV UR9, 0x40004040 ;",
+            "/*0e40*/                   UMOV UR23, 0x40004040 ;",
+            "/*0e50*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0e60*/                   UMOV UR11, 0x40004040 ;",
+            "/*0e70*/                   UMOV UR25, 0x40004040 ;",
+            "/*0e80*/                   UMOV UR13, 0x40004040 ;",
+            "/*0e90*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ea0*/                   UTCHMMA gdesc[UR22], gdesc[UR10], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0eb0*/                   UTCHMMA gdesc[UR24], gdesc[UR12], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ec0*/                   UTCBAR [UR19], URZ ;",
+            "/*0ed0*/                   NOP ;",
+            "/*0ee0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0ef0*/                   IMAD.SHL.U32 R4, R0.reuse, 0x10, RZ ;",
+            "/*0f00*/                   IMAD.SHL.U32 R37, R0, 0x8, RZ ;",
+            "/*0f10*/                   LOP3.LUT R40, R4, 0xf0, RZ, 0xc0, !PT ;",
+            "/*0f20*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R5 ;",
+            "/*0f30*/              @!P0 BRA `(.L_x_6) ;",
+            "/*0f40*/                   IMAD.SHL.U32 R38, R0, 0x40, RZ ;",
+            "/*0f50*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0f60*/                   LOP3.LUT R39, R40, 0x300, R37, 0xf8, !PT ;",
+            "/*0f70*/                   ELECT P0, URZ, PT ;",
+            "/*1090*/                   LOP3.LUT R41, R38.reuse, 0x10, RZ, 0x3c, !PT ;",
+            "/*10a0*/                   LOP3.LUT R44, R38, 0x50, RZ, 0x3c, !PT ;",
+            "/*10b0*/               @P0 SYNCS.CCTL.IV [UR16+0x4000] ;",
+            "/*10c0*/                   LOP3.LUT R40, R40, R37, RZ, 0x3c, !PT ;",
+            "/*10d0*/                   IMAD.SHL.U32 R37, R0, 0x20, RZ ;",
+            "/*1290*/                   FMNMX3 R45, R45, R46, R47, !PT ;",
+            "/*12a0*/                   FMNMX3 R13, R10, R33, R11, !PT ;",
+            "/*12b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*12c0*/                   FMNMX3 R48, R48, R9, R8, !PT ;",
+            "/*12d0*/                   FMNMX3 R39, R40, R39, R45, !PT ;",
+            "/*1620*/                   STG.E desc[UR28][R2.64+0x3400], R30 ;",
+            "/*1630*/                   STG.E desc[UR28][R2.64+0x3600], R31 ;",
+            "/*1640*/                   STG.E desc[UR28][R2.64+0x3800], R32 ;",
+            "/*1650*/                   STG.E desc[UR28][R2.64+0x3a00], R33 ;",
+            "/*1660*/                   STG.E desc[UR28][R2.64+0x3c00], R34 ;",
+            "/*1670*/                   STG.E desc[UR28][R2.64+0x3e00], R35 ;",
+            "/*1680*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1690*/                   NOP ;",
+            "/*16a0*/                   STSM.16.M88 [R41], R38 ;",
+            "/*16b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*16c0*/                   LDSM.16.M88 R7, [R36+UR16] ;",
+            "/*16d0*/              @!P2 STG.E desc[UR28][R4.64], R7 ;",
+            "/*16e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*16f0*/               @P1 BRA `(.L_x_7) ;",
+            "/*1700*/                   UMOV UR4, 0x40 ;",
+            "/*1710*/                   NOP ;",
+            "/*1720*/                   ULEA UR6, UR26, UR4, 0x18 ;",
+            "/*1950*/                   NOP ;",
+            "/*1960*/                   EXIT ;",
+            "/*1970*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R5 ;",
+            "/*1980*/              @!P0 BRA `(.L_x_6) ;",
+            "/*1990*/                   BRA `(.L_x_10) ;"
+          ]
+        },
+        "8": {
+          "ptx_target": "sm_103a",
+          "cubin_sha256": "8a37c5e37878c46d2c838771dc6c895228aefd03f00f89762d0067a47fe489c2",
+          "options": {
+            "num_warps": 8,
+            "num_stages": 1
+          },
+          "shared_mem_bytes": 16392,
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "bundle_ref": "sha256:dd87600af9c3dd9bf8667fe95a40aa74718f3ac704a4c42621414a429fd0da06",
+          "nvdisasm": [
+            "/*01d0*/                   ATOMS.OR RZ, [UR5+0x18], R4 ;",
+            "/*01e0*/                   STS [UR16], R0 ;",
+            "/*01f0*/                   WARPSYNC.ALL ;",
+            "/*0200*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0210*/                   LOP3.LUT R2, R3.reuse, 0xc0, RZ, 0xc0, !PT ;",
+            "/*0220*/                   LOP3.LUT R0, R3, 0x3f, RZ, 0xc0, !PT ;",
+            "/*0270*/                   IMAD.WIDE.U32 R6, R2, 0x2, R6 ;",
+            "/*0280*/                   IMAD.WIDE.U32 R6, R0, 0x2, R6 ;",
+            "/*0290*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*02a0*/                   IMAD.SHL.U32 R35, R3, 0x2, RZ ;",
+            "/*02b0*/                   LDG.E.U16 R17, desc[UR28][R6.64] ;",
+            "/*08d0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*08e0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*08f0*/                   @UP0 SYNCS.EXCH.64 URZ, [UR16+0x4000], UR4 ;",
+            "/*0900*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0910*/               @P0 BRA `(.L_x_5) ;",
+            "/*0920*/                   UIADD3 UR5, UPT, UPT, UR16, 0x2000, URZ ;",
+            "/*0a30*/                   UMOV UR9, 0x40004040 ;",
+            "/*0a40*/                   UMOV UR23, 0x40004040 ;",
+            "/*0a50*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0a60*/                   UMOV UR11, 0x40004040 ;",
+            "/*0a70*/                   UMOV UR25, 0x40004040 ;",
+            "/*0a80*/                   UMOV UR13, 0x40004040 ;",
+            "/*0a90*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0aa0*/                   UTCHMMA gdesc[UR22], gdesc[UR10], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ab0*/                   UTCHMMA gdesc[UR24], gdesc[UR12], tmem[UR17], tmem[UR14], idesc[UR15], UPT ;",
+            "/*0ac0*/                   UTCBAR [UR19], URZ ;",
+            "/*0ad0*/                   NOP ;",
+            "/*0ae0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0af0*/                   IMAD.SHL.U32 R21, R3.reuse, 0x10, RZ ;",
+            "/*0b00*/                   LOP3.LUT R5, R3.reuse, 0xe0, RZ, 0xc0, !PT ;",
+            "/*0bb0*/                   LOP3.LUT R26, R5, R4, RZ, 0x3c, !PT ;",
+            "/*0bc0*/                   LOP3.LUT R25, R7, R6, RZ, 0x3c, !PT ;",
+            "/*0bd0*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R9 ;",
+            "/*0be0*/              @!P0 BRA `(.L_x_6) ;",
+            "/*0bf0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0c00*/                   ELECT P0, URZ, PT ;",
+            "/*0c10*/                   LEA R24, R24, UR16, 0x3 ;",
+            "/*0d20*/                   IMAD.SHL.U32 R20, R20, 0x8, RZ ;",
+            "/*0d30*/                   LOP3.LUT R20, R20, 0xc0, RZ, 0xc0, !PT ;",
+            "/*0d40*/               @P0 SYNCS.CCTL.IV [UR16+0x4000] ;",
+            "/*0d50*/                   IADD3 R20, PT, PT, R20, UR16, R21 ;",
+            "/*0d60*/                   STS.128 [R26+UR16], R4 ;",
+            "/*0df0*/                   STS.128 [R33+UR16], R16 ;",
+            "/*0e00*/                   FMNMX3 R29, R30, R29, R19, !PT ;",
+            "/*0e10*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*0e20*/                   FMNMX3 R34, R25, R28, R29, !PT ;",
+            "/*0e30*/                   IADD3 R12, P0, P2, R0, UR4, R37 ;",
+            "/*0fd0*/                   STG.E desc[UR28][R12.64+0x2400], R25 ;",
+            "/*0fe0*/                   STG.E desc[UR28][R12.64+0x2800], R26 ;",
+            "/*0ff0*/                   STG.E desc[UR28][R12.64+0x2c00], R27 ;",
+            "/*1000*/                   STG.E desc[UR28][R12.64+0x3000], R28 ;",
+            "/*1010*/                   STG.E desc[UR28][R12.64+0x3400], R29 ;",
+            "/*1020*/                   STG.E desc[UR28][R12.64+0x3800], R30 ;",
+            "/*1030*/                   STG.E desc[UR28][R12.64+0x3c00], R31 ;",
+            "/*1040*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1050*/                   STSM.16.M88 [R14], R35 ;",
+            "/*1060*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1070*/                   LDSM.16.M88 R4, [R4+UR16] ;",
+            "/*1080*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1090*/                   NOP ;",
+            "/*10a0*/                   SHFL.BFLY PT, R5, R4, 0x10, 0x1f ;",
+            "/*10b0*/                   FMNMX R5, R4, R5, !PT ;",
+            "/*10c0*/                   STSM.16.M88 [R20], R5 ;",
+            "/*10d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*10e0*/                   LDSM.16.M88 R7, [R6+UR16] ;",
+            "/*10f0*/              @!P0 STG.E desc[UR28][R2.64], R7 ;",
+            "/*1100*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*1110*/               @P1 BRA `(.L_x_7) ;",
+            "/*1120*/                   UMOV UR4, 0x40 ;",
+            "/*1130*/                   NOP ;",
+            "/*1140*/                   ULEA UR6, UR26, UR4, 0x18 ;",
+            "/*1370*/                   NOP ;",
+            "/*1380*/                   EXIT ;",
+            "/*1390*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR16+0x4000], R9 ;",
+            "/*13a0*/              @!P0 BRA `(.L_x_6) ;",
+            "/*13b0*/                   BRA `(.L_x_10) ;"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "job_id": "fused8w-b300-4w-seed358",
+          "warps": 4,
+          "seed": 358,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.3250170300000002,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3\", \"Z\": \"72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3",
+            "Z": "sha256:72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b300-4w-seed1729",
+          "warps": 4,
+          "seed": 1729,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.2129515460000002,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2\", \"Z\": \"0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2",
+            "Z": "sha256:0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b300-4w-seed2903",
+          "warps": 4,
+          "seed": 2903,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.1865691809999994,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb\", \"Z\": \"878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb",
+            "Z": "sha256:878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b300-8w-seed358",
+          "warps": 8,
+          "seed": 358,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.2310976590000005,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3\", \"Z\": \"72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:c69e3baaf7eb33ad86d11d67ec92a1c403b707792964bfa7e00eb5276cb13cf3",
+            "Z": "sha256:72a61f9ee833381365b9bcea64594c627fa10e35b1033895efd6d0ee1e224263"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b300-8w-seed1729",
+          "warps": 8,
+          "seed": 1729,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.3168882350000004,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2\", \"Z\": \"0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:d041208d96797e92c29609a3310da5acaf5e2430233e6724aea1ef1b3561faa2",
+            "Z": "sha256:0d6cf5abccf67e1f6980f48603ba9c5e56ec7a01ce327a5a002bb284d5b9a6fe"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "job_id": "fused8w-b300-8w-seed2903",
+          "warps": 8,
+          "seed": 2903,
+          "hardware_matches_cpu": true,
+          "racecheck": {
+            "returncode": 0,
+            "seconds": 1.2714765860000004,
+            "stdout": "========= COMPUTE-SANITIZER\nFUSED8W_OUTPUT_SHA256 {\"Y\": \"5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb\", \"Z\": \"878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0\"}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n",
+            "stderr": "",
+            "hazards": 0,
+            "errors": 0,
+            "warnings": 0,
+            "info": 0,
+            "sanitized_matches_normal": true
+          },
+          "output_refs": {
+            "Y": "sha256:5a073f151b54e2cb78a1460ba4714663ac48f06b6a14f3f5e47d299139faa6eb",
+            "Z": "sha256:878bca0feff8886483f45485ac2b751b3d990c79c10bb42149a56489bdf673a0"
+          },
+          "tsim": {
+            "status": "ok",
+            "correctness": {
+              "comparator": "exact_bytes",
+              "failure_reason": null,
+              "max_abs_err": 0,
+              "max_rel_err": 0,
+              "nrmse": 0,
+              "output_refs": {},
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "diagnosis": {
+    "baseline_commit": "eae709649b67e58835d8586631055e797878cbbc",
+    "baseline_4w_exact_byte_passes": 6,
+    "baseline_8w_faults": {
+      "b200": [
+        {
+          "seed": 358,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4113,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        },
+        {
+          "seed": 1729,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4113,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        },
+        {
+          "seed": 2903,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4113,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        }
+      ],
+      "b300": [
+        {
+          "seed": 358,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4153,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        },
+        {
+          "seed": 1729,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4153,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        },
+        {
+          "seed": 2903,
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 4153,
+          "instruction": "STSM.16.M88 [R20], R5",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 4,
+          "pc": 4288,
+          "space": "shared-memory",
+          "warp": 0
+        }
+      ]
+    },
+    "cause": "The STSM pre-write snapshot treated .16 as a two-byte store width. Post-write race tracking compared those two bytes against the full sixteen-byte row, so a duplicate row always looked different.",
+    "fix": "The STSM evaluator and the pre-write race probe now use the same row addresses and sixteen-byte spans. Existing race tracking preserves all unordered writers on identical rows, so an unsynchronized read or a differing overlapping write still faults."
+  },
+  "passed": true
+}

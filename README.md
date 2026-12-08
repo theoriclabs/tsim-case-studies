@@ -1,64 +1,74 @@
 # TSim Case Studies
 
-Reproducible experiments testing whether deterministic CPU GPU simulation (**[TSim](https://sim.theoric.com/)**) can predict physical silicon latency, guide kernel optimization, and serve as a fast RL reward environment across **NVIDIA H200, B200, and B300** GPUs — complete with turnkey **Modal** verification scripts, archived SHA-256 receipts, and offline figure generators.
+Reproducible evidence for what **[TSim](https://sim.theoric.com/)**, a deterministic CPU simulator of NVIDIA **H100, H200, B200, and B300** GPUs, gets right, where it stops, and what it is useful for. Each claim comes with code you can run, an archived SHA-256 receipt, or a one-command check on physical Modal GPUs.
 
-[TSim](https://sim.theoric.com/) · [API Keys](https://sim.theoric.com/keys) · [Interactive Playground](https://sim.theoric.com/playground) · [Full Methodology](01-inference-optimization/METHODOLOGY.md)
+[TSim](https://sim.theoric.com/) · [API keys](https://sim.theoric.com/keys) · [Playground](https://sim.theoric.com/playground) · [Provenance](PROVENANCE.md)
 
 ---
 
-## Summary of Verified Results
+## Results at a glance
 
-| Study | Verified Results | Silicon / Hardware Protocol |
+| Study | What it shows | Key verified numbers |
 | :--- | :--- | :--- |
-| **[01 — Inference Optimization & 3-Chip Silicon Parity](01-inference-optimization/WRITEUP.md)** | **57/57** preregistered kernels passed physical correctness across **H200, B200, & B300**. Calibrated replay MAE: **4.01% (H200)**, **2.57% (B200)**, **2.30% (B300)** with **0/133** `>10%` ranking inversions (`ρ = 0.943–1.000`). 3-launch CUPTI span speedup: **3.94× H200**, **8.55× B200**, **2.91× B300** (kernel-sum speedup **24.6× / 15.4× / 16.1×**). Qwen3.5-27B decode check: **1.46% mean error**. | Modal H200, B200, & B300 GPUs · `32 ns` CUPTI activity spans · `96/160 MiB` cold-L2 flush · `200` randomized interleaved trials · `~$0.012` total GPU compute ([Methodology](01-inference-optimization/METHODOLOGY.md)) |
-| **[02 — Inkling 2 Mini RL Environment](02-rl-env-inkling2-study/WRITEUP.md)** | Preflight achieved **ρ = 0.9939** (`30/30` paired timings vs. physical H200). Pre-audit virtual checkpoint passed **42/56** held-out physical H200 tasks per turn; **50/50** replayed Top-50 kernels passed on physical H200 with **0/50** ghost speedups. | Modal H200 + Tinker RL harness + hosted TSim CPU API (`$9.45` clean 22-update physical run vs. `$4.51` historical 40-update virtual run; clean matched-update virtual rerun documented in [STATUS.md](02-rl-env-inkling2-study/STATUS.md)) |
+| **[00: Correctness, Safety & Timing Fidelity](00-correctness-and-timing-fidelity/WRITEUP.md)** | Whether TSim computes the right answer, catches races and OOB like hardware sanitizers do, refuses rather than guesses, and times kernels the way the silicon does | **32/32** bit-exact vs. physical B200/B300 (incl. `tcgen05` + FlashAttention fwd/bwd) · race verdicts match `compute-sanitizer` on 19 H100 launches · **0.000%** cycle variance · held-out H100 FlashAttention **ρ = 1.0**, top-3 recall 100% · 357 silicon microarch probes · **964** real-world kernels across 8 DSLs · **89/89** in **2.09 s** on a laptop CPU · known gaps listed |
+| **[01: Inference Optimization](01-inference-optimization/WRITEUP.md)** | Whether TSim's timing and stall profile, used alone, can pick faster kernels that hold up on real GPUs | **57/57** preregistered kernels correct on H200/B200/B300 · calibrated MAE **4.01% / 2.57% / 2.30%**, **0/133** >10% inversions · 3-launch span **3.94× / 8.55× / 2.91×** (kernel-sum **24.6× / 15.4× / 16.1×**) · Qwen3.5-27B decode **1.46%** mean error |
+| **[02: Inkling 2 Mini RL Environment](02-rl-env-inkling2-study/WRITEUP.md)** | Whether TSim can replace a physical GPU as an RL reward environment | Preflight **ρ = 0.9939** (30/30 paired timings vs. physical H200) · virtual checkpoint **42/56** held-out physical tasks · Top-50 replay **50/50** correct, **0/50** ghost speedups · clean matched-update rerun pending ([STATUS](02-rl-env-inkling2-study/STATUS.md)) |
 
 ---
 
-## Try It Yourself Against Modal (2 Minutes)
+## Validate the claims yourself
 
-Anyone with a free TSim API key ([sim.theoric.com/keys](https://sim.theoric.com/keys)) and a [Modal](https://modal.com) account can independently verify TSim's predictions on real H200, B200, and B300 silicon:
+### Offline: no accounts, about 5 seconds
 
 ```sh
-# 1. Verify all archived SHA-256 receipts & 57 locked binaries offline ($0, ~2s)
 shasum -a 256 -c SHA256SUMS
+python 00-correctness-and-timing-fidelity/check_archive.py
+python 00-correctness-and-timing-fidelity/validate_tsim_claims.py --mock-selftest --all-targets
 python 01-inference-optimization/check_archive.py
+```
 
-# 2. Install Modal + Matplotlib and authenticate
+### Live on TSim's CPU simulator: free API key, $0 GPU
+
+```sh
+export TSIM_API_KEY="tsim_live_..."   # https://sim.theoric.com/keys
+
+# 8 correctness, safety, and determinism checks on H200, B200, and B300
+python 00-correctness-and-timing-fidelity/validate_tsim_claims.py --all-targets
+```
+
+### Head-to-head on physical Modal GPUs: about $0.01 per chip
+
+```sh
 python -m pip install -r 01-inference-optimization/requirements-modal.txt
 modal setup
-export TSIM_API_KEY="tsim_live_..."
 
-# 3. Compare TSim CPU vs. physical Modal GPU side-by-side on the exact same CUBIN
-modal run 01-inference-optimization/modal_compare.py --chip h200 --preset all
-modal run 01-inference-optimization/modal_compare.py --chip b200 --preset all
+# Same CUBINs on TSim and silicon: compute-sanitizer parity + 4-regime 32 ns CUPTI timing ladder
+modal run 00-correctness-and-timing-fidelity/modal_validate_claims.py --chip h200
 
-# 4. Or test YOUR OWN CUDA kernel (.cu) on TSim CPU + Modal H200/B200/B300
-modal run 01-inference-optimization/modal_compare.py \
-  --chip h200 \
+# Re-measure all 57 locked study kernels on H200, B200, and B300 (~$0.012 total)
+modal run 01-inference-optimization/modal_verify.py --chip all
+
+# Try your own CUDA kernel on TSim and a real GPU side by side
+modal run 01-inference-optimization/modal_compare.py --chip b200 \
   --cu 01-inference-optimization/examples/custom_rmsnorm.cu \
   --spec 01-inference-optimization/examples/custom_rmsnorm.spec.json
-
-# 5. Reproduce the full 57-kernel locked CUPTI verification across H200, B200 & B300 (~$0.012 total GPU compute)
-modal run 01-inference-optimization/modal_verify.py --chip all
 ```
 
-No Modal account? Pass `--tsim-only` to `modal_compare.py` (or open the [Playground](https://sim.theoric.com/playground?preset=campaign-rmsnorm-naive&hw=H200)) to run CPU compilation, timing, and per-PC stall profiling at `$0` GPU cost:
-
-```sh
-python 01-inference-optimization/modal_compare.py --chip h200 --preset rmsnorm --tsim-only
-```
+Every Modal script accepts `--dry-run` (shows the plan, spends $0) and `--tsim-only` (runs only the CPU side, no Modal account needed).
 
 ---
 
-## Repository Guide
+## Repository guide
 
-- **`01-inference-optimization/`** — 3-chip (`H200`, `B200`, `B300`) inference optimization & silicon parity study:
-  - [WRITEUP.md](01-inference-optimization/WRITEUP.md) — results, plots, and Qwen3.5 production walkthrough
-  - [METHODOLOGY.md](01-inference-optimization/METHODOLOGY.md) — full CPU search, SHA-256 preregistration, `32 ns` CUPTI cold-L2 protocol, calibration provenance, and scope boundaries
-  - [README.md](01-inference-optimization/README.md) — complete offline, hosted API, and Modal reproduction commands
-  - [`modal_verify.py`](01-inference-optimization/modal_verify.py) — one-command Modal H200/B200/B300 CUPTI verification of locked or fresh bundles
-  - [`modal_compare.py`](01-inference-optimization/modal_compare.py) — side-by-side TSim CPU vs. Modal GPU benchmark for presets or custom `.cu` kernels
-- **`02-rl-env-inkling2-study/`** — Inkling 2 Mini RL environment study (TSim virtual H200 vs. Modal physical H200):
-  - [WRITEUP.md](02-rl-env-inkling2-study/WRITEUP.md), [spec.md](02-rl-env-inkling2-study/spec.md), [STATUS.md](02-rl-env-inkling2-study/STATUS.md), and [README.md](02-rl-env-inkling2-study/README.md)
-- **[PROVENANCE.md](PROVENANCE.md)** & **[SHA256SUMS](SHA256SUMS)** — cryptographic digests, sanitization map, and third-party license notices.
+- **`00-correctness-and-timing-fidelity/`**: functional, safety, determinism, and timing-fidelity evidence.
+  - [WRITEUP.md](00-correctness-and-timing-fidelity/WRITEUP.md): results and known limitations
+  - [METHODOLOGY.md](00-correctness-and-timing-fidelity/METHODOLOGY.md): equivalence, sanitizer, and CUPTI protocols plus the calibration ledger
+  - [README.md](00-correctness-and-timing-fidelity/README.md): commands for the three tiers
+  - [`validate_tsim_claims.py`](00-correctness-and-timing-fidelity/validate_tsim_claims.py): live CPU claims harness (stdlib only, with offline self-test)
+  - [`modal_validate_claims.py`](00-correctness-and-timing-fidelity/modal_validate_claims.py): TSim vs. Modal GPU sanitizer and timing head-to-head
+- **`01-inference-optimization/`**: stall-guided optimization and 3-chip silicon parity.
+  - [WRITEUP.md](01-inference-optimization/WRITEUP.md), [METHODOLOGY.md](01-inference-optimization/METHODOLOGY.md), [README.md](01-inference-optimization/README.md)
+  - [`modal_verify.py`](01-inference-optimization/modal_verify.py), [`modal_compare.py`](01-inference-optimization/modal_compare.py)
+- **`02-rl-env-inkling2-study/`**: TSim virtual H200 vs. Modal physical H200 as an RL environment.
+  - [WRITEUP.md](02-rl-env-inkling2-study/WRITEUP.md), [spec.md](02-rl-env-inkling2-study/spec.md), [STATUS.md](02-rl-env-inkling2-study/STATUS.md), [README.md](02-rl-env-inkling2-study/README.md)
+- **[PROVENANCE.md](PROVENANCE.md)** and **[SHA256SUMS](SHA256SUMS)**: source revisions, sanitization maps, and license notices.

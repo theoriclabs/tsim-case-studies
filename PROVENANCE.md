@@ -1,5 +1,9 @@
 # Provenance and notices
 
+## Correctness, safety & timing fidelity (Study 00)
+
+The Study 00 receipts are exported from the TSim repository (`theoriclabs/tsim` at `0cfd0c9`): `docs/benchmarks/blackwell_the358_silicon_report.json` (THE-358), `h100_the347_racecheck_report.json` (THE-347), `blackwell_8w_fused_racecheck_report.json`, `tier3_probes_v1.json` (THE-273), `h100_attention_calibration_report.json`, `railway_load_v1.json`, the curated 89-kernel corpus benchmark run, and the 3,263-kernel TheoricKB timing audit summary. The export removes Modal call and app IDs, internal deployment URLs, and local paths. The 357-case probe suite is compacted to exact percentiles and sample counts in place of raw sample arrays. The [Study 00 provenance map](00-correctness-and-timing-fidelity/receipts/release-provenance.json) records the original and public SHA-256 for each file. The audit's outcome rollup and per-DSL breakdown are reproduced in the `theorickb_3263_timing_audit` section of [cpu-throughput-and-corpus.json](00-correctness-and-timing-fidelity/receipts/cpu-throughput-and-corpus.json).
+
 ## TSim campaigns (H200, B200, B300)
 
 The historical inference campaign evidence comes from TSim revision `8aad534`. The CUPTI verifier and receipts were introduced at `6851642`. The earlier CUDA-event receipts came from `482aeec`. The round source reconstruction uses `b842c3e` for H200 and B200, and `482aeec` for B300. Each of the **57 matched physical receipts** (`20` H200, `19` B200, `18` B300) points to a Cubin compiled from an archived Theoric CUDA source. The public bundles retain these matched sources and Cubins. The compiled payloads are CUDA ELF device objects from the campaign source. Running the physical verifier requires either Modal (`modal_verify.py` / `modal_compare.py`) or a separately installed NVIDIA driver, CUDA toolkit, and CUPTI (`verify_silicon.py`). [CUDA Toolkit license](https://docs.nvidia.com/cuda/archive/12.9.1/eula/index.html)

@@ -1,0 +1,2580 @@
+{
+  "schema_version": 1,
+  "cuda_image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+  "device": {
+    "name": "NVIDIA H100 80GB HBM3",
+    "compute_capability": "9.0",
+    "sm_count": 132,
+    "l2_cache_bytes": 52428800,
+    "driver_version": "620.70.06",
+    "power_limit_watts": 700.0
+  },
+  "tool_versions": {
+    "compute-sanitizer": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2025 NVIDIA Corporation\nVersion 2025.3.0.0 (build 36260728) (public-release)",
+    "nvdisasm": "nvdisasm: NVIDIA (R) CUDA disassembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul__2_10:34:40_AM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.39\nBuild cuda_13.0.r13.0/compiler.36195134_0",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:30:01_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+    "ptxas": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0"
+  },
+  "triton_version": "3.9.0",
+  "torch_version": "2.9.1+cpu",
+  "gpu_function_wall_seconds": 35.311615426,
+  "modal_client_wall_seconds": 43.523872374997154,
+  "ticket": "THE-347",
+  "target": "nvidia/h100_sxm",
+  "modal_config": {
+    "gpu": "H100!",
+    "max_containers": 1,
+    "timeout_seconds": 360,
+    "h100_calls": 1
+  },
+  "sanitizer_options": [
+    "compute-sanitizer",
+    "--tool",
+    "racecheck",
+    "--racecheck-report",
+    "all",
+    "--print-level",
+    "info",
+    "--print-limit",
+    "0",
+    "--error-exitcode",
+    "86"
+  ],
+  "raw_racecheck_output": {
+    "path": "tests/fixtures/hopper_sm90a/the347/racecheck-raw.json.gz",
+    "sha256": "4bf2d84351a4fe621d2ad50097ccc55b8a5261afb8b33f35441a12f525f4c49a",
+    "format": "gzip JSON map keyed by fixture ID, with verbatim stdout and stderr"
+  },
+  "shared_memory_policy": {
+    "h100_observation": "Racecheck displayed zero hazards for every rowmax seed and the two-writer identical-byte control. It reported errors for differing WAW and the intervening RAW.",
+    "identical_waw": "TSim permits overlapping unordered non-atomic writes only when every overlapping byte has the same value for both writers. It retains every unordered writer in the history.",
+    "strict_conflicts": "Differing overlapping bytes and unordered read/write pairs remain faults. A later read needs ordering against every earlier writer, even when previous writes stored identical bytes.",
+    "racecheck_scope": "The physical experiments exercise shared memory. Compute Sanitizer racecheck reports shared-memory hazards."
+  },
+  "rowmax": {
+    "shape": [
+      16,
+      128
+    ],
+    "seeds": [
+      347,
+      1729,
+      2903
+    ],
+    "positive_and_negative_inputs": true,
+    "uniform_store_site": {
+      "uniform_base_pc": "0xd10",
+      "uniform_base": "0x400",
+      "unpredicated_stores": [
+        {
+          "pc": "0x1090",
+          "byte_range_inclusive": [
+            "0x400",
+            "0x40f"
+          ]
+        },
+        {
+          "pc": "0x10a0",
+          "byte_range_inclusive": [
+            "0x410",
+            "0x41f"
+          ]
+        },
+        {
+          "pc": "0x10b0",
+          "byte_range_inclusive": [
+            "0x420",
+            "0x42f"
+          ]
+        },
+        {
+          "pc": "0x10c0",
+          "byte_range_inclusive": [
+            "0x430",
+            "0x43f"
+          ]
+        }
+      ]
+    },
+    "clean_controls": "Triton Gluon layouts place each row reduction within one warp. The three controls have no shared-memory accesses."
+  },
+  "attention": {
+    "query_tokens": 32,
+    "key_tokens": 32,
+    "head_dim": 128,
+    "heads": 1,
+    "mask": "none",
+    "input_dtype": "fp16",
+    "output_dtype": "fp32",
+    "logsumexp_base": "e",
+    "scale": 0.08838834764831843,
+    "tsim_nrmse_limit": 1e-05,
+    "cpu_fp64_autograd_nrmse_limit": 0.001,
+    "stage_inputs": "Per-stage replays consume captured H100 intermediates. Pipeline replays feed TSim intermediates forward.",
+    "max_h100_vs_cpu_nrmse": 0.00021304702268406598
+  },
+  "kernels": {
+    "p_rowmax_2w_f32": {
+      "name": "p_rowmax_2w_f32",
+      "entry": "p_rowmax_2w_f32",
+      "cubin_sha256": "c3c0e9d122c470bdd65a11b1726e05364bb1bb943f3b7f2a0f6653b28e513019",
+      "args": [
+        "buf:P",
+        "buf:M",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 128,
+      "compiler": "triton",
+      "input_alignment": 4,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*0db0*/                   FMNMX R18, R18, R20, !PT ;                  /* 0x0000001412127209 */",
+        "/*0dc0*/                   FMNMX R19, R19, R3, !PT ;                   /* 0x0000000313137209 */",
+        "/*0dd0*/                   STS.128 [R25+UR4], R4 ;                     /* 0x0000000419007988 */",
+        "/*0de0*/                   STS.128 [R25+UR4+0x10], R8 ;                /* 0x0000100819007988 */",
+        "/*0df0*/                   STS.128 [R25+UR4+0x20], R12 ;               /* 0x0000200c19007988 */",
+        "/*0e00*/                   STS.128 [R25+UR4+0x30], R16 ;               /* 0x0000301019007988 */",
+        "/*0e10*/                   IMAD.SHL.U32 R21, R0, 0x40, RZ ;            /* 0x0000004000157824 */",
+        "/*0e20*/                   LOP3.LUT R21, R21, 0x40, RZ, 0xc0, !PT ;    /* 0x0000004015157812 */",
+        "/*0e30*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;               /* 0x0000000000007b1d */",
+        "/*0e40*/                   LDS.128 R12, [R21+UR4] ;                    /* 0x00000004150c7984 */",
+        "/*0e50*/                   LDS.128 R16, [R21+UR4+0x10] ;               /* 0x0000100415107984 */",
+        "/*0e60*/                   LDS.128 R4, [R21+UR4+0x20] ;                /* 0x0000200415047984 */",
+        "/*0e70*/                   LDS.128 R8, [R21+UR4+0x30] ;                /* 0x0000300415087984 */",
+        "/*0e80*/                   SHFL.BFLY PT, R23, R12, 0x1, 0x1f ;         /* 0x0c201f000c177f89 */",
+        "/*0e90*/                   SHFL.BFLY PT, R24, R13, 0x1, 0x1f ;         /* 0x0c201f000d187f89 */",
+        "/*0fe0*/                   SHFL.BFLY PT, R20, R10, 0x1, 0x1f ;         /* 0x0c201f000a147f89 */",
+        "/*0ff0*/                   SHFL.BFLY PT, R3, R11, 0x1, 0x1f ;          /* 0x0c201f000b037f89 */",
+        "/*1000*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;               /* 0x0000000000007b1d */",
+        "/*1010*/                   FMNMX R4, R4, R23, !PT ;                    /* 0x0000001704047209 */",
+        "/*1020*/                   FMNMX R5, R5, R24, !PT ;                    /* 0x0000001805057209 */",
+        "/*1070*/                   FMNMX R10, R10, R20, !PT ;                  /* 0x000000140a0a7209 */",
+        "/*1080*/                   FMNMX R11, R11, R3, !PT ;                   /* 0x000000030b0b7209 */",
+        "/*1090*/                   STS.128 [UR4], R12 ;                        /* 0x0000000cff007988 */",
+        "/*10a0*/                   STS.128 [UR4+0x10], R16 ;                   /* 0x00001010ff007988 */",
+        "/*10b0*/                   STS.128 [UR4+0x20], R4 ;                    /* 0x00002004ff007988 */",
+        "/*10c0*/                   STS.128 [UR4+0x30], R8 ;                    /* 0x00003008ff007988 */",
+        "/*10d0*/                   IMAD.SHL.U32 R20, R0.reuse, 0x10, RZ ;      /* 0x0000001000147824 */",
+        "/*10e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;               /* 0x0000000000007b1d */",
+        "/*10f0*/                   LOP3.LUT P0, RZ, R0, 0x30, RZ, 0xc0, !PT ;  /* 0x0000003000ff7812 */",
+        "/*1100*/                   LOP3.LUT R20, R20, 0x30, RZ, 0xc0, !PT ;    /* 0x0000003014147812 */",
+        "/*1110*/                   LOP3.LUT R0, R2, 0xf, RZ, 0xc0, !PT ;       /* 0x0000000f02007812 */",
+        "/*1120*/                   LDSM.16.M88 R20, [R20+UR4] ;                /* 0x000000041414783b */",
+        "/*1130*/                   ULDC.64 UR4, c[0x0][0x218] ;                /* 0x0000860000047ab9 */",
+        "/*1140*/                   LEA R2, P1, R0, UR4, 0x2 ;                  /* 0x0000000400027c11 */"
+      ],
+      "tsim_cubin_ref": "sha256:47869f41f8d4d835a1bb9fed2bb45db1bf7156e5a5eaa3a4d688a2814bf81130"
+    },
+    "rowmax_1w_bf16": {
+      "name": "rowmax_1w_bf16",
+      "entry": "rowmax_control",
+      "cubin_sha256": "973b54ade4bb317cd8defa888d706ed96690d861f946d8c49b13f50e834c6a79",
+      "args": [
+        "buf:P",
+        "buf:M",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "COLS": 128,
+        "WARPS": 1
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [],
+      "tsim_cubin_ref": "sha256:66b33bb393c7be2a2159917f0d081867010cbc1499687a477410d8472d5039dd"
+    },
+    "rowmax_1w_fp32": {
+      "name": "rowmax_1w_fp32",
+      "entry": "rowmax_control",
+      "cubin_sha256": "4a1acf62aa4f2bcfa9f26df6f4f5d996c5f18bca388b52d21682ed5c25369cd5",
+      "args": [
+        "buf:P",
+        "buf:M",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "COLS": 128,
+        "WARPS": 1
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [],
+      "tsim_cubin_ref": "sha256:22b7ace84be9b90ec63c3395768bc245f18722e2b8ff13776b3256e067165929"
+    },
+    "rowmax_2w_16x32": {
+      "name": "rowmax_2w_16x32",
+      "entry": "rowmax_control",
+      "cubin_sha256": "e399ed261fa8e9a9669ee86be76a0da2e5a3a508c105d18d0eb390f56652c42c",
+      "args": [
+        "buf:P",
+        "buf:M",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "COLS": 32,
+        "WARPS": 2
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [],
+      "tsim_cubin_ref": "sha256:bdb3d7e9f10c50e7647a69ebf4b935489746197d14f5e5bbc6da2665afbb0147"
+    },
+    "attn_fwd_2w": {
+      "name": "attn_fwd_2w",
+      "entry": "attn_fwd",
+      "cubin_sha256": "9b87a3fcc2e8160142c0a6eec9398f44aa639608b87b096ed3271bab01f9e17f",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:O",
+        "buf:L",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 16384,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*02d0*/                   LOP3.LUT R80, R41, 0x40, RZ, 0x3c, !PT ;                           /* 0x0000004029507812 */",
+        "/*02e0*/                   IMAD.WIDE.U32 R42, R73, 0x2, R42 ;                                 /* 0x00000002492a7825 */",
+        "/*02f0*/                   STS.128 [R0+UR4], R68 ;                                            /* 0x0000004400007988 */",
+        "/*0300*/                   STS.128 [R0+UR4+0x800], R64 ;                                      /* 0x0008004000007988 */",
+        "/*0310*/                   STS.128 [R0+UR4+0x1000], R60 ;                                     /* 0x0010003c00007988 */",
+        "/*0320*/                   STS.128 [R0+UR4+0x1800], R56 ;                                     /* 0x0018003800007988 */",
+        "/*0330*/                   STS.128 [R40+UR4+0x400], R52 ;                                     /* 0x0004003428007988 */",
+        "/*0340*/                   STS.128 [R40+UR4+0xc00], R8 ;                                      /* 0x000c000828007988 */",
+        "/*0350*/                   STS.128 [R40+UR4+0x1400], R24 ;                                    /* 0x0014001828007988 */",
+        "/*0360*/                   LOP3.LUT R60, R3, 0x40, RZ, 0x3c, !PT ;                            /* 0x00000040033c7812 */",
+        "/*0370*/                   STS.128 [R40+UR4+0x1c00], R16 ;                                    /* 0x001c001028007988 */",
+        "/*0380*/                   STS.128 [R41+UR4+0x2000], R48 ;                                    /* 0x0020003029007988 */",
+        "/*0390*/                   STS.128 [R41+UR4+0x2080], R44 ;                                    /* 0x0020802c29007988 */",
+        "/*03a0*/                   STS.128 [R80+UR4+0x2800], R36 ;                                    /* 0x0028002450007988 */",
+        "/*03b0*/                   STS.128 [R80+UR4+0x2880], R32 ;                                    /* 0x0028802050007988 */",
+        "/*03c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*03d0*/                   LDSM.16.M88.4 R52, [R3+UR4+0x2000] ;                               /* 0x002000040334783b */",
+        "/*03e0*/                   LDSM.16.M88.4 R8, [R3+UR4+0x2100] ;                                /* 0x002100040308783b */",
+        "/*03f0*/                   LDSM.16.M88.4 R24, [R60+UR4+0x2000] ;                              /* 0x002000043c18783b */",
+        "/*0400*/                   LDSM.16.M88.4 R16, [R60+UR4+0x2100] ;                              /* 0x002100043c10783b */",
+        "/*0410*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*0420*/                   STS.128 [R41+UR4+0x2000], R4 ;                                     /* 0x0020000429007988 */",
+        "/*0430*/                   STS.128 [R41+UR4+0x2080], R12 ;                                    /* 0x0020800c29007988 */",
+        "/*0440*/                   STS.128 [R80+UR4+0x2800], R20 ;                                    /* 0x0028001450007988 */",
+        "/*0450*/                   STS.128 [R80+UR4+0x2880], R28 ;                                    /* 0x0028801c50007988 */",
+        "/*0460*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*0470*/                   LDG.E.128 R32, desc[UR6][R42.64] ;                                 /* 0x000000062a207981 */",
+        "/*0480*/                   LDG.E.128 R56, desc[UR6][R42.64+0x800] ;                           /* 0x000800062a387981 */",
+        "/*04f0*/                   LOP3.LUT R5, R2, 0xf, RZ, 0xc0, !PT ;                              /* 0x0000000f02057812 */",
+        "/*0500*/                   LOP3.LUT R96, R2, 0x1f, RZ, 0xc0, !PT ;                            /* 0x0000001f02607812 */",
+        "/*0510*/                   LDSM.16.M88.4 R28, [R3+UR4+0x2000] ;                               /* 0x00200004031c783b */",
+        "/*0520*/                   LEA R41, R5, R94, 0x8 ;                                            /* 0x0000005e05297211 */",
+        "/*0530*/                   LDSM.16.M88.4 R4, [R3+UR4+0x2100] ;                                /* 0x002100040304783b */",
+        "/*0540*/                   LOP3.LUT R68, R41, 0x10, R2, 0x78, !PT ;                           /* 0x0000001029447812 */",
+        "/*0550*/                   LDSM.16.M88.4 R20, [R60+UR4+0x2000] ;                              /* 0x002000043c14783b */",
+        "/*0560*/                   LDSM.16.M88.4 R12, [R60+UR4+0x2100] ;                              /* 0x002100043c0c783b */",
+        "/*0570*/                   LOP3.LUT R3, R68.reuse, 0x20, RZ, 0x3c, !PT ;                      /* 0x0000002044037812 */",
+        "/*0580*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*0590*/                   STS.128 [R0+UR4+0x2000], R32 ;                                     /* 0x0020002000007988 */",
+        "/*05a0*/                   STS.128 [R0+UR4+0x2800], R56 ;                                     /* 0x0028003800007988 */",
+        "/*05b0*/                   STS.128 [R0+UR4+0x3000], R64 ;                                     /* 0x0030004000007988 */",
+        "/*05c0*/                   STS.128 [R0+UR4+0x3800], R76 ;                                     /* 0x0038004c00007988 */",
+        "/*2970*/                   LEA.HI.X R81, R0, UR9, RZ, 0x2, P5 ;                               /* 0x0000000900517c11 */",
+        "/*2980*/                   MOV R35, R65 ;                                                     /* 0x0000004100237202 */",
+        "/*29e0*/               @P1 FFMA.FTZ R58, R3, R28, +INF  ;                                     /* 0x7f800000033a1423 */",
+        "/*29f0*/                   ISETP.GE.U32.AND P1, PT, R84, 0x7f800000, PT ;                     /* 0x7f8000005400780c */",
+        "/*2a00*/                   LDS.128 R32, [R99+UR4+0x100] ;                                     /* 0x0001000463207984 */",
+        "/*2a10*/                   MOV R64, R90 ;                                                     /* 0x0000005a00407202 */",
+        "/*2a20*/                   MOV R65, R91 ;                                                     /* 0x0000005b00417202 */",
+        "/*2a30*/                   LDS.128 R28, [R99+UR4+0x80] ;                                      /* 0x00008004631c7984 */",
+        "/*2a40*/                   FSETP.NEU.AND P2, PT, R85, RZ, PT ;                                /* 0x000000ff5500720b */",
+        "/*2a50*/                   FSETP.NEU.AND P5, PT, R84, RZ, PT ;                                /* 0x000000ff5400720b */",
+        "/*2df0*/                   LOP3.LUT R0, R2, 0x70, RZ, 0xc0, !PT ;                             /* 0x0000007002007812 */",
+        "/*2e00*/                   FADD R8, R86, R59 ;                                                /* 0x0000003b56087221 */",
+        "/*2e10*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*2e20*/                   FADD R11, R93, R56 ;                                               /* 0x000000385d0b7221 */",
+        "/*2e30*/                   LEA R2, P1, R96, UR8, 0x2 ;                                        /* 0x0000000860027c11 */",
+        "/*2e40*/                   LEA.HI.X R3, R96, UR9, RZ, 0x2, P1 ;                               /* 0x0000000960037c11 */",
+        "/*2e50*/                   STS.128 [R0+UR4], R8 ;                                             /* 0x0000000800007988 */",
+        "/*2e60*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*2e70*/               @P0 EXIT ;                                                             /* 0x000000000000094d */",
+        "/*2e80*/                   LDS R97, [R97] ;                                                   /* 0x0000000061617984 */",
+        "/*2e90*/                   STG.E desc[UR6][R2.64], R97 ;                                      /* 0x0000006102007986 */",
+        "/*2ea0*/                   EXIT ;                                                             /* 0x000000000000794d */"
+      ],
+      "tsim_cubin_ref": "sha256:bcbc39bbb1835fbc90198063416dfd548f0313948d72fe07a13258988b5748dd"
+    },
+    "bwd_delta_2w": {
+      "name": "bwd_delta_2w",
+      "entry": "bwd_delta",
+      "cubin_sha256": "08ddd8792480fddf2977d48ddd46001494b63b3781b7774fefa352496939dc1d",
+      "args": [
+        "buf:O",
+        "buf:DO",
+        "buf:Delta",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 128,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*1030*/                   FADD R10, R16, R17 ;                         /* 0x00000011100a7221 */",
+        "/*1040*/                   FADD R11, R18, R19 ;                         /* 0x00000013120b7221 */",
+        "/*1050*/                   STS.128 [R12], R4 ;                          /* 0x000000040c007388 */",
+        "/*1060*/                   STS.128 [R12+0x10], R8 ;                     /* 0x000010080c007388 */",
+        "/*1070*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*1080*/                   LOP3.LUT P0, RZ, R20, 0x20, RZ, 0xc0, !PT ;  /* 0x0000002014ff7812 */",
+        "/*1090*/                   SHF.L.U32 R2, R20.reuse, 0x5, RZ ;           /* 0x0000000514027819 */",
+        "/*10e0*/                   LEA.HI.X R3, R0, UR9, RZ, 0x2, P1 ;          /* 0x0000000900037c11 */",
+        "/*10f0*/               @P0 EXIT ;                                       /* 0x000000000000094d */",
+        "/*1100*/                   LDS R5, [R14] ;                              /* 0x000000000e057984 */",
+        "/*1110*/                   STG.E desc[UR6][R2.64], R5 ;                 /* 0x0000000502007986 */",
+        "/*1120*/                   EXIT ;                                       /* 0x000000000000794d */"
+      ],
+      "tsim_cubin_ref": "sha256:ec86e256aa371bfa82df8d301d6d6781e099044a3be25ace15132b489937e7e4"
+    },
+    "bwd_dkdv_2w": {
+      "name": "bwd_dkdv_2w",
+      "entry": "bwd_dkdv",
+      "cubin_sha256": "acd241fc6a21773aa1ba2600d880b12e1301e0d937a17f66fbfae755307eb391",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:DO",
+        "buf:L",
+        "buf:Delta",
+        "buf:DK",
+        "buf:DV",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 18432,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*02d0*/                   LOP3.LUT R14, R12, 0x40, RZ, 0x3c, !PT ;              /* 0x000000400c0e7812 */",
+        "/*02e0*/                   LOP3.LUT R72, R0, 0x40, RZ, 0x3c, !PT ;               /* 0x0000004000487812 */",
+        "/*02f0*/                   STS.128 [R3+UR4], R68 ;                               /* 0x0000004403007988 */",
+        "/*0300*/                   STS.128 [R3+UR4+0x800], R64 ;                         /* 0x0008004003007988 */",
+        "/*0310*/                   STS.128 [R3+UR4+0x1000], R60 ;                        /* 0x0010003c03007988 */",
+        "/*0320*/                   STS.128 [R3+UR4+0x1800], R56 ;                        /* 0x0018003803007988 */",
+        "/*0330*/                   STS.128 [R103+UR4+0x400], R48 ;                       /* 0x0004003067007988 */",
+        "/*0340*/                   STS.128 [R103+UR4+0xc00], R24 ;                       /* 0x000c001867007988 */",
+        "/*0350*/                   STS.128 [R103+UR4+0x1400], R28 ;                      /* 0x0014001c67007988 */",
+        "/*0360*/                   IMAD.WIDE.U32 R60, R13, 0x2, R74 ;                    /* 0x000000020d3c7825 */",
+        "/*0370*/                   LDC.64 R74, c[0x0][0x228] ;                           /* 0x00008a00ff4a7b82 */",
+        "/*0380*/                   STS.128 [R103+UR4+0x1c00], R52 ;                      /* 0x001c003467007988 */",
+        "/*0390*/                   STS.128 [R12+UR4+0x2000], R44 ;                       /* 0x0020002c0c007988 */",
+        "/*03a0*/                   STS.128 [R12+UR4+0x2080], R40 ;                       /* 0x002080280c007988 */",
+        "/*03b0*/                   STS.128 [R14+UR4+0x2800], R36 ;                       /* 0x002800240e007988 */",
+        "/*03c0*/                   STS.128 [R14+UR4+0x2880], R32 ;                       /* 0x002880200e007988 */",
+        "/*03d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*03e0*/                   LDSM.16.M88.4 R96, [R0+UR4+0x2000] ;                  /* 0x002000040060783b */",
+        "/*03f0*/                   LDSM.16.M88.4 R24, [R0+UR4+0x2100] ;                  /* 0x002100040018783b */",
+        "/*0400*/                   LDSM.16.M88.4 R48, [R72+UR4+0x2000] ;                 /* 0x002000044830783b */",
+        "/*0410*/                   LDSM.16.M88.4 R52, [R72+UR4+0x2100] ;                 /* 0x002100044834783b */",
+        "/*0420*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*0430*/                   STS.128 [R12+UR4+0x2000], R8 ;                        /* 0x002000080c007988 */",
+        "/*0440*/                   STS.128 [R12+UR4+0x2080], R4 ;                        /* 0x002080040c007988 */",
+        "/*0450*/                   STS.128 [R14+UR4+0x2800], R16 ;                       /* 0x002800100e007988 */",
+        "/*0460*/                   STS.128 [R14+UR4+0x2880], R20 ;                       /* 0x002880140e007988 */",
+        "/*0470*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*0480*/                   LDG.E.128 R64, desc[UR6][R60.64] ;                    /* 0x000000063c407981 */",
+        "/*0490*/                   LDG.E.128 R76, desc[UR6][R60.64+0x800] ;              /* 0x000800063c4c7981 */",
+        "/*04f0*/                   LDG.E.128 R108, desc[UR6][R60.64+0x1c00] ;            /* 0x001c00063c6c7981 */",
+        "/*0500*/                   IMAD.WIDE.U32 R74, R13, 0x2, R74 ;                    /* 0x000000020d4a7825 */",
+        "/*0510*/                   LDSM.16.M88.4 R88, [R0+UR4+0x2000] ;                  /* 0x002000040058783b */",
+        "/*0520*/                   LDSM.16.M88.4 R20, [R0+UR4+0x2100] ;                  /* 0x002100040014783b */",
+        "/*0530*/                   LDSM.16.M88.4 R28, [R72+UR4+0x2000] ;                 /* 0x00200004481c783b */",
+        "/*0540*/                   LDSM.16.M88.4 R56, [R72+UR4+0x2100] ;                 /* 0x002100044838783b */",
+        "/*0550*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*0560*/                   STS.128 [R12+UR4+0x2000], R64 ;                       /* 0x002000400c007988 */",
+        "/*0570*/                   STS.128 [R12+UR4+0x2080], R76 ;                       /* 0x0020804c0c007988 */",
+        "/*0580*/                   STS.128 [R14+UR4+0x2800], R68 ;                       /* 0x002800440e007988 */",
+        "/*0590*/                   STS.128 [R14+UR4+0x2880], R80 ;                       /* 0x002880500e007988 */",
+        "/*05a0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*05b0*/                   LDSM.16.M88.4 R36, [R0+UR4+0x2000] ;                  /* 0x002000040024783b */",
+        "/*29e0*/                   STS.128 [R126+UR4+0x200], R52 ;                       /* 0x000200347e007988 */",
+        "/*29f0*/                   STS.128 [R126+UR4+0x400], R100 ;                      /* 0x000400647e007988 */",
+        "/*2a00*/                   STS.128 [R126+UR4+0x600], R120 ;                      /* 0x000600787e007988 */",
+        "/*2a10*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*2a20*/                   IMAD.WIDE.U32 R72, R72, 0x4, R36 ;                    /* 0x0000000448487825 */",
+        "/*2a30*/                   MOV R49, R5 ;                                         /* 0x0000000500317202 */",
+        "/*2b30*/                   IMAD.MOV.U32 R29, RZ, RZ, R23 ;                       /* 0x000000ffff1d7224 */",
+        "/*2b40*/                   MOV R67, R15 ;                                        /* 0x0000000f00437202 */",
+        "/*2b50*/                   LDS.128 R8, [R2+UR4+0x80] ;                           /* 0x0000800402087984 */",
+        "/*2b60*/                   MOV R52, R20 ;                                        /* 0x0000001400347202 */",
+        "/*2b70*/                   MOV R53, R21 ;                                        /* 0x0000001500357202 */",
+        "/*2b80*/                   LDS.128 R44, [R76+UR4+0x1080] ;                       /* 0x001080044c2c7984 */",
+        "/*2b90*/                   MOV R28, R22 ;                                        /* 0x00000016001c7202 */",
+        "/*2ba0*/                   LDS.128 R40, [R2+UR4] ;                               /* 0x0000000402287984 */",
+        "/*2bb0*/                   STG.E.128 desc[UR6][R72.64+0x400], R48 ;              /* 0x0004003048007986 */",
+        "/*2bc0*/                   LDS.128 R16, [R2+UR4+0x100] ;                         /* 0x0001000402107984 */",
+        "/*2bd0*/                   LDS.128 R12, [R2+UR4+0x180] ;                         /* 0x00018004020c7984 */",
+        "/*2be0*/                   LDS.128 R36, [R76+UR4+0x1000] ;                       /* 0x001000044c247984 */",
+        "/*2bf0*/                   LDS.128 R48, [R76+UR4+0x1100] ;                       /* 0x001100044c307984 */",
+        "/*2c00*/                   LDS.128 R20, [R76+UR4+0x1180] ;                       /* 0x001180044c147984 */",
+        "/*2c10*/                   STG.E.128 desc[UR6][R72.64], R56 ;                    /* 0x0000003848007986 */",
+        "/*2c20*/                   MOV R64, R6 ;                                         /* 0x0000000600407202 */"
+      ],
+      "tsim_cubin_ref": "sha256:388492a26bdffbb221a70006df6ab41f87e0269074242759554dd6396509b54c"
+    },
+    "bwd_dq_2w": {
+      "name": "bwd_dq_2w",
+      "entry": "bwd_dq",
+      "cubin_sha256": "a3316c0051786b3ebd629e91ba14da878eb05b3fcc833467961443f3b75411d8",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:DO",
+        "buf:L",
+        "buf:Delta",
+        "buf:DQ",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 24576,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*0300*/                   LEA R72, R73, R72, 0x2 ;                              /* 0x0000004849487211 */",
+        "/*0310*/                   LOP3.LUT R73, R72, 0x40, RZ, 0x3c, !PT ;              /* 0x0000004048497812 */",
+        "/*0320*/                   STS.128 [R3+UR4], R68 ;                               /* 0x0000004403007988 */",
+        "/*0330*/                   STS.128 [R3+UR4+0x800], R60 ;                         /* 0x0008003c03007988 */",
+        "/*0340*/                   STS.128 [R3+UR4+0x1000], R56 ;                        /* 0x0010003803007988 */",
+        "/*0350*/                   STS.128 [R3+UR4+0x1800], R52 ;                        /* 0x0018003403007988 */",
+        "/*0360*/                   STS.128 [R2+UR4+0x400], R48 ;                         /* 0x0004003002007988 */",
+        "/*0370*/                   STS.128 [R2+UR4+0xc00], R44 ;                         /* 0x000c002c02007988 */",
+        "/*0380*/                   STS.128 [R2+UR4+0x1400], R12 ;                        /* 0x0014000c02007988 */",
+        "/*0390*/                   STS.128 [R2+UR4+0x1c00], R64 ;                        /* 0x001c004002007988 */",
+        "/*03a0*/                   STS.128 [R3+UR4+0x2000], R40 ;                        /* 0x0020002803007988 */",
+        "/*03b0*/                   STS.128 [R3+UR4+0x2800], R36 ;                        /* 0x0028002403007988 */",
+        "/*03c0*/                   IMAD.WIDE.U32 R44, R5, 0x2, R74 ;                     /* 0x00000002052c7825 */",
+        "/*03d0*/                   LDC.64 R74, c[0x0][0x228] ;                           /* 0x00008a00ff4a7b82 */",
+        "/*03e0*/                   STS.128 [R3+UR4+0x3000], R8 ;                         /* 0x0030000803007988 */",
+        "/*03f0*/                   STS.128 [R3+UR4+0x3800], R20 ;                        /* 0x0038001403007988 */",
+        "/*0400*/                   STS.128 [R2+UR4+0x2400], R32 ;                        /* 0x0024002002007988 */",
+        "/*0410*/                   STS.128 [R2+UR4+0x2c00], R28 ;                        /* 0x002c001c02007988 */",
+        "/*0420*/                   STS.128 [R2+UR4+0x3400], R16 ;                        /* 0x0034001002007988 */",
+        "/*0430*/                   STS.128 [R2+UR4+0x3c00], R24 ;                        /* 0x003c001802007988 */",
+        "/*0440*/                   STS.128 [R6+UR4+0x4000], R40 ;                        /* 0x0040002806007988 */",
+        "/*0450*/                   STS.128 [R6+UR4+0x4080], R36 ;                        /* 0x0040802406007988 */",
+        "/*0460*/                   STS.128 [R7+UR4+0x4800], R32 ;                        /* 0x0048002007007988 */",
+        "/*0470*/                   STS.128 [R7+UR4+0x4880], R28 ;                        /* 0x0048801c07007988 */",
+        "/*0480*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*0490*/                   LDSM.16.M88.4 R64, [R72+UR4+0x4000] ;                 /* 0x004000044840783b */",
+        "/*04a0*/                   LDSM.16.M88.4 R48, [R72+UR4+0x4100] ;                 /* 0x004100044830783b */",
+        "/*04b0*/                   LDSM.16.M88.4 R56, [R73+UR4+0x4000] ;                 /* 0x004000044938783b */",
+        "/*04c0*/                   LDSM.16.M88.4 R12, [R73+UR4+0x4100] ;                 /* 0x00410004490c783b */",
+        "/*04d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*04e0*/                   STS.128 [R6+UR4+0x4000], R8 ;                         /* 0x0040000806007988 */",
+        "/*04f0*/                   STS.128 [R6+UR4+0x4080], R20 ;                        /* 0x0040801406007988 */",
+        "/*0500*/                   STS.128 [R7+UR4+0x4800], R16 ;                        /* 0x0048001007007988 */",
+        "/*0510*/                   STS.128 [R7+UR4+0x4880], R24 ;                        /* 0x0048801807007988 */",
+        "/*0520*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*0530*/                   LDG.E.128 R60, desc[UR6][R44.64] ;                    /* 0x000000062c3c7981 */",
+        "/*0540*/                   LDG.E.128 R76, desc[UR6][R44.64+0x800] ;              /* 0x000800062c4c7981 */",
+        "/*05a0*/                   LDG.E.128 R20, desc[UR6][R44.64+0x1c00] ;             /* 0x001c00062c147981 */",
+        "/*05b0*/                   IMAD.WIDE.U32 R74, R5, 0x2, R74 ;                     /* 0x00000002054a7825 */",
+        "/*05c0*/                   LDSM.16.M88.4 R88, [R72+UR4+0x4000] ;                 /* 0x004000044858783b */",
+        "/*05d0*/                   LDSM.16.M88.4 R40, [R72+UR4+0x4100] ;                 /* 0x004100044828783b */",
+        "/*05e0*/                   LDSM.16.M88.4 R32, [R73+UR4+0x4000] ;                 /* 0x004000044920783b */",
+        "/*2030*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                         /* 0x0000000000007b1d */",
+        "/*2040*/                   MOV R58, R36 ;                                        /* 0x00000024003a7202 */",
+        "/*2050*/                   IMAD.MOV.U32 R59, RZ, RZ, R37 ;                       /* 0x000000ffff3b7224 */",
+        "/*2130*/                   MOV R24, R14 ;                                        /* 0x0000000e00187202 */",
+        "/*2140*/                   MOV R69, R9 ;                                         /* 0x0000000900457202 */",
+        "/*2150*/                   LDS.128 R4, [R2+UR4+0x100] ;                          /* 0x0001000402047984 */",
+        "/*2160*/                   MOV R79, R29 ;                                        /* 0x0000001d004f7202 */",
+        "/*2170*/                   MOV R32, R10 ;                                        /* 0x0000000a00207202 */",
+        "/*2180*/                   LDS.128 R12, [R21+UR4+0x1100] ;                       /* 0x00110004150c7984 */",
+        "/*2190*/                   MOV R33, R11 ;                                        /* 0x0000000b00217202 */",
+        "/*21a0*/                   MOV R76, R16 ;                                        /* 0x00000010004c7202 */",
+        "/*21b0*/                   LDS.128 R52, [R2+UR4] ;                               /* 0x0000000402347984 */",
+        "/*21c0*/                   MOV R77, R17 ;                                        /* 0x00000011004d7202 */",
+        "/*21d0*/                   MOV R28, R18 ;                                        /* 0x00000012001c7202 */",
+        "/*21e0*/                   LDS.128 R40, [R2+UR4+0x80] ;                          /* 0x0000800402287984 */",
+        "/*21f0*/                   MOV R29, R19 ;                                        /* 0x00000013001d7202 */",
+        "/*2200*/                   LDS.128 R8, [R2+UR4+0x180] ;                          /* 0x0001800402087984 */",
+        "/*2210*/                   LDS.128 R44, [R21+UR4+0x1000] ;                       /* 0x00100004152c7984 */",
+        "/*2220*/                   LDS.128 R48, [R21+UR4+0x1080] ;                       /* 0x0010800415307984 */",
+        "/*2230*/                   LDS.128 R16, [R21+UR4+0x1180] ;                       /* 0x0011800415107984 */",
+        "/*2240*/                   SHF.L.U32 R0, R0, 0x2, RZ ;                           /* 0x0000000200007819 */",
+        "/*2250*/                   LOP3.LUT R23, R0, 0xfc, RZ, 0xc0, !PT ;               /* 0x000000fc00177812 */"
+      ],
+      "tsim_cubin_ref": "sha256:aff3d57ab8847bb2df309eca45723877886fdc182eba10a25115b9eba618393f"
+    },
+    "attn_fwd_4w": {
+      "name": "attn_fwd_4w",
+      "entry": "attn_fwd",
+      "cubin_sha256": "e376f89153bd0e28991f9d89323282972e3cb7a06f5788a1010b4658ac8473c1",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:O",
+        "buf:L",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 16384,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*01d0*/                   LOP3.LUT R4, R7, 0x1e00, R4, 0xf8, !PT ;                           /* 0x00001e0007047812 */",
+        "/*01e0*/                   LOP3.LUT R4, R4, 0x70, R3, 0x78, !PT ;                             /* 0x0000007004047812 */",
+        "/*01f0*/                   STS.128 [R5+UR4], R8 ;                                             /* 0x0000000805007988 */",
+        "/*0200*/                   STS.128 [R5+UR4+0x800], R24 ;                                      /* 0x0008001805007988 */",
+        "/*0210*/                   STS.128 [R5+UR4+0x1000], R20 ;                                     /* 0x0010001405007988 */",
+        "/*0220*/                   STS.128 [R5+UR4+0x1800], R28 ;                                     /* 0x0018001c05007988 */",
+        "/*0230*/                   STS.128 [R4+UR4+0x2000], R32 ;                                     /* 0x0020002004007988 */",
+        "/*0240*/                   STS.128 [R4+UR4+0x2080], R16 ;                                     /* 0x0020801004007988 */",
+        "/*0250*/                   STS.128 [R4+UR4+0x2100], R12 ;                                     /* 0x0021000c04007988 */",
+        "/*0260*/                   STS.128 [R4+UR4+0x2180], R36 ;                                     /* 0x0021802404007988 */",
+        "/*0270*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*0280*/                   LDG.E.128 R40, desc[UR6][R58.64] ;                                 /* 0x000000063a287981 */",
+        "/*0290*/                   LDG.E.128 R44, desc[UR6][R58.64+0x800] ;                           /* 0x000800063a2c7981 */",
+        "/*0330*/                   IMAD R2, R2, 0x100, R7 ;                                           /* 0x0000010002027824 */",
+        "/*0340*/                   LOP3.LUT R6, R0, 0x40, RZ, 0x3c, !PT ;                             /* 0x0000004000067812 */",
+        "/*0350*/                   LDSM.16.M88.4 R8, [R0+UR4+0x2000] ;                                /* 0x002000040008783b */",
+        "/*0360*/                   LOP3.LUT R4, R2, 0x10, R3, 0x78, !PT ;                             /* 0x0000001002047812 */",
+        "/*0370*/                   LDSM.16.M88.4 R12, [R0+UR4+0x2200] ;                               /* 0x00220004000c783b */",
+        "/*0380*/                   LOP3.LUT R2, R4.reuse, 0x20, RZ, 0x3c, !PT ;                       /* 0x0000002004027812 */",
+        "/*0390*/                   LDSM.16.M88.4 R16, [R6+UR4+0x2000] ;                               /* 0x002000040610783b */",
+        "/*03a0*/                   LDSM.16.M88.4 R20, [R6+UR4+0x2200] ;                               /* 0x002200040614783b */",
+        "/*03b0*/                   LOP3.LUT R0, R4.reuse, 0x40, RZ, 0x3c, !PT ;                       /* 0x0000004004007812 */",
+        "/*03c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*03d0*/                   STS.128 [R5+UR4+0x2000], R40 ;                                     /* 0x0020002805007988 */",
+        "/*03e0*/                   STS.128 [R5+UR4+0x2800], R44 ;                                     /* 0x0028002c05007988 */",
+        "/*03f0*/                   STS.128 [R5+UR4+0x3000], R48 ;                                     /* 0x0030003005007988 */",
+        "/*0400*/                   STS.128 [R5+UR4+0x3800], R52 ;                                     /* 0x0038003405007988 */",
+        "/*0410*/                   LDSM.16.M88.4 R32, [R4+UR4] ;                                      /* 0x000000040420783b */",
+        "/*0420*/                   LDSM.16.M88.4 R36, [R4+UR4+0x1000] ;                               /* 0x001000040424783b */",
+        "/*0430*/                   LDSM.16.M88.4 R24, [R2+UR4] ;                                      /* 0x000000040218783b */",
+        "/*0440*/                   LDSM.16.M88.4 R28, [R2+UR4+0x1000] ;                               /* 0x00100004021c783b */",
+        "/*0450*/                   LOP3.LUT R5, R4, 0x60, RZ, 0x3c, !PT ;                             /* 0x0000006004057812 */",
+        "/*0460*/                   LDSM.16.M88.4 R40, [R0+UR4] ;                                      /* 0x000000040028783b */",
+        "/*0470*/                   LDSM.16.M88.4 R44, [R0+UR4+0x1000] ;                               /* 0x00100004002c783b */",
+        "/*0480*/                   HMMA.16816.F32 R32, R32, R8.reuse, RZ ;                            /* 0x000000082020723c */",
+        "/*0490*/                   HMMA.16816.F32 R36, R36, R8, RZ ;                                  /* 0x000000082424723c */",
+        "/*04a0*/                   @!UPT UIADD3 URZ, URZ, URZ, URZ ;                                  /* 0x0000003f3f3ff290 */",
+        "/*04b0*/                   HMMA.16816.F32 R24, R24, R10.reuse, R32 ;                          /* 0x0000000a1818723c */",
+        "/*04c0*/                   LDSM.16.M88.4 R32, [R5+UR4+0x1000] ;                               /* 0x001000040520783b */",
+        "/*04d0*/                   HMMA.16816.F32 R28, R28, R10, R36 ;                                /* 0x0000000a1c1c723c */",
+        "/*04e0*/                   LDSM.16.M88.4 R8, [R5+UR4] ;                                       /* 0x000000040508783b */",
+        "/*04f0*/                   LDSM.16.M88.4 R36, [R4+UR4+0x1080] ;                               /* 0x001080040424783b */",
+        "/*1e60*/                   FFMA.FTZ R6, R33, 0.69314718246459960938, R32 ;                    /* 0x3f31721821067823 */",
+        "/*1e70*/                   ISETP.GE.U32.AND P1, PT, R5, 0x7f800000, PT ;                      /* 0x7f8000000500780c */",
+        "/*1eb0*/                   IMAD.MOV.U32 R17, RZ, RZ, R11 ;                                    /* 0x000000ffff117224 */",
+        "/*1ec0*/                   MOV R11, R25 ;                                                     /* 0x00000019000b7202 */",
+        "/*1ed0*/                   LDS.128 R32, [R36+UR4+0x1000] ;                                    /* 0x0010000424207984 */",
+        "/*1ee0*/                   MOV R25, R15 ;                                                     /* 0x0000000f00197202 */",
+        "/*1ef0*/                   FSEL R41, R41, -INF , P4 ;                                         /* 0xff80000029297808 */",
+        "/*1f00*/                   LDS.128 R48, [R48+UR4+0x100] ;                                     /* 0x0001000430307984 */",
+        "/*1f10*/                   FSEL R6, R6, -INF , P3 ;                                           /* 0xff80000006067808 */",
+        "/*1f20*/               @P1 MOV R0, 0x7f800000 ;                                               /* 0x7f80000000001802 */",
+        "/*1f30*/                   LDS.128 R20, [R36+UR4+0x1100] ;                                    /* 0x0011000424147984 */",
+        "/*1f40*/               @P1 FFMA.FTZ R37, R5, R0, +INF  ;                                      /* 0x7f80000005251423 */",
+        "/*1f50*/                   FSETP.NEU.AND P1, PT, R4, RZ, PT ;                                 /* 0x000000ff0400720b */",
+        "/*2140*/                   LEA.HI.X R5, R56, UR9, RZ, 0x2, P1 ;                               /* 0x0000000938057c11 */",
+        "/*2150*/                   STG.E.128 desc[UR6][R2.64], R20 ;                                  /* 0x0000001402007986 */",
+        "/*2160*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*2170*/                   STS.128 [R40+UR4], R16 ;                                           /* 0x0000001028007988 */",
+        "/*2180*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                      /* 0x0000000000007b1d */",
+        "/*2190*/               @P0 EXIT ;                                                             /* 0x000000000000094d */",
+        "/*21a0*/                   LDS R7, [R7] ;                                                     /* 0x0000000007077984 */",
+        "/*21b0*/                   STG.E desc[UR6][R4.64], R7 ;                                       /* 0x0000000704007986 */",
+        "/*21c0*/                   EXIT ;                                                             /* 0x000000000000794d */"
+      ],
+      "tsim_cubin_ref": "sha256:e8283748b2faa57ec8acc354640ba4f054cd9a1c9b3c9db31fdc37de0eead1d4"
+    },
+    "bwd_delta_4w": {
+      "name": "bwd_delta_4w",
+      "entry": "bwd_delta",
+      "cubin_sha256": "6385beef99054c4f9d8b2db2d8b9c20f4e3323214f9c80b49e02abb5887921db",
+      "args": [
+        "buf:O",
+        "buf:DO",
+        "buf:Delta",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 128,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": true
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*08d0*/                   FADD R6, R10, R7 ;                           /* 0x000000070a067221 */",
+        "/*08e0*/                   FADD R7, R14, R15 ;                          /* 0x0000000f0e077221 */",
+        "/*08f0*/                   STS.128 [R12+UR4], R4 ;                      /* 0x000000040c007988 */",
+        "/*0900*/                   LOP3.LUT R3, R2, 0x70, RZ, 0xc0, !PT ;       /* 0x0000007002037812 */",
+        "/*0910*/                   LOP3.LUT R8, R8, 0xc, RZ, 0xc0, !PT ;        /* 0x0000000c08087812 */",
+        "/*0920*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*0930*/                   LEA R2, P1, R0, UR8, 0x2 ;                   /* 0x0000000800027c11 */",
+        "/*0940*/                   IADD3 R8, R8, UR4, R3 ;                      /* 0x0000000408087c10 */",
+        "/*0950*/                   LEA.HI.X R3, R0, UR9, RZ, 0x2, P1 ;          /* 0x0000000900037c11 */",
+        "/*0960*/               @P0 EXIT ;                                       /* 0x000000000000094d */",
+        "/*0970*/                   LDS R5, [R8] ;                               /* 0x0000000008057984 */",
+        "/*0980*/                   STG.E desc[UR6][R2.64], R5 ;                 /* 0x0000000502007986 */",
+        "/*0990*/                   EXIT ;                                       /* 0x000000000000794d */"
+      ],
+      "tsim_cubin_ref": "sha256:45b366f78de21d8ca3dc91f2cf997530024347fdab3b51572113e1a804ea8463"
+    },
+    "bwd_dkdv_4w": {
+      "name": "bwd_dkdv_4w",
+      "entry": "bwd_dkdv",
+      "cubin_sha256": "26332ab00b7cabc07b623fb96cba1a328460bdc887b865164a03ec97c83bdf7b",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:DO",
+        "buf:L",
+        "buf:Delta",
+        "buf:DK",
+        "buf:DV",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 18432,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*01d0*/                   LOP3.LUT R11, R2, 0x1e00, R11, 0xf8, !PT ;           /* 0x00001e00020b7812 */",
+        "/*01e0*/                   LOP3.LUT R8, R11, 0x70, R0, 0x78, !PT ;              /* 0x000000700b087812 */",
+        "/*01f0*/                   STS.128 [R54+UR4], R4 ;                              /* 0x0000000436007988 */",
+        "/*0200*/                   STS.128 [R54+UR4+0x800], R20 ;                       /* 0x0008001436007988 */",
+        "/*0210*/                   STS.128 [R54+UR4+0x1000], R24 ;                      /* 0x0010001836007988 */",
+        "/*0220*/                   STS.128 [R54+UR4+0x1800], R28 ;                      /* 0x0018001c36007988 */",
+        "/*0230*/                   STS.128 [R8+UR4+0x2000], R32 ;                       /* 0x0020002008007988 */",
+        "/*0240*/                   STS.128 [R8+UR4+0x2080], R40 ;                       /* 0x0020802808007988 */",
+        "/*0250*/                   STS.128 [R8+UR4+0x2100], R44 ;                       /* 0x0021002c08007988 */",
+        "/*0260*/                   STS.128 [R8+UR4+0x2180], R56 ;                       /* 0x0021803808007988 */",
+        "/*0270*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*0280*/                   LDG.E.128 R16, desc[UR6][R52.64] ;                   /* 0x0000000634107981 */",
+        "/*0290*/                   LDG.E.128 R12, desc[UR6][R52.64+0x800] ;             /* 0x00080006340c7981 */",
+        "/*0320*/                   LEA R10, R10, R3, 0xa ;                              /* 0x000000030a0a7211 */",
+        "/*0330*/                   LOP3.LUT R3, R10, 0x40, RZ, 0x3c, !PT ;              /* 0x000000400a037812 */",
+        "/*0340*/                   LDSM.16.M88.4 R28, [R10+UR4+0x2000] ;                /* 0x002000040a1c783b */",
+        "/*0350*/                   LDSM.16.M88.4 R4, [R10+UR4+0x2200] ;                 /* 0x002200040a04783b */",
+        "/*0360*/                   LDSM.16.M88.4 R44, [R3+UR4+0x2000] ;                 /* 0x00200004032c783b */",
+        "/*0370*/                   LDSM.16.M88.4 R24, [R3+UR4+0x2200] ;                 /* 0x002200040318783b */",
+        "/*0380*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*0390*/                   STS.128 [R8+UR4+0x2000], R16 ;                       /* 0x0020001008007988 */",
+        "/*03a0*/                   STS.128 [R8+UR4+0x2080], R12 ;                       /* 0x0020800c08007988 */",
+        "/*03b0*/                   STS.128 [R8+UR4+0x2100], R48 ;                       /* 0x0021003008007988 */",
+        "/*03c0*/                   STS.128 [R8+UR4+0x2180], R36 ;                       /* 0x0021802408007988 */",
+        "/*03d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*03e0*/                   LDG.E.128 R40, desc[UR6][R68.64] ;                   /* 0x0000000644287981 */",
+        "/*03f0*/                   LDG.E.128 R64, desc[UR6][R68.64+0x800] ;             /* 0x0008000644407981 */",
+        "/*0410*/                   LDG.E.128 R60, desc[UR6][R68.64+0x1800] ;            /* 0x00180006443c7981 */",
+        "/*0420*/                   IMAD.SHL.U32 R9, R0, 0x100, RZ ;                     /* 0x0000010000097824 */",
+        "/*0430*/                   LDSM.16.M88.4 R20, [R10+UR4+0x2000] ;                /* 0x002000040a14783b */",
+        "/*0440*/                   LOP3.LUT R9, R2, 0xf00, R9, 0xf8, !PT ;              /* 0x00000f0002097812 */",
+        "/*0450*/                   LDSM.16.M88.4 R32, [R10+UR4+0x2200] ;                /* 0x002200040a20783b */",
+        "/*0460*/                   LOP3.LUT R53, R9, 0x10, R0, 0x78, !PT ;              /* 0x0000001009357812 */",
+        "/*0470*/                   LDSM.16.M88.4 R16, [R3+UR4+0x2000] ;                 /* 0x002000040310783b */",
+        "/*0480*/                   LOP3.LUT R52, R53, 0x20, RZ, 0x3c, !PT ;             /* 0x0000002035347812 */",
+        "/*0490*/                   LDSM.16.M88.4 R12, [R3+UR4+0x2200] ;                 /* 0x00220004030c783b */",
+        "/*04a0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*04b0*/                   LOP3.LUT R3, R53, 0x40, RZ, 0x3c, !PT ;              /* 0x0000004035037812 */",
+        "/*04c0*/                   STS.128 [R54+UR4+0x2000], R40 ;                      /* 0x0020002836007988 */",
+        "/*04d0*/                   STS.128 [R54+UR4+0x2800], R64 ;                      /* 0x0028004036007988 */",
+        "/*04e0*/                   STS.128 [R54+UR4+0x3000], R56 ;                      /* 0x0030003836007988 */",
+        "/*04f0*/                   STS.128 [R54+UR4+0x3800], R60 ;                      /* 0x0038003c36007988 */",
+        "/*1990*/                   HMMA.16816.F32 R20, R40, R22, R24 ;                  /* 0x000000162814723c */",
+        "/*19a0*/                   HMMA.16816.F32 R24, R48.reuse, R8, RZ ;              /* 0x000000083018723c */",
+        "/*19b0*/                   HMMA.16816.F32 R48, R48, R4, RZ ;                    /* 0x000000043030723c */",
+        "/*19c0*/                   HMMA.16816.F32 R44, R40.reuse, R14, R44 ;            /* 0x0000000e282c723c */",
+        "/*19d0*/                   LDS.128 R12, [R0+UR4+0x100] ;                        /* 0x00010004000c7984 */",
+        "/*19e0*/                   HMMA.16816.F32 R24, R40.reuse, R10, R24 ;            /* 0x0000000a2818723c */",
+        "/*19f0*/                   LDS.128 R8, [R2+UR4+0x1000] ;                        /* 0x0010000402087984 */",
+        "/*1a00*/                   HMMA.16816.F32 R48, R40, R6, R48 ;                   /* 0x000000062830723c */",
+        "/*1a10*/                   LDS.128 R4, [R0+UR4] ;                               /* 0x0000000400047984 */",
+        "/*1a20*/                   LDS.128 R40, [R2+UR4+0x1100] ;                       /* 0x0011000402287984 */",
+        "/*1a30*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*1a40*/                   STS.128 [R3], R20 ;                                  /* 0x0000001403007388 */",
+        "/*1a50*/                   STS.128 [R3+0x200], R44 ;                            /* 0x0002002c03007388 */",
+        "/*1a60*/                   STS.128 [R3+0x400], R24 ;                            /* 0x0004001803007388 */",
+        "/*1a70*/                   STS.128 [R3+0x600], R48 ;                            /* 0x0006003003007388 */",
+        "/*1a80*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*1a90*/                   LDS.128 R16, [R0+UR4] ;                              /* 0x0000000400107984 */",
+        "/*1aa0*/                   LDS.128 R32, [R0+UR4+0x100] ;                        /* 0x0001000400207984 */",
+        "/*1ab0*/                   LDS.128 R28, [R2+UR4+0x1000] ;                       /* 0x00100004021c7984 */",
+        "/*1ac0*/                   LDS.128 R36, [R2+UR4+0x1100] ;                       /* 0x0011000402247984 */",
+        "/*1ad0*/                   MOV R44, R6 ;                                        /* 0x00000006002c7202 */",
+        "/*1ae0*/                   IMAD.MOV.U32 R45, RZ, RZ, R7 ;                       /* 0x000000ffff2d7224 */"
+      ],
+      "tsim_cubin_ref": "sha256:acb9394cbc28699f27c302ef87bc50ec330f332bed0c86ea88ca6cf83276d473"
+    },
+    "bwd_dq_4w": {
+      "name": "bwd_dq_4w",
+      "entry": "bwd_dq",
+      "cubin_sha256": "1f0b7dbaf1a757c3210b7d3a1088829bf24a5602470e569cffe7185b11de3fb7",
+      "args": [
+        "buf:Q",
+        "buf:K",
+        "buf:V",
+        "buf:DO",
+        "buf:L",
+        "buf:Delta",
+        "buf:DQ",
+        {
+          "u64": 0
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 24576,
+      "compiler": "triton",
+      "input_alignment": 16,
+      "compiler_version": "3.9.0",
+      "ptx_target": "sm_90a",
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": true,
+        "S": 0.08838834764831843
+      },
+      "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "nvdisasm": [
+        "/*01e0*/                   LOP3.LUT R9, R3, 0x1e00, R42, 0xf8, !PT ;            /* 0x00001e0003097812 */",
+        "/*01f0*/                   LOP3.LUT R50, R9, 0x70, R0, 0x78, !PT ;              /* 0x0000007009327812 */",
+        "/*0200*/                   STS.128 [R2+UR4], R36 ;                              /* 0x0000002402007988 */",
+        "/*0210*/                   STS.128 [R2+UR4+0x800], R16 ;                        /* 0x0008001002007988 */",
+        "/*0220*/                   STS.128 [R2+UR4+0x1000], R12 ;                       /* 0x0010000c02007988 */",
+        "/*0230*/                   STS.128 [R2+UR4+0x1800], R4 ;                        /* 0x0018000402007988 */",
+        "/*0240*/                   STS.128 [R2+UR4+0x2000], R20 ;                       /* 0x0020001402007988 */",
+        "/*0250*/                   STS.128 [R2+UR4+0x2800], R24 ;                       /* 0x0028001802007988 */",
+        "/*0260*/                   STS.128 [R2+UR4+0x3000], R28 ;                       /* 0x0030001c02007988 */",
+        "/*0270*/                   STS.128 [R2+UR4+0x3800], R32 ;                       /* 0x0038002002007988 */",
+        "/*0280*/                   STS.128 [R50+UR4+0x4000], R20 ;                      /* 0x0040001432007988 */",
+        "/*0290*/                   STS.128 [R50+UR4+0x4080], R24 ;                      /* 0x0040801832007988 */",
+        "/*02a0*/                   STS.128 [R50+UR4+0x4100], R28 ;                      /* 0x0041001c32007988 */",
+        "/*02b0*/                   STS.128 [R50+UR4+0x4180], R32 ;                      /* 0x0041802032007988 */",
+        "/*02c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*02d0*/                   LDG.E.128 R12, desc[UR6][R10.64] ;                   /* 0x000000060a0c7981 */",
+        "/*02e0*/                   LDG.E.128 R4, desc[UR6][R10.64+0x800] ;              /* 0x000800060a047981 */",
+        "/*0370*/                   LEA R49, R49, R20, 0xa ;                             /* 0x0000001431317211 */",
+        "/*0380*/                   LOP3.LUT R48, R49, 0x40, RZ, 0x3c, !PT ;             /* 0x0000004031307812 */",
+        "/*0390*/                   LDSM.16.M88.4 R32, [R49+UR4+0x4000] ;                /* 0x004000043120783b */",
+        "/*03a0*/                   LDSM.16.M88.4 R20, [R49+UR4+0x4200] ;                /* 0x004200043114783b */",
+        "/*03b0*/                   LDSM.16.M88.4 R28, [R48+UR4+0x4000] ;                /* 0x00400004301c783b */",
+        "/*03c0*/                   LDSM.16.M88.4 R8, [R48+UR4+0x4200] ;                 /* 0x004200043008783b */",
+        "/*03d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*03e0*/                   STS.128 [R50+UR4+0x4000], R12 ;                      /* 0x0040000c32007988 */",
+        "/*03f0*/                   STS.128 [R50+UR4+0x4080], R4 ;                       /* 0x0040800432007988 */",
+        "/*0400*/                   STS.128 [R50+UR4+0x4100], R56 ;                      /* 0x0041003832007988 */",
+        "/*0410*/                   STS.128 [R50+UR4+0x4180], R16 ;                      /* 0x0041801032007988 */",
+        "/*0420*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*0430*/                   LDG.E.128 R36, desc[UR6][R60.64] ;                   /* 0x000000063c247981 */",
+        "/*0440*/                   LDG.E.128 R40, desc[UR6][R60.64+0x800] ;             /* 0x000800063c287981 */",
+        "/*0460*/                   LDG.E.128 R52, desc[UR6][R60.64+0x1800] ;            /* 0x001800063c347981 */",
+        "/*0470*/                   LOP3.LUT R50, R0, 0xf, RZ, 0xc0, !PT ;               /* 0x0000000f00327812 */",
+        "/*0480*/                   LDSM.16.M88.4 R16, [R49+UR4+0x4000] ;                /* 0x004000043110783b */",
+        "/*0490*/                   IMAD R3, R50, 0x100, R3 ;                            /* 0x0000010032037824 */",
+        "/*04a0*/                   LDSM.16.M88.4 R24, [R49+UR4+0x4200] ;                /* 0x004200043118783b */",
+        "/*04b0*/                   LOP3.LUT R61, R3, 0x10, R0, 0x78, !PT ;              /* 0x00000010033d7812 */",
+        "/*04c0*/                   LDSM.16.M88.4 R12, [R48+UR4+0x4000] ;                /* 0x00400004300c783b */",
+        "/*04d0*/                   LOP3.LUT R3, R61.reuse, 0x20, RZ, 0x3c, !PT ;        /* 0x000000203d037812 */",
+        "/*04e0*/                   LDSM.16.M88.4 R4, [R48+UR4+0x4200] ;                 /* 0x004200043004783b */",
+        "/*04f0*/                   LOP3.LUT R60, R61.reuse, 0x40, RZ, 0x3c, !PT ;       /* 0x000000403d3c7812 */",
+        "/*0500*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*1400*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*1410*/                   LOP3.LUT R52, R3, 0x40, RZ, 0x3c, !PT ;              /* 0x0000004003347812 */",
+        "/*1420*/                   HMMA.16816.F32 R4, R24.reuse, R10, R4 ;              /* 0x0000000a1804723c */",
+        "/*1430*/                   HMMA.16816.F32 R48, R24.reuse, R14, R48 ;            /* 0x0000000e1830723c */",
+        "/*1440*/                   HMMA.16816.F32 R20, R24, R18, R20 ;                  /* 0x000000121814723c */",
+        "/*1450*/                   LDS.128 R16, [R3+UR4] ;                              /* 0x0000000403107984 */",
+        "/*1460*/                   LDS.128 R8, [R3+UR4+0x100] ;                         /* 0x0001000403087984 */",
+        "/*1470*/                   LDS.128 R24, [R52+UR4+0x1000] ;                      /* 0x0010000434187984 */",
+        "/*1480*/                   LDS.128 R12, [R52+UR4+0x1100] ;                      /* 0x00110004340c7984 */",
+        "/*1490*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*14a0*/                   STS.128 [R2], R44 ;                                  /* 0x0000002c02007388 */",
+        "/*14b0*/                   STS.128 [R2+0x200], R4 ;                             /* 0x0002000402007388 */",
+        "/*14c0*/                   STS.128 [R2+0x400], R48 ;                            /* 0x0004003002007388 */",
+        "/*14d0*/                   STS.128 [R2+0x600], R20 ;                            /* 0x0006001402007388 */",
+        "/*14e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                        /* 0x0000000000007b1d */",
+        "/*14f0*/                   SHF.L.U32 R0, R0, 0x2, RZ ;                          /* 0x0000000200007819 */",
+        "/*1500*/                   LDS.128 R32, [R3+UR4] ;                              /* 0x0000000403207984 */",
+        "/*1510*/                   LDS.128 R36, [R3+UR4+0x100] ;                        /* 0x0001000403247984 */",
+        "/*1520*/                   LDS.128 R28, [R52+UR4+0x1000] ;                      /* 0x00100004341c7984 */",
+        "/*1530*/                   LDS.128 R4, [R52+UR4+0x1100] ;                       /* 0x0011000434047984 */",
+        "/*1540*/                   LOP3.LUT R41, R0.reuse, 0x1fc, RZ, 0xc0, !PT ;       /* 0x000001fc00297812 */",
+        "/*1550*/                   VIADD R0, R0, 0xe00 ;                                /* 0x00000e0000007836 */"
+      ],
+      "tsim_cubin_ref": "sha256:dab0015821f9f35a7c17b7f1c5a5bd965f343edef3a4c186c59eb9262f07ddbc"
+    },
+    "waw_different": {
+      "name": "waw_different",
+      "entry": "waw_different",
+      "cubin_sha256": "6b6c6fb2c60b5d21e582b3d0fa22d21f137468479274cef0cdcd885b17f2cd6f",
+      "args": [
+        "buf:out"
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "ptxas",
+      "compiler_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+      "ptx_target": "sm_90a",
+      "nvdisasm": [
+        "/*00c0*/              @!P0 LEA R7, R7, R2, 0x18 ;                       /* 0x0000000207078211 */",
+        "/*00d0*/              @!P0 IMAD.MOV.U32 R2, RZ, RZ, -0x778899ab ;       /* 0x88776655ff028424 */",
+        "/*00e0*/              @!P1 STS [R0], R3 ;                               /* 0x0000000300009388 */",
+        "/*00f0*/              @!P1 LEA R4, R9, R4, 0x18 ;                       /* 0x0000000409049211 */",
+        "/*0100*/              @!P0 STS [R7], R2 ;                               /* 0x0000000207008388 */",
+        "/*0110*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*0120*/              @!P1 LDS R5, [R4] ;                               /* 0x0000000004059984 */",
+        "/*0130*/               @P1 EXIT ;                                       /* 0x000000000000194d */",
+        "/*0140*/                   LDC.64 R2, c[0x0][0x210] ;                   /* 0x00008400ff027b82 */"
+      ],
+      "tsim_cubin_ref": "sha256:22a45cb274a40885809128c4a736b8ccb183e465a429fdaded444a693bd4c5fd"
+    },
+    "waw_partial_overlap": {
+      "name": "waw_partial_overlap",
+      "entry": "waw_partial_overlap",
+      "cubin_sha256": "ce4037bc3b9f7af8d076274f36b2526c58bdaeebf57ac8059292b023acaafff9",
+      "args": [
+        "buf:out"
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "ptxas",
+      "compiler_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+      "ptx_target": "sm_90a",
+      "nvdisasm": [
+        "/*00e0*/              @!P1 IMAD.MOV.U32 R2, RZ, RZ, 0x44332211 ;        /* 0x44332211ff029424 */",
+        "/*00f0*/              @!P1 LEA R6, R9, R6, 0x18 ;                       /* 0x0000000609069211 */",
+        "/*0100*/              @!P1 STS.64 [R0], R2 ;                            /* 0x0000000200009388 */",
+        "/*0110*/              @!P0 STS [R7+0x4], R4 ;                           /* 0x0000040407008388 */",
+        "/*0120*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*0130*/              @!P1 LDS R5, [R6+0x4] ;                           /* 0x0000040006059984 */",
+        "/*0140*/               @P1 EXIT ;                                       /* 0x000000000000194d */",
+        "/*0150*/                   LDC.64 R2, c[0x0][0x210] ;                   /* 0x00008400ff027b82 */"
+      ],
+      "tsim_cubin_ref": "sha256:4130fb5167dc9a98ee436c3f69ade7d3a90583ee497def2e8ab9d483d4238889"
+    },
+    "waw_identical": {
+      "name": "waw_identical",
+      "entry": "waw_identical",
+      "cubin_sha256": "b54e2f418b039838c184ba3ab38a7e027174f660b8790575e118ba9de2c64d7f",
+      "args": [
+        "buf:out"
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "ptxas",
+      "compiler_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+      "ptx_target": "sm_90a",
+      "nvdisasm": [
+        "/*00c0*/              @!P0 LEA R2, R7, R2, 0x18 ;                       /* 0x0000000207028211 */",
+        "/*00d0*/              @!P0 IMAD.MOV.U32 R7, RZ, RZ, 0x44332211 ;        /* 0x44332211ff078424 */",
+        "/*00e0*/              @!P1 STS [R0], R3 ;                               /* 0x0000000300009388 */",
+        "/*00f0*/              @!P1 LEA R4, R9, R4, 0x18 ;                       /* 0x0000000409049211 */",
+        "/*0100*/              @!P0 STS [R2], R7 ;                               /* 0x0000000702008388 */",
+        "/*0110*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*0120*/              @!P1 LDS R5, [R4] ;                               /* 0x0000000004059984 */",
+        "/*0130*/               @P1 EXIT ;                                       /* 0x000000000000194d */",
+        "/*0140*/                   LDC.64 R2, c[0x0][0x210] ;                   /* 0x00008400ff027b82 */"
+      ],
+      "tsim_cubin_ref": "sha256:b897f5489312500e51b4e472f85cc9809629440b87f77d7b551abb8e70b1df86"
+    },
+    "raw_intervening": {
+      "name": "raw_intervening",
+      "entry": "raw_intervening",
+      "cubin_sha256": "5d82a8bf682ef1e6a91726cb03e909fa05e19b3e6362348e0a04f9005dd94edc",
+      "args": [
+        "buf:out"
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "ptxas",
+      "compiler_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+      "ptx_target": "sm_90a",
+      "nvdisasm": [
+        "/*00c0*/              @!P1 IMAD.MOV.U32 R5, RZ, RZ, 0x44332211 ;        /* 0x44332211ff059424 */",
+        "/*00d0*/              @!P1 LEA R4, R7, R4, 0x18 ;                       /* 0x0000000407049211 */",
+        "/*00e0*/              @!P1 STS [R0], R5 ;                               /* 0x0000000500009388 */",
+        "/*00f0*/               @P0 BRA `(.L_x_1) ;                              /* 0x0000000000240947 */",
+        "/*0100*/                   S2UR UR5, SR_CgaCtaId ;                      /* 0x00000000000579c3 */",
+        "/*0130*/                   S2UR UR6, SR_CgaCtaId ;                      /* 0x00000000000679c3 */",
+        "/*0140*/                   ULEA UR4, UR5, UR4, 0x18 ;                   /* 0x0000000405047291 */",
+        "/*0150*/                   LDS R5, [UR4] ;                              /* 0x00000004ff057984 */",
+        "/*0160*/                   UMOV UR4, 0x400 ;                            /* 0x0000040000047882 */",
+        "/*0170*/                   ULEA UR4, UR6, UR4, 0x18 ;                   /* 0x0000000406047291 */",
+        "/*0180*/                   STS [UR4], R0 ;                              /* 0x00000000ff007988 */",
+        "/*0190*/                   BSYNC B0 ;                                   /* 0x0000000000007941 */",
+        "/*01a0*/              @!P0 STG.E desc[UR8][R2.64+0x4], R5 ;             /* 0x0000040502008986 */",
+        "/*01b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*01c0*/              @!P1 LDS R5, [R4] ;                               /* 0x0000000004059984 */",
+        "/*01d0*/               @P1 EXIT ;                                       /* 0x000000000000194d */",
+        "/*01e0*/                   LDC.64 R2, c[0x0][0x210] ;                   /* 0x00008400ff027b82 */"
+      ],
+      "tsim_cubin_ref": "sha256:61b57f0e054ef89fabfe76337d89e8ce65a753a53f9f968980f279101911863f"
+    },
+    "barrier_ordered": {
+      "name": "barrier_ordered",
+      "entry": "barrier_ordered",
+      "cubin_sha256": "bb70f5a7a88428ce95e1a0bad68ac3246ce7e76d7e3ad319db86b42e5a39b12a",
+      "args": [
+        "buf:out"
+      ],
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        64,
+        1,
+        1
+      ],
+      "shared_mem_bytes": 0,
+      "compiler": "ptxas",
+      "compiler_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:24:57_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0",
+      "ptx_target": "sm_90a",
+      "nvdisasm": [
+        "/*00d0*/              @!P1 IMAD.MOV.U32 R3, RZ, RZ, 0x66554433 ;        /* 0x66554433ff039424 */",
+        "/*00e0*/              @!P0 LEA R4, R7, R4, 0x18 ;                       /* 0x0000000407048211 */",
+        "/*00f0*/              @!P1 STS.64 [R0], R2 ;                            /* 0x0000000200009388 */",
+        "/*0100*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*0110*/              @!P1 S2R R7, SR_CgaCtaId ;                        /* 0x0000000000079919 */",
+        "/*0120*/              @!P0 LDS R5, [R4+0x4] ;                           /* 0x0000040004058984 */",
+        "/*0130*/              @!P1 LEA R6, R7, R6, 0x18 ;                       /* 0x0000000607069211 */",
+        "/*0140*/               @P0 BRA `(.L_x_1) ;                              /* 0x00000000001c0947 */",
+        "/*0190*/                   ULEA UR4, UR5, UR4, 0x18 ;                   /* 0x0000000405047291 */",
+        "/*01a0*/                   STG.E desc[UR6][R2.64+0x4], R5 ;             /* 0x0000040502007986 */",
+        "/*01b0*/                   STS [UR4+0x4], R0 ;                          /* 0x00000400ff007988 */",
+        "/*01c0*/                   BSYNC B0 ;                                   /* 0x0000000000007941 */",
+        "/*01d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                /* 0x0000000000007b1d */",
+        "/*01e0*/              @!P1 LDS R5, [R6+0x4] ;                           /* 0x0000040006059984 */",
+        "/*01f0*/               @P1 EXIT ;                                       /* 0x000000000000194d */",
+        "/*0200*/                   LDC.64 R2, c[0x0][0x210] ;                   /* 0x00008400ff027b82 */"
+      ],
+      "tsim_cubin_ref": "sha256:c5204e89e510e2f66ffc053a46581e02e50597f9ec940fe70075112b65a5f092"
+    }
+  },
+  "h100_launch_count": 19,
+  "tsim_replay_count": 21,
+  "cases": {
+    "p_rowmax_2w_f32_seed347": {
+      "h100_output_refs": {
+        "M": "sha256:2297c5fd546a33740a19a0164471670d00d13eac59a28b5208497edda5d65ffd"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "p_rowmax_2w_f32",
+      "seed": 347,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 1.6725316799999987,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "2297c5fd546a33740a19a0164471670d00d13eac59a28b5208497edda5d65ffd"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "p_rowmax_2w_f32_seed1729": {
+      "h100_output_refs": {
+        "M": "sha256:aed145bae16c42bda5f5906a60ac8b3948566aed197c5413c9d8ebfbb9329760"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "p_rowmax_2w_f32",
+      "seed": 1729,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.7079890559999988,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "aed145bae16c42bda5f5906a60ac8b3948566aed197c5413c9d8ebfbb9329760"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "p_rowmax_2w_f32_seed2903": {
+      "h100_output_refs": {
+        "M": "sha256:bab2995f942a83f9d13b7ab1bef7f9e3f73859fe12decc6827eb15440f0d9d9b"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "p_rowmax_2w_f32",
+      "seed": 2903,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8774081649999985,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "bab2995f942a83f9d13b7ab1bef7f9e3f73859fe12decc6827eb15440f0d9d9b"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "rowmax_1w_bf16_seed347": {
+      "h100_output_refs": {
+        "M": "sha256:26f2aae4e16ee9181325a65cbabfb38116608e73f6338ad599d22ae59a3b6488"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "rowmax_1w_bf16",
+      "seed": 347,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.6962453449999977,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "26f2aae4e16ee9181325a65cbabfb38116608e73f6338ad599d22ae59a3b6488"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "rowmax_1w_fp32_seed347": {
+      "h100_output_refs": {
+        "M": "sha256:2297c5fd546a33740a19a0164471670d00d13eac59a28b5208497edda5d65ffd"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "rowmax_1w_fp32",
+      "seed": 347,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.7528940810000009,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "2297c5fd546a33740a19a0164471670d00d13eac59a28b5208497edda5d65ffd"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "rowmax_2w_16x32_seed347": {
+      "h100_output_refs": {
+        "M": "sha256:0793d21ef237b474d23062707531cc284cafee04168c8861f15492c82502f58c"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "M": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "rowmax_2w_16x32",
+      "seed": 347,
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.685929564000002,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "M": "0793d21ef237b474d23062707531cc284cafee04168c8861f15492c82502f58c"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "waw_different": {
+      "h100_output_refs": {
+        "out": "sha256:1a4abd2c23491c35b42fda47f950748caec5715a49b414b1c72f1887284952e7"
+      },
+      "tsim": {
+        "status": "runtime_error",
+        "race_fault": {
+          "access": "write",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 318,
+          "instruction": "@!P0 STS [R7], R2",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 0,
+          "pc": 256,
+          "space": "shared-memory",
+          "warp": 1
+        },
+        "error": "data race (write_write) in shared-memory write at 0x400, cycle 318, PC 0x100, CTA 0, cluster rank 0, warp 1 vs CTA 0 warp 0 (@!P0 STS [R7], R2)",
+        "passed": true
+      },
+      "kernel": "waw_different",
+      "racecheck": {
+        "returncode": 86,
+        "seconds": 1.1401462880000004,
+        "summary": [
+          "========= RACECHECK SUMMARY: 5 hazards displayed (5 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {
+          "error_WAW": 4
+        },
+        "byte_hazards": [
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x400",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 17,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              }
+            ],
+            "incoming_byte": 85
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x401",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 34,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              }
+            ],
+            "incoming_byte": 102
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x402",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 51,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              }
+            ],
+            "incoming_byte": 119
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x403",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 68,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              }
+            ],
+            "incoming_byte": 136
+          }
+        ],
+        "analysis_reports": [
+          "========= Error: Race reported between Write access at waw_different+0xe0\n=========     and Write access at waw_different+0x100 [4 hazards]"
+        ],
+        "sanitized_output_sha256": {
+          "out": "1a4abd2c23491c35b42fda47f950748caec5715a49b414b1c72f1887284952e7"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true,
+        "tsim_fault_matches_byte_and_pc": true
+      }
+    },
+    "waw_partial_overlap": {
+      "h100_output_refs": {
+        "out": "sha256:1a4abd2c23491c35b42fda47f950748caec5715a49b414b1c72f1887284952e7"
+      },
+      "tsim": {
+        "status": "runtime_error",
+        "race_fault": {
+          "access": "write",
+          "address": "0x404",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 321,
+          "instruction": "@!P0 STS [R7+0x4], R4",
+          "kind": "write_write",
+          "other_cta": 0,
+          "other_warp": 0,
+          "pc": 272,
+          "space": "shared-memory",
+          "warp": 1
+        },
+        "error": "data race (write_write) in shared-memory write at 0x404, cycle 321, PC 0x110, CTA 0, cluster rank 0, warp 1 vs CTA 0 warp 0 (@!P0 STS [R7+0x4], R4)",
+        "passed": true
+      },
+      "kernel": "waw_partial_overlap",
+      "racecheck": {
+        "returncode": 86,
+        "seconds": 1.1817383160000006,
+        "summary": [
+          "========= RACECHECK SUMMARY: 5 hazards displayed (5 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {
+          "error_WAW": 4
+        },
+        "byte_hazards": [
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x404",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 51,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x110"
+              }
+            ],
+            "incoming_byte": 85
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x405",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 68,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x110"
+              }
+            ],
+            "incoming_byte": 102
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x406",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 85,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x110"
+              }
+            ],
+            "incoming_byte": 119
+          },
+          {
+            "severity": "error",
+            "kind": "WAW",
+            "address": "0x407",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 102,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0x100"
+              },
+              {
+                "access": "write",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x110"
+              }
+            ],
+            "incoming_byte": 136
+          }
+        ],
+        "analysis_reports": [
+          "========= Error: Race reported between Write access at waw_partial_overlap+0x100\n=========     and Write access at waw_partial_overlap+0x110 [4 hazards]"
+        ],
+        "sanitized_output_sha256": {
+          "out": "1a4abd2c23491c35b42fda47f950748caec5715a49b414b1c72f1887284952e7"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true,
+        "tsim_fault_matches_byte_and_pc": true
+      }
+    },
+    "waw_identical": {
+      "h100_output_refs": {
+        "out": "sha256:682ab055d31bcf0f69398f3cc84d1de3602e949b1bc7b4ed779a42c0b37c71da"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "out": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0
+          }
+        }
+      },
+      "kernel": "waw_identical",
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.9820071140000017,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "out": "682ab055d31bcf0f69398f3cc84d1de3602e949b1bc7b4ed779a42c0b37c71da"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "raw_intervening": {
+      "h100_output_refs": {
+        "out": "sha256:0b15dcbd2ad4104ce739d3ce5bc677a256d3a6080c2c0b7ad93355d51828e738"
+      },
+      "tsim": {
+        "status": "runtime_error",
+        "race_fault": {
+          "access": "read",
+          "address": "0x400",
+          "cluster_rank": 0,
+          "cta": 0,
+          "cycle": 333,
+          "instruction": "LDS R5, [UR4]",
+          "kind": "read_write",
+          "other_cta": 0,
+          "other_warp": 0,
+          "pc": 336,
+          "space": "shared-memory",
+          "warp": 1
+        },
+        "error": "data race (read_write) in shared-memory read at 0x400, cycle 333, PC 0x150, CTA 0, cluster rank 0, warp 1 vs CTA 0 warp 0 (LDS R5, [UR4])",
+        "passed": true
+      },
+      "kernel": "raw_intervening",
+      "racecheck": {
+        "returncode": 86,
+        "seconds": 1.0935750340000006,
+        "summary": [
+          "========= RACECHECK SUMMARY: 5 hazards displayed (5 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {
+          "error_RAW": 4
+        },
+        "byte_hazards": [
+          {
+            "severity": "error",
+            "kind": "RAW",
+            "address": "0x400",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 17,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "read",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x150"
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "kind": "RAW",
+            "address": "0x401",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 34,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "read",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x150"
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "kind": "RAW",
+            "address": "0x402",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 51,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "read",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x150"
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "kind": "RAW",
+            "address": "0x403",
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "current_byte": 68,
+            "accesses": [
+              {
+                "access": "write",
+                "thread": [
+                  0,
+                  0,
+                  0
+                ],
+                "pc": "0xe0"
+              },
+              {
+                "access": "read",
+                "thread": [
+                  32,
+                  0,
+                  0
+                ],
+                "pc": "0x150"
+              }
+            ]
+          }
+        ],
+        "analysis_reports": [
+          "========= Error: Race reported between Write access at raw_intervening+0xe0\n=========     and Read access at raw_intervening+0x150 [4 hazards]"
+        ],
+        "sanitized_output_sha256": {
+          "out": "0b15dcbd2ad4104ce739d3ce5bc677a256d3a6080c2c0b7ad93355d51828e738"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true,
+        "tsim_fault_matches_byte_and_pc": true
+      }
+    },
+    "barrier_ordered": {
+      "h100_output_refs": {
+        "out": "sha256:640afa9588e7a9ce0f1e6718b98dd566d1c0d1d7999e01c60dcf0d0b92575d72"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "exact_bytes",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "out": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0
+          }
+        }
+      },
+      "kernel": "barrier_ordered",
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.7349686850000019,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "out": "640afa9588e7a9ce0f1e6718b98dd566d1c0d1d7999e01c60dcf0d0b92575d72"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "attn_fwd_2w": {
+      "h100_output_refs": {
+        "O": "sha256:53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6",
+        "L": "sha256:3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "O": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "L": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "attn_fwd_2w",
+      "attention_warps": 2,
+      "cpu_fp64_autograd": {
+        "O": {
+          "nrmse": 0.00020498297590585101,
+          "max_abs_err": 0.00010127560807696168
+        },
+        "L": {
+          "nrmse": 2.9436138931723693e-08,
+          "max_abs_err": 2.9804910894881687e-07
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.7028887640000008,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "L": "3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b",
+          "O": "53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_delta_2w": {
+      "h100_output_refs": {
+        "Delta": "sha256:5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "Delta": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_delta_2w",
+      "attention_warps": 2,
+      "cpu_fp64_autograd": {
+        "Delta": {
+          "nrmse": 0.0001924870609581254,
+          "max_abs_err": 0.00042517910092443323
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8544263829999998,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "Delta": "5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_dkdv_2w": {
+      "h100_output_refs": {
+        "DK": "sha256:0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+        "DV": "sha256:010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "DK": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DV": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_dkdv_2w",
+      "attention_warps": 2,
+      "cpu_fp64_autograd": {
+        "DK": {
+          "nrmse": 0.00021289517995608508,
+          "max_abs_err": 2.4129265703290437e-05
+        },
+        "DV": {
+          "nrmse": 0.00020886201853430347,
+          "max_abs_err": 8.551335462443632e-05
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8482875340000007,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "DK": "0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+          "DV": "010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_dq_2w": {
+      "h100_output_refs": {
+        "DQ": "sha256:8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "DQ": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_dq_2w",
+      "attention_warps": 2,
+      "cpu_fp64_autograd": {
+        "DQ": {
+          "nrmse": 0.00021304702268406598,
+          "max_abs_err": 3.374568509026399e-05
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.9343483829999997,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "DQ": "8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "attn_fwd_4w": {
+      "h100_output_refs": {
+        "O": "sha256:53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6",
+        "L": "sha256:3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "O": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "L": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "attn_fwd_4w",
+      "attention_warps": 4,
+      "cpu_fp64_autograd": {
+        "O": {
+          "nrmse": 0.00020498297590585101,
+          "max_abs_err": 0.00010127560807696168
+        },
+        "L": {
+          "nrmse": 2.9436138931723693e-08,
+          "max_abs_err": 2.9804910894881687e-07
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 1.3946551659999997,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "L": "3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b",
+          "O": "53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_delta_4w": {
+      "h100_output_refs": {
+        "Delta": "sha256:5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "Delta": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_delta_4w",
+      "attention_warps": 4,
+      "cpu_fp64_autograd": {
+        "Delta": {
+          "nrmse": 0.0001924870609581254,
+          "max_abs_err": 0.00042517910092443323
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8988779880000024,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "Delta": "5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_dkdv_4w": {
+      "h100_output_refs": {
+        "DK": "sha256:0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+        "DV": "sha256:010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "DK": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DV": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_dkdv_4w",
+      "attention_warps": 4,
+      "cpu_fp64_autograd": {
+        "DK": {
+          "nrmse": 0.00021289517995608508,
+          "max_abs_err": 2.4129265703290437e-05
+        },
+        "DV": {
+          "nrmse": 0.00020886201853430347,
+          "max_abs_err": 8.551335462443632e-05
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8950394079999953,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "DK": "0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+          "DV": "010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "bwd_dq_4w": {
+      "h100_output_refs": {
+        "DQ": "sha256:8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "DQ": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      },
+      "kernel": "bwd_dq_4w",
+      "attention_warps": 4,
+      "cpu_fp64_autograd": {
+        "DQ": {
+          "nrmse": 0.00021304702268406598,
+          "max_abs_err": 3.374568509026399e-05
+        }
+      },
+      "racecheck": {
+        "returncode": 0,
+        "seconds": 0.8414416409999959,
+        "summary": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "byte_hazard_counts": {},
+        "byte_hazards": [],
+        "analysis_reports": [],
+        "sanitized_output_sha256": {
+          "DQ": "8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+        },
+        "same_bytes_as_normal": true,
+        "passed": true
+      }
+    },
+    "attention_pipeline_2w": {
+      "h100_output_refs": {
+        "O": "sha256:53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6",
+        "L": "sha256:3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b",
+        "Delta": "sha256:5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915",
+        "DK": "sha256:0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+        "DV": "sha256:010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3",
+        "DQ": "sha256:8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "O": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "L": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "Delta": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DK": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DV": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DQ": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      }
+    },
+    "attention_pipeline_4w": {
+      "h100_output_refs": {
+        "O": "sha256:53469620e4404b637166d5c6cfc2a90bb0429a2e65d00f6c1b2b0ef98ee1e5d6",
+        "L": "sha256:3b8713c109f3c580bb28a21b5b79a79ec6ec6322b42d75504a3e5a9a2ac8c59b",
+        "Delta": "sha256:5a4cb80d09b7f2f267cee7a09cf7545b81d5e6c8a2aaf7a98111388e07c70915",
+        "DK": "sha256:0781b3ef2251b62b5dfffbfcdfafca0332056e849be78d06cab9d55af21115ad",
+        "DV": "sha256:010cee052656e2cc5d1674c2448e92de712f56aa1c12805b783ebd6550d666c3",
+        "DQ": "sha256:8ca76c3f83b84ee3a475a9f988c2f890ab22d21ddf7949348d9bfe3404b36dca"
+      },
+      "tsim": {
+        "status": "ok",
+        "comparator": "nrmse",
+        "failure_reason": null,
+        "max_abs_err": 0,
+        "max_rel_err": 0,
+        "nrmse": 0,
+        "passed": true,
+        "outputs": {
+          "O": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "L": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "Delta": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DK": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DV": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          },
+          "DQ": {
+            "exact_bytes": true,
+            "nrmse": 0.0,
+            "max_abs_err": 0.0
+          }
+        }
+      }
+    }
+  },
+  "modal_usage": {
+    "source": "modal billing report --profile harsh-2 --for today --resolution h --show-resources --json",
+    "interval_start_utc": "2026-12-04T18:00:00Z",
+    "workspace_h100_hourly_rate_usd": "4.29000"
+  },
+  "passed": true
+}

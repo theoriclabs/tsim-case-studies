@@ -1,0 +1,935 @@
+{
+  "ticket": "THE-358",
+  "estimate_source": "https://modal.com/pricing",
+  "estimate_basis": "Time inside the capture functions times the public GPU list rate",
+  "ldg_stg_256_register_order": {
+    "LDG.E.ENL2.256": {
+      "bytes_0_15": "second GPR group",
+      "bytes_16_31": "first GPR group"
+    },
+    "STG.E.ENL2.256": {
+      "bytes_0_15": "first GPR group",
+      "bytes_16_31": "second GPR group"
+    }
+  },
+  "chips": {
+    "b200": {
+      "arch": "sm_100a",
+      "cuda_image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+      "nvcc_version": [
+        "Cuda compilation tools, release 13.0, V13.0.48",
+        "Build cuda_13.0.r13.0/compiler.36260728_0"
+      ],
+      "nvdisasm_version": [
+        "Cuda compilation tools, release 13.0, V13.0.39",
+        "Build cuda_13.0.r13.0/compiler.36195134_0"
+      ],
+      "triton_version": "3.9.0",
+      "device": {
+        "name": "NVIDIA B200",
+        "compute_capability": "10.0",
+        "sm_count": 148,
+        "l2_cache_bytes": 132644864,
+        "driver_version": "620.70.06"
+      },
+      "gpu_wall_seconds": 0.3933941380000001,
+      "gpu_rate_usd_per_second": 0.001736,
+      "estimated_gpu_usd": 0.0006829322235680002,
+      "modal_client_wall_seconds": 6.225583208000899,
+      "fixture_index": "tests/fixtures/blackwell/the358/b200.json",
+      "cases": {
+        "t_ldg256": {
+          "cubin_sha256": "179b4c3fe425afaa509d02ecbe6ac782e0ae1915fe00d2701b0ed4e837d503e7",
+          "nvdisasm": [
+            "/*0080*/                   LDG.E.ENL2.256 R16, R12, desc[UR4][R2.64] ;  /* 0xfe000004020c797e */",
+            "/*00a0*/                   STG.E.128 desc[UR4][R4.64], R12 ;            /* 0x0000000c04007986 */",
+            "/*00b0*/                   STG.E.128 desc[UR4][R4.64+0x10], R16 ;       /* 0x0000101004007986 */",
+            "/*00c0*/                   LDG.E.128 R20, desc[UR4][R2.64+0x400] ;      /* 0x0004000402147981 */",
+            "/*00d0*/                   LDG.E.128 R24, desc[UR4][R2.64+0x410] ;      /* 0x0004100402187981 */",
+            "/*00f0*/                   STG.E.ENL2.256 desc[UR4][R6.64], R20, R24 ;  /* 0xf80000140618797f */"
+          ],
+          "shared_mem_bytes": 0,
+          "matches_source": true,
+          "distinct_input_words": 512,
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_k_4w": {
+          "cubin_sha256": "6f42f1d0fdd26d54d9c74e3ee20c80d163c91df5b49285887e5fbd051c041751",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_k_8w": {
+          "cubin_sha256": "d44a627d7c2616f7d6f5deabf470c36f615311f1a7b42fceb5d9b6aca8b6da94",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_mn_4w": {
+          "cubin_sha256": "8cdd9c8fcb39df2215a1de87ef4aad597794eb219a65ddeac9883a962bae55d6",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_mn_8w": {
+          "cubin_sha256": "4007ec743660e1a8d7afa82a2406e0ccb133bb5d4880d58eacbd0267351a8dbe",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_k_4w": {
+          "cubin_sha256": "cf35ef84813f68eb2d10793736318902ce58f2307a1bb80d1083beed44031160",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_k_4w": {
+          "cubin_sha256": "408021d0104bb54bd2072c912346f51242978d9f347f20602b07883f177477da",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x16.PACK16BIT R4, tmem[UR14] ;                                                              /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x16.PACK16BIT R4, tmem[UR14+0x20] ;                                                        /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_k_8w": {
+          "cubin_sha256": "fd2af7b139fe2e35f118f40bb2b0992dbe7752ec0b39eb90cc6bb9f5404806a3",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_k_8w": {
+          "cubin_sha256": "c1597f6a2073b0877ab3d9a9d9c80e9af7a1cd3aaccddd0a0c8796988bf2f324",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0730*/                   LDTM.16dp32bit_t0_t15.x8.PACK16BIT R4, tmem[UR14] ;                                                               /* 0x0000000e000479ee */",
+            "/*0740*/                   LDTM.16dp32bit_t16_t31.x8.PACK16BIT R4, tmem[UR14+0x10] ;                                                         /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r55 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r55 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_mn_4w": {
+          "cubin_sha256": "77aa94c214c8203e6573d3265b7bc5608f0f8f82260c79780bf22045ee888b98",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_mn_4w": {
+          "cubin_sha256": "f764521f2bf21be0bb4587b855ebe76533742a741837a84ba63389333d62f40b",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x16.PACK16BIT R4, tmem[UR14] ;                                                              /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x16.PACK16BIT R4, tmem[UR14+0x20] ;                                                        /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd14, %rd15, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd16, %rd17, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_mn_8w": {
+          "cubin_sha256": "a5ca446fba71ec9a40744a28ea7b7a8fc9f59668ee7a6653b049a8c4c37ee9c9",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_mn_8w": {
+          "cubin_sha256": "7c9c802cdc29122d5ee5575f533293210614401804c10a91e964439f188a4dc2",
+          "nvdisasm": [
+            "/*0650*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0660*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x8.PACK16BIT R4, tmem[UR14] ;                                                               /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x8.PACK16BIT R4, tmem[UR14+0x10] ;                                                         /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r56 + 0 ], %rd12, %rd13, %r30, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r56 + 0 ], %rd14, %rd15, %r30, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "p_rowmax_store": {
+          "cubin_sha256": "02c91597d7306e3ec8851fc0441df3fb3c4ebb991e5e0dc78ab1256a7dbad936",
+          "nvdisasm": [
+            "/*00f0*/                   CREDUX.MAX.F32 UR6, R0 ;                    /* 0x00000000000672cc */"
+          ],
+          "shared_mem_bytes": 0,
+          "mma_ptx": [],
+          "matches_cpu": true,
+          "row_maxima": [
+            -2.0,
+            5.25,
+            -2.0,
+            5.25,
+            -2.0,
+            5.25,
+            -2.0,
+            5.25
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "attention_fwd": {
+          "cubin_sha256": "f7b26abc13c60bc67b372f9d179c904b8ccad273651a23609e51f54a4c2d0b1c",
+          "nvdisasm": [
+            "/*0690*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR15], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*06a0*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR15], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08140075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR16] ;                                                                        /* 0x00000010000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR16+0x20] ;                                                                  /* 0x00002010000479ee */",
+            "/*2010*/                   UTCHMMA tmem[UR17], gdesc[UR4], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c04110079ea */",
+            "/*2040*/                   UTCHMMA tmem[UR19], gdesc[UR6], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c06130079ea */",
+            "/*2050*/                   UTCHMMA tmem[UR20], gdesc[UR8], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c08140079ea */",
+            "/*2060*/                   UTCHMMA tmem[UR21], gdesc[UR10], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                       /* 0x00ff0c0a150079ea */"
+          ],
+          "shared_mem_bytes": 12296,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], %rd13, %rd14, %r72, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], %rd15, %rd16, %r72, %p6;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], [ %r285 + 0 ], %rd81, %r286, %p12;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], [ %r285 + 8 ], %rd82, %r286, %p12;"
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "attention_bwd": {
+          "cubin_sha256": "996320a5ce80d840b00f2acc83ec874d99a7b36dac8296fe6051fcc26ee8fa8c",
+          "nvdisasm": [
+            "/*0c70*/                   UTCHMMA gdesc[UR8], gdesc[UR10], tmem[UR5], tmem[UR14], idesc[UR15], UPT ;                                        /* 0x00ff0e0a080075ea */",
+            "/*0c80*/                   UTCHMMA gdesc[UR12], gdesc[UR18], tmem[UR5], tmem[UR14], idesc[UR15], UPT ;                                       /* 0x00ff0e120c0075ea */",
+            "/*0d20*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR6] ;                                                                         /* 0x00000006000479ee */",
+            "/*0d30*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR6+0x20] ;                                                                   /* 0x00002006000479ee */",
+            "/*1a80*/                   UTCHMMA tmem[UR7], gdesc[UR8], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                          /* 0x00ff1008070079ea */",
+            "/*1ab0*/                   UTCHMMA tmem[UR19], gdesc[UR10], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100a130079ea */",
+            "/*1ac0*/                   UTCHMMA tmem[UR24], gdesc[UR12], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100c180079ea */",
+            "/*1ad0*/                   UTCHMMA tmem[UR25], gdesc[UR14], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100e190079ea */"
+          ],
+          "shared_mem_bytes": 20488,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], %rd49, %rd50, %r142, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], %rd51, %rd52, %r142, %p6;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], [ %r348 + 0 ], %rd85, %r349, %p12;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], [ %r348 + 8 ], %rd86, %r349, %p12;"
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        }
+      }
+    },
+    "b300": {
+      "arch": "sm_103a",
+      "cuda_image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+      "nvcc_version": [
+        "Cuda compilation tools, release 13.0, V13.0.48",
+        "Build cuda_13.0.r13.0/compiler.36260728_0"
+      ],
+      "nvdisasm_version": [
+        "Cuda compilation tools, release 13.0, V13.0.39",
+        "Build cuda_13.0.r13.0/compiler.36195134_0"
+      ],
+      "triton_version": "3.9.0",
+      "device": {
+        "name": "NVIDIA B300 SXM6 AC",
+        "compute_capability": "10.3",
+        "sm_count": 148,
+        "l2_cache_bytes": 132644864,
+        "driver_version": "620.70.06"
+      },
+      "gpu_wall_seconds": 0.2487553619999998,
+      "gpu_rate_usd_per_second": 0.001972,
+      "estimated_gpu_usd": 0.0004905455738639996,
+      "modal_client_wall_seconds": 6.540941291001218,
+      "fixture_index": "tests/fixtures/blackwell/the358/b300.json",
+      "cases": {
+        "t_ldg256": {
+          "cubin_sha256": "a551334e995d8c04cd6f7700c5f783e244ccdc3093647da5124569a3cf8266c1",
+          "nvdisasm": [
+            "/*0080*/                   LDG.E.ENL2.256 R16, R12, desc[UR4][R2.64] ;  /* 0xfe000004020c797e */",
+            "/*00a0*/                   STG.E.128 desc[UR4][R4.64], R12 ;            /* 0x0000000c04007986 */",
+            "/*00b0*/                   STG.E.128 desc[UR4][R4.64+0x10], R16 ;       /* 0x0000101004007986 */",
+            "/*00c0*/                   LDG.E.128 R20, desc[UR4][R2.64+0x400] ;      /* 0x0004000402147981 */",
+            "/*00d0*/                   LDG.E.128 R24, desc[UR4][R2.64+0x410] ;      /* 0x0004100402187981 */",
+            "/*00f0*/                   STG.E.ENL2.256 desc[UR4][R6.64], R20, R24 ;  /* 0xf80000140618797f */"
+          ],
+          "shared_mem_bytes": 0,
+          "matches_source": true,
+          "distinct_input_words": 512,
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_k_4w": {
+          "cubin_sha256": "8c74bf03b1d13c0ee64075d96336689bc5eedbaca980517310f0977ee940b222",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_k_8w": {
+          "cubin_sha256": "1ee6480351e4bd8e682ef05f8d52c8ef45d3145990664fdb9dfe2bdb1a4d7ea5",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_mn_4w": {
+          "cubin_sha256": "8a378e4f816bc043de29b6d33cb29afc43cc62e4a8ee8c4904651bbf2a684565",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_bf16_fp32_mn_8w": {
+          "cubin_sha256": "a174bc2714a1a17d4e773ec57615e6db68beea2623c27377aa3170703a256817",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118490",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_k_4w": {
+          "cubin_sha256": "0d58bb15e73bacbc429bbe8802cd5783fffec4727fc19dd23f2fcab09262283c",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_k_4w": {
+          "cubin_sha256": "2f3240a46fe6cfc768175f338668ca7d6a313fe99068273aeca3e7bdd9506c10",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x16.PACK16BIT R4, tmem[UR14] ;                                                              /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x16.PACK16BIT R4, tmem[UR14+0x20] ;                                                        /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_k_8w": {
+          "cubin_sha256": "481fc2536c5a3b8795192fc6039bd95a18f5ddfda3aff10aca0130dfe05d946a",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_k_8w": {
+          "cubin_sha256": "af6bd1cfbe138fd3ad10858b47f3956502c8feb7ce1e66f0b3766dc05d346971",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0730*/                   LDTM.16dp32bit_t0_t15.x8.PACK16BIT R4, tmem[UR14] ;                                                               /* 0x0000000e000479ee */",
+            "/*0740*/                   LDTM.16dp32bit_t16_t31.x8.PACK16BIT R4, tmem[UR14+0x10] ;                                                         /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r55 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r55 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4100000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_mn_4w": {
+          "cubin_sha256": "dab39f9364c75e2a85ba71310bacf572aa2ec8b76d9aecba5b69d806a88601a4",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0880*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0890*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR14+0x20] ;                                                                  /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd12, %rd13, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r108 + 0 ], %rd14, %rd15, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_mn_4w": {
+          "cubin_sha256": "c11d6dfab33debe013c9c323a92edbf854f737c547869bb401eb934961df1654",
+          "nvdisasm": [
+            "/*0660*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0670*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x16.PACK16BIT R4, tmem[UR14] ;                                                              /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x16.PACK16BIT R4, tmem[UR14+0x20] ;                                                        /* 0x0000200e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd14, %rd15, %r34, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r76 + 0 ], %rd16, %rd17, %r34, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp32_mn_8w": {
+          "cubin_sha256": "b4ec9963b631322bd681b7a81ace02992ff149f3ae62f844b2aec805ec38691a",
+          "nvdisasm": [
+            "/*0640*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0650*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x16 R4, tmem[UR14] ;                                                                        /* 0x0000000e000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x16 R4, tmem[UR14+0x10] ;                                                                  /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd10, %rd11, %r29, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r71 + 0 ], %rd12, %rd13, %r29, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118010",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "dot64_fp16_fp16_mn_8w": {
+          "cubin_sha256": "d044c88e718fe8eb0271181bf48d7b5840497d94a84ef5192ea1aa53ba3734b2",
+          "nvdisasm": [
+            "/*0650*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*0660*/                   UTCHMMA gdesc[UR18], gdesc[UR8], tmem[UR13], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08120075ea */",
+            "/*0760*/                   LDTM.16dp32bit_t0_t15.x8.PACK16BIT R4, tmem[UR14] ;                                                               /* 0x0000000e000479ee */",
+            "/*0770*/                   LDTM.16dp32bit_t16_t31.x8.PACK16BIT R4, tmem[UR14+0x10] ;                                                         /* 0x0000100e000479ee */"
+          ],
+          "shared_mem_bytes": 8200,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r56 + 0 ], %rd12, %rd13, %r30, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r56 + 0 ], %rd14, %rd15, %r30, %p6;"
+          ],
+          "matches_cpu": true,
+          "idesc": "0x4118000",
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "p_rowmax_store": {
+          "cubin_sha256": "9ad3951a00939e16ca605a97b4cf7383ec4fb8a1e757ecb135d2533693fab72d",
+          "nvdisasm": [
+            "/*00f0*/                   CREDUX.MAX.F32 UR6, R0 ;                    /* 0x00000000000672cc */"
+          ],
+          "shared_mem_bytes": 0,
+          "mma_ptx": [],
+          "matches_cpu": true,
+          "row_maxima": [
+            -2.0,
+            5.25,
+            -2.0,
+            5.25,
+            -2.0,
+            5.25,
+            -2.0,
+            5.25
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "attention_fwd": {
+          "cubin_sha256": "765c8a0ee6280a142bd26af0c42b61b9ead189425283e0cc26465a81ac21f2ed",
+          "nvdisasm": [
+            "/*0690*/                   UTCHMMA gdesc[UR4], gdesc[UR6], tmem[UR15], tmem[UR10], idesc[UR11], UPT ;                                        /* 0x00ff0a06040075ea */",
+            "/*06a0*/                   UTCHMMA gdesc[UR20], gdesc[UR8], tmem[UR15], tmem[UR10], idesc[UR11], UPT ;                                       /* 0x00ff0a08140075ea */",
+            "/*0720*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR16] ;                                                                        /* 0x00000010000479ee */",
+            "/*0730*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR16+0x20] ;                                                                  /* 0x00002010000479ee */",
+            "/*2010*/                   UTCHMMA tmem[UR17], gdesc[UR4], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c04110079ea */",
+            "/*2040*/                   UTCHMMA tmem[UR19], gdesc[UR6], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c06130079ea */",
+            "/*2050*/                   UTCHMMA tmem[UR20], gdesc[UR8], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                        /* 0x00ff0c08140079ea */",
+            "/*2060*/                   UTCHMMA tmem[UR21], gdesc[UR10], tmem[UR15], tmem[UR12], idesc[UR13], UPT ;                                       /* 0x00ff0c0a150079ea */"
+          ],
+          "shared_mem_bytes": 12296,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], %rd13, %rd14, %r72, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], %rd15, %rd16, %r72, %p6;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], [ %r285 + 0 ], %rd81, %r286, %p12;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r361 + 0 ], [ %r285 + 8 ], %rd82, %r286, %p12;"
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        },
+        "attention_bwd": {
+          "cubin_sha256": "a4435f8ab8a7c24ac2f2fae58e2de7ad0c196b0f52206ccad1f501263ad14069",
+          "nvdisasm": [
+            "/*0c70*/                   UTCHMMA gdesc[UR8], gdesc[UR10], tmem[UR5], tmem[UR14], idesc[UR15], UPT ;                                        /* 0x00ff0e0a080075ea */",
+            "/*0c80*/                   UTCHMMA gdesc[UR12], gdesc[UR18], tmem[UR5], tmem[UR14], idesc[UR15], UPT ;                                       /* 0x00ff0e120c0075ea */",
+            "/*0d20*/                   LDTM.16dp32bit_t0_t15.x32 R4, tmem[UR6] ;                                                                         /* 0x00000006000479ee */",
+            "/*0d30*/                   LDTM.16dp32bit_t16_t31.x32 R4, tmem[UR6+0x20] ;                                                                   /* 0x00002006000479ee */",
+            "/*1a80*/                   UTCHMMA tmem[UR7], gdesc[UR8], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                          /* 0x00ff1008070079ea */",
+            "/*1ab0*/                   UTCHMMA tmem[UR19], gdesc[UR10], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100a130079ea */",
+            "/*1ac0*/                   UTCHMMA tmem[UR24], gdesc[UR12], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100c180079ea */",
+            "/*1ad0*/                   UTCHMMA tmem[UR25], gdesc[UR14], tmem[UR5], tmem[UR16], idesc[UR17], UPT ;                                        /* 0x00ff100e190079ea */"
+          ],
+          "shared_mem_bytes": 20488,
+          "mma_ptx": [
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], %rd49, %rd50, %r142, %p6;",
+            "@%p7 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], %rd51, %rd52, %r142, %p6;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], [ %r348 + 0 ], %rd85, %r349, %p12;",
+            "@%p13 tcgen05.mma.cta_group::1.kind::f16 [ %r552 + 0 ], [ %r348 + 8 ], %rd86, %r349, %p12;"
+          ],
+          "tsim": {
+            "status": "ok",
+            "comparator": "exact_bytes",
+            "failure_reason": null,
+            "max_abs_err": 0,
+            "max_rel_err": 0,
+            "nrmse": 0,
+            "output_refs": {},
+            "passed": true
+          }
+        }
+      }
+    }
+  },
+  "modal_usage": {
+    "source": "modal billing report --profile harsh-2 --for today --resolution h --show-resources --json",
+    "interval_start_utc": "2026-12-04T18:00:00Z",
+    "billed_gpu_usd": "0.00915572",
+    "billed_total_usd": "0.01079932",
+    "rates_usd_per_gpu_hour": {
+      "B200": "7.49000",
+      "B300": "8.99000"
+    }
+  },
+  "estimated_gpu_usd": 0.0011734777974319998,
+  "case_count": 32,
+  "exact_match_count": 32,
+  "passed": true
+}
