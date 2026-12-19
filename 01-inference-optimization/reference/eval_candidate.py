@@ -13,7 +13,7 @@ Workflow per iteration:
   2. Run multi-shape concrete correctness gate (`verify_and_time` with per-case
      `expected_outputs` in a single parallel `/v2/evaluate` call).
   3. Optionally run full-scale `timing_only` cases (preferring payload-free omitted
-     `ro` weights with automatic Law 5 fallback to concrete blobs if needed).
+     `ro` weights with automatic fallback to concrete blobs when data-dependent inputs are required).
   4. Compare primary latency (calibrated `latency_us` or `cycles`) against the best
      verified entry in `--ledger results.jsonl`, record `keep` / `revert` / `fail` /
      `refused`, and print compact agent-ready white-box SASS stall hotspots.
@@ -301,7 +301,7 @@ def evaluate_candidate(
                     f.write(json.dumps(record) + "\n")
             return record
 
-    # 3. Optional full-scale timing & white-box diagnostics (`timing_only`, omitted RO with Law 5 fallback)
+    # 3. Optional full-scale timing & white-box diagnostics (`timing_only`, omitted RO with concrete fallback)
     perf_resp = verify_resp
     if timing_cases_spec:
         def _run_timing(omit_ro: bool, suffix_tag: str) -> dict[str, Any]:

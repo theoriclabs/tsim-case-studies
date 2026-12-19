@@ -1,5 +1,4 @@
 {
-  "ticket": "THE-358",
   "estimate_source": "https://modal.com/pricing",
   "estimate_basis": "Time inside the capture functions times the public GPU list rate",
   "ldg_stg_256_register_order": {
@@ -919,7 +918,7 @@
     }
   },
   "modal_usage": {
-    "source": "modal billing report --profile harsh-2 --for today --resolution h --show-resources --json",
+    "source": "Modal hourly workspace billing report",
     "interval_start_utc": "2026-12-04T18:00:00Z",
     "billed_gpu_usd": "0.00915572",
     "billed_total_usd": "0.01079932",

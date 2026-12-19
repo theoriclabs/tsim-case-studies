@@ -1,5 +1,4 @@
 {
-  "source_revision": "c926690",
   "scope": "Deployment URLs, provider call IDs, and temporary directories are omitted. Original preregistration hashes remain in the physical receipts.",
   "files": {
     "receipts/h200-preregistered.json": {
@@ -56,7 +55,7 @@
     },
     "receipts/calibrated-replay.json": {
       "source_sha256": "ca5df55905e227a5ab0fdb215c76f59b7b643606babe5667bf5512a28faa23fc",
-      "export_sha256": "79c87a8af671b583aeda3b70fac5e1759ab9f4096924685acbc6cc4f0127b00a"
+      "export_sha256": "66d108bcfc03e7827e6104f67b2c46e205f955f17b87f75e8a888516f8d056de"
     }
   }
 }

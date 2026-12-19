@@ -35,7 +35,8 @@ def check():
         assert sum(len(task["candidates"]) for task in report["results"]) == count
         med_key = "h200_median_us" if chip == "h200" else "gpu_median_us"
         rounds = 0
-        for prereg, recorded, measured in zip(bundle["tasks"], history["tasks"], report["results"], strict=True):
+        assert len(bundle["tasks"]) == len(history["tasks"]) == len(report["results"])
+        for prereg, recorded, measured in zip(bundle["tasks"], history["tasks"], report["results"]):
             task = prereg["name"]
             assert task == recorded["task"] == measured["task"]
             candidates = {row["id"]: row for row in load_candidates(target, task)}

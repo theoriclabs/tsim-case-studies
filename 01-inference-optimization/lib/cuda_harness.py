@@ -3,7 +3,7 @@
 (`ncu`), and ranking/quantization-audit harness for TSim silicon verification.
 
 Consolidates the previously duplicated `ctypes` CUDA drivers across
-`scripts/modal_blackwell_verify.py`, `scripts/modal_h200_verify.py`, and
+`modal_verify.py`, `modal_compare.py`, `verify_silicon.py`, and
 `scripts/compute_h200_verify.py`, and enforces **CUPTI device-timestamp timing**
 (`32 ns` GPU hardware clock resolution via `CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL`)
 instead of CUDA host events (`cuEventElapsedTime`), which exhibit `2.048 us`
@@ -60,7 +60,7 @@ DTYPE_BYTES: dict[str, int] = {
     "fp8_e5m2": 1,
 }
 
-# Canonical 8 Nsight Compute (`ncu`) metrics required for stall-profile shape validation (THE-201).
+# Canonical 8 Nsight Compute (`ncu`) metrics required for stall-profile shape validation.
 NCU_PROFILE_METRICS: tuple[str, ...] = (
     "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
     "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct",

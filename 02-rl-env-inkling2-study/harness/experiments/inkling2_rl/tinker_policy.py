@@ -143,7 +143,7 @@ class TinkerPolicy:
             raise ValueError("sample count must be positive")
         if count > 1:
             # Tinker applies a single SamplingParams.seed to every sequence in a
-            # multi-sample call, returning identical completions (THE-173). Fan
+            # multi-sample call, returning identical completions. Fan
             # out distinct per-sample seeds through the shared concurrency limit.
             tasks = [
                 asyncio.ensure_future(

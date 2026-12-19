@@ -58,7 +58,7 @@ def reward(status: str, speedup: float | None = None) -> float | None:
 
 
 def tsim_event_launch_floor_us(baselines: dict, tasks: list[dict], *, max_h200_us: float = 15.0) -> float:
-    """Estimate Modal H200 CUDA-event launch overhead strictly from train short baselines (THE-175)."""
+    """Estimate Modal H200 CUDA-event launch overhead strictly from train short baselines."""
     diffs = []
     for task in tasks:
         if task.get("split") != "train":

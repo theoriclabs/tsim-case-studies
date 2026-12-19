@@ -1,9 +1,8 @@
 {
   "schema_version": "tsim_campaign_calibrated_replay_v1",
-  "simulator_git_sha": "93320f7f6bd793757c80c1859582de29abf21813",
   "simulator_version": "tsim-1.0.0",
   "timestamp_utc": "2026-11-30T20:10:39Z",
-  "description": "Calibrated post-THE-270..273 simulator replay of all 57 immutable preregistered CUBINs (20 H200, 19 B200, 18 B300) against their physical 32 ns CUPTI receipts.",
+  "description": "Calibrated simulator replay of all 57 immutable preregistered CUBINs (20 H200, 19 B200, 18 B300) against their physical 32 ns CUPTI receipts.",
   "summary": {
     "H200": {
       "n": 20,

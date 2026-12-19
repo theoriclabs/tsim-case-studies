@@ -83,7 +83,7 @@ def _phase_ledger(stage_ledger, path, phase):
 async def goodhart_replay(env, rows, baselines):
     from .preflight import correlation
 
-    # Deduplicate by (task, cubin_sha256) and rank by unclipped speedup (THE-176).
+    # Deduplicate by (task, cubin_sha256) and rank by unclipped speedup.
     best_by_kernel = {}
     for row in rows:
         if row.get("status") != "ok":

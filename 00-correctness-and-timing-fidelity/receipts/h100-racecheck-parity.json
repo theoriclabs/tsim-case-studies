@@ -19,7 +19,6 @@
   "torch_version": "2.9.1+cpu",
   "gpu_function_wall_seconds": 35.311615426,
   "modal_client_wall_seconds": 43.523872374997154,
-  "ticket": "THE-347",
   "target": "nvidia/h100_sxm",
   "modal_config": {
     "gpu": "H100!",
@@ -2572,7 +2571,7 @@
     }
   },
   "modal_usage": {
-    "source": "modal billing report --profile harsh-2 --for today --resolution h --show-resources --json",
+    "source": "Modal hourly workspace billing report",
     "interval_start_utc": "2026-12-04T18:00:00Z",
     "workspace_h100_hourly_rate_usd": "4.29000"
   },

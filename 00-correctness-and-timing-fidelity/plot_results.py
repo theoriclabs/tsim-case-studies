@@ -191,7 +191,7 @@ def plot_attention_holdout(att: dict) -> None:
 def plot_corpus_coverage(corpus: dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.2), layout="constrained")
 
-    # Left: 964 unique real-world kernels passing timing_only across 8 GPU DSLs (TheoricKB 3,263-kernel audit)
+    # Left: 964 unique real-world kernels passing timing_only across 8 GPU DSLs (3,263-kernel corpus audit)
     dsl_rollup = corpus["theorickb_3263_timing_audit"]["dsl_rollup"]
     pass_tags = {"simulated_clean", "simulated_partial_tsim_error", "simulated_partial_runtime_or_timeout"}
     by_dsl: dict[str, int] = {}
@@ -206,7 +206,7 @@ def plot_corpus_coverage(corpus: dict) -> None:
     bars = axes[0].barh(dsls[::-1], counts[::-1], color="#2558a0")
     axes[0].bar_label(bars, padding=4, fontsize=8.5)
     axes[0].set(
-        title="TheoricKB audit: 964 kernels pass\n(1,636 runs, 8 DSLs)",
+        title="Open-source corpus: 964 kernels pass\n(1,636 runs, 8 DSLs)",
         xlabel="Unique kernels passing timing_only on >= 1 arch",
         xlim=(0, max(counts) * 1.18),
     )

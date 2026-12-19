@@ -10,7 +10,7 @@ across NVIDIA H200 (`sm_90a`), B200 (`sm_100a`), and B300 (`sm_103a`):
   3. Content-addressed SHA-256 blob staging & deduplication
   4. Functional verification (`exact_bytes` + `allclose`) & 1-element corruption rejection
   5. Anti-reward-hacking `NaN` rejection (bit-identical `NaN` outputs still fail closed)
-  6. Law 5 taint soundness (`CONCRETE_INPUTS_REQUIRED` on omitted data-dependent index buffers)
+  6. Data-dependent input guard (`CONCRETE_INPUTS_REQUIRED` on omitted data-dependent index buffers)
   7. Value-aware race & OOB safety detection (conflicting cross-warp WAW faults with located
      `race_fault`; idempotent equal-value cross-warp WAW passes; OOB write faults with `memory_fault`)
   8. 0.000% repeat cycle variance & architectural per-PC stall attribution (`long_scoreboard` drop)
@@ -220,7 +220,7 @@ CHECKS = (
     "2. SHA-256 blob staging & deduplication",
     "3. Bit-exact + allclose + corruption rejection",
     "4. Anti-reward-hacking NaN output rejection",
-    "5. Law 5 taint refusal (omitted index buffer)",
+    "5. Data-dependent input guard (missing buffer)",
     "6. Value-aware WAW race vs. equal-value WAW",
     "7. Out-of-bounds global write memory_fault",
     "8. 0.00% cycle determinism & stall attribution",

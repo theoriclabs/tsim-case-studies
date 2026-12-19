@@ -18,7 +18,7 @@ def check() -> None:
         digest = sha256((ROOT / rel).read_bytes()).hexdigest()
         assert digest == hashes["export_sha256"], f"SHA-256 mismatch on {rel}"
 
-    # 1. Blackwell 256-bit & TMEM silicon equivalence (THE-358)
+    # 1. Blackwell 256-bit & TMEM silicon equivalence
     b358 = load("receipts/blackwell-256bit-tmem-silicon.json")
     assert b358["passed"] is True
     assert b358["case_count"] == 32 and b358["exact_match_count"] == 32
@@ -54,7 +54,7 @@ def check() -> None:
         assert pw[wname]["top_3_recall"] == 1.0
     assert round(att["held_out_residual_summary"]["mean_absolute_pct"], 2) == 6.29
 
-    # 5. CPU determinism, throughput scaling & 3,263-kernel TheoricKB corpus audit
+    # 5. CPU determinism, throughput scaling & 3,263-kernel open-source corpus audit
     corpus = load("receipts/cpu-throughput-and-corpus.json")
     burst = corpus["cpu_concurrency_and_determinism"]["burst_sweep"]
     c8 = next(r for r in burst if r["concurrency"] == 8)

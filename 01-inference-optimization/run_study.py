@@ -10,8 +10,8 @@ Runs 100% on CPU (`CUDA_VISIBLE_DEVICES=""`) with zero GPU driver required:
        - Task 2 (`llm_swiglu_d14336`):    Fused SwiGLU Activation (`B=16, D_ff=14336`, Llama-3 8B FFN width) — 12 rounds
        - Task 3 (`llm_proj_gemm`):        Decode-Batch Projection GEMM (`M=16, N=256, K=512`) — 12 rounds
        - Task 4 (`llm_multilaunch_layer`): End-to-end 3-op multi-launch forward layer (Baseline vs Winning chain)
-  4. Writes full campaign history (`docs/benchmarks/campaign_results.json`, `campaign_results.md`)
-     and SHA-256-locked pre-registered `.cubin` predictions (`docs/benchmarks/preregistered_campaign_predictions.json`)
+  4. Writes full campaign history (`campaign_results.json`, `campaign_results.md`)
+     and SHA-256-locked pre-registered `.cubin` predictions (`preregistered.json`)
      ready for Phase 5 physical H200 verification (`scripts/compute_h200_verify.py`).
 """
 
@@ -169,7 +169,7 @@ def run_task_campaign(
 
         # Step 3: Full LLM-scale timing & hotspot diagnostics (`timing_only`, `cold_l2`, `instruction_hotspots`)
         # Prefer payload-free omitted `ro` buffers when `omitted_full_buffers` is provided (3x faster!),
-        # falling back automatically to concrete `full_buffers` only if Law 5 requires concrete data.
+        # falling back automatically to concrete `full_buffers` only when data-dependent inputs are required.
         def run_full(bufs: dict[str, Any], suffix: str = "") -> dict[str, Any]:
             f_req = {
                 "job_id": f"camp_{run_tag}_{task_name}_{cid}_full{suffix}",
@@ -501,7 +501,7 @@ def main() -> int:
     )
 
     # ---- Task 3: Decode-Batch Linear Projection GEMM (M=16, N=512, K=512) ----
-    # Stage concrete 32 KiB A & 1 MiB B so warp-shuffle decode specialists (`r10`/`r11`) pass Law 5 cleanly!
+    # Stage concrete 32 KiB A & 1 MiB B so warp-shuffle decode specialists (`r10`/`r11`) have concrete inputs.
     vm, vn, vk = 16, 64, 64
     va, va_b = gen_f32_vec(vm * vk, 301, scale=0.2)
     vb, vb_b = gen_f32_vec(vn * vk, 302, scale=0.2)

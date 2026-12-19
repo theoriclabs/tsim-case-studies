@@ -1,15 +1,13 @@
 {
-  "source_repository": "theoriclabs/tsim",
-  "source_revision": "0cfd0c9",
-  "scope": "Provider call/app IDs, internal deployment URLs, and local filesystem paths are omitted. Raw 200-sample arrays in the 357-case microarchitectural probe suite are compacted to exact percentiles and sample counts.",
+  "scope": "Provider call/app IDs, internal deployment URLs, local filesystem paths, and personal CLI profiles are omitted. Raw 200-sample arrays in the 357-case microarchitectural probe suite are compacted to exact percentiles and sample counts.",
   "files": {
     "receipts/blackwell-256bit-tmem-silicon.json": {
       "source_sha256": "5af1d3c5c7d48540ffb297023d0b931eb60259b4ed721c3e6b9566a84877b182",
-      "export_sha256": "bcf121a1cbb13a0b3d73e5f1f740f09454a6dcf5a0f354a3de1ca613ffb253ef"
+      "export_sha256": "625c3c58e3491ec72f3a5064a50dc9fdce780fbec01b0bab6e74561795876ead"
     },
     "receipts/h100-racecheck-parity.json": {
       "source_sha256": "5df41f0f8473b4056e1941966c10c2871867fe54598b67c4ac3e59ab4168a2e8",
-      "export_sha256": "a2141a34545619fdbb1ab4453c30be1bf3abf8397d84122809583b92cbcbf457"
+      "export_sha256": "0e1bed6fe87247ccd6abc439432a3f0b92caa7e676b37b485bcb3e215115c8f8"
     },
     "receipts/blackwell-8w-racecheck.json": {
       "source_sha256": "9407531e427600be1375aa416428e243222be48797a669797b94e1fa3ad8569f",
@@ -25,9 +23,9 @@
     },
     "receipts/cpu-throughput-and-corpus.json": {
       "source_sha256": {
-        "railway_load_v1.json": "7bca9d893332b6faeb7a9da7a60d6fc63ff6c7573598e65ff330d0d5b0242982",
         "curated_89_run.json": "60d58130d8b5dd1b2f9ff878b685a3efb65f791525a293c097843d4581004e1c",
-        "full_3263_summary.json": "4c5c4d29aaf01a7b8b61382cb825eab97e6a5650837ee52461cb053c87029066"
+        "full_3263_summary.json": "4c5c4d29aaf01a7b8b61382cb825eab97e6a5650837ee52461cb053c87029066",
+        "cpu_concurrency_soak.json": "7bca9d893332b6faeb7a9da7a60d6fc63ff6c7573598e65ff330d0d5b0242982"
       },
       "export_sha256": "da6addabc196b82397fe5faba6cce921cb287073765734e433927a6f7ab2b9bd"
     }

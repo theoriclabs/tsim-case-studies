@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
 RUNS = (
-    ("Physical H200 · Arm 1 v2", "modal_h200-2432aaa12155", "arm1_v2_modal_billing.json", "#2457a4"),
-    ("Virtual H200 · Arm 2a before audit", "tsim_parity-6a3b7e57990b", "arm2a_modal_billing.json", "#008776"),
+    ("Physical H200 RL (22 updates)", "modal_h200-2432aaa12155", "arm1_v2_modal_billing.json", "#2457a4"),
+    ("Virtual H200 RL (40 updates)", "tsim_parity-6a3b7e57990b", "arm2a_modal_billing.json", "#008776"),
 )
 
 
@@ -102,8 +102,8 @@ def plot_archives(results, output):
         # Step logs estimate active vs dwell. The provider separately reports resource spend.
         cost_axes[1].bar([1-i], [active], color="#2457a4", label="Active" if i == 0 else None)
         cost_axes[1].bar([1-i], [dwell], bottom=[active], color="#b5854c", label="Dwell / dispatch" if i == 0 else None)
-    for ax, title in zip(cost_axes, ("Provider invoice by resource", "Local step estimates"), strict=True):
-        ax.set(xticks=[0, 1], xticklabels=["Virtual · pre-audit", "Physical · v2"], ylabel="USD", title=title)
+    for ax, title in zip(cost_axes, ("Provider invoice by resource", "Local step estimates")):
+        ax.set(xticks=[0, 1], xticklabels=["Virtual H200 (CPU)", "Physical H200 (GPU)"], ylabel="USD", title=title)
         ax.legend(fontsize=8)
     speed_axes[0].legend(fontsize=8)
     learning.suptitle("Validation by the scoring environment")

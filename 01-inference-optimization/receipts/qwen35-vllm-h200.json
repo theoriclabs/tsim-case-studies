@@ -1,5 +1,5 @@
 {
-  "source": "docs/benchmarks/baseline_v1.json",
+  "source": "vLLM H200 serving capture",
   "qwen_vllm": [
     {
       "tag": "fused_recurrent_gated_delta_rule_packed_decode_kernel-356579ce@4x48x1",

@@ -126,7 +126,7 @@ def summary(run, result, billing, *, title="Arm 2a TSim-H200-RL Parity", backend
     if interruption:
         stopped_step = interruption["result"]["step"]
         lines.extend((f"Tinker closed the training client at step {stopped_step} when the organization reached its "
-                      "free checkpoint-storage limit. The optimizer state at that step was verified in Tinker.", ""))
+                      "checkpoint-storage limit. The optimizer state at that step was verified.", ""))
     if cleanup:
         lines.extend((f"Tinker verified removal of {len(cleanup['removed'])} superseded recovery states and retention of "
                       f"{len(cleanup['preserved'])} protected checkpoint paths before resume.", ""))
