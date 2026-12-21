@@ -100,7 +100,7 @@ The frozen pre-calibration ledger is archived verbatim alongside the calibrated 
 
 ## 4. Drop-In CPU Harbor Grading Pattern (`harbor-tsim-template`)
 
-How do you grade production-scale Blackwell/Hopper RL tasks on CPU (`gpus = 0`) without waiting minutes for full-grid concrete execution? See the complete MIT-licensed starter template in **[`../harbor-tsim-template/`](../harbor-tsim-template/README.md)**, which implements the 2-stage + symbolic pattern via `tsim-client`:
+How do you grade production-scale Blackwell/Hopper RL tasks on CPU (`gpus = 0`) without waiting minutes for full-grid concrete execution? See the complete MIT-licensed **4-task starter suite** in **[`../harbor-tsim-template/`](../harbor-tsim-template/README.md)** (covering CUDA C++ residual RMSNorm, vectorized SwiGLU, shared-memory tiled GEMM, and CPU AOT-compiled Triton 3.x row softmax), which implements the 2-stage + symbolic pattern via `tsim-client`:
 
 1. **Stage 1 — Concrete `verify_and_time` on small + odd/non-power-of-2 tail shapes (`< 1 s`):**
    - Verifies exact numerical outputs (`allclose` / `nrmse`) on randomized inputs and misaligned boundary widths (`D = 77`, `D = 257`, multi-row). Catches wrong formulas, NaNs, tail-predication bugs, unwritten outputs, and shared-memory races.

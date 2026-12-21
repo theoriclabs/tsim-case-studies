@@ -1,6 +1,6 @@
 # Provenance and License Notices
 
-This repository packages sanitized, SHA-256-verified measurement receipts, figures, and runnable validation scripts for TSim across Studies 00, 01, 02, and 03, plus the MIT-licensed `harbor-tsim-template` starter.
+This repository packages sanitized, SHA-256-verified measurement receipts, figures, and runnable validation scripts for TSim across Studies 00, 01, 02, and 03, plus the MIT-licensed 4-task `harbor-tsim-template` `gpus = 0` starter suite.
 
 ## Study 00 — Correctness, safety & timing fidelity
 
@@ -26,7 +26,7 @@ Held-out checkpoint and Top-50 replay physical measurements ran on dedicated H20
 
 ## Study 03 — 4096³ Blackwell B200 calibration & Harbor CPU template
 
-The Study 03 receipts archive all 39 unique passing `4096³` dense `tcgen05` GEMM schedules (`14` FP16, `14` FP8, `11` NVFP4) measured on physical NVIDIA B200 SXM hardware (`1965 MHz` SM, `126.5 MiB` L2, CUDA 13.0, `n = 31` timed repeats per kernel/regime across both warm-L2 and 253 MiB evicted-L2 protocols), alongside the frozen pre-calibration ledger for before/after comparison. Public exports omit only internal tracking metadata and ephemeral cloud call IDs; original and exported SHA-256 digests are recorded in [03-blackwell-4096-and-harbor/receipts/release-provenance.json](03-blackwell-4096-and-harbor/receipts/release-provenance.json). The companion [harbor-tsim-template](harbor-tsim-template/README.md) directory is an original MIT-licensed Harbor starter task.
+The Study 03 receipts archive all 39 unique passing `4096³` dense `tcgen05` GEMM schedules (`14` FP16, `14` FP8, `11` NVFP4) measured on physical NVIDIA B200 SXM hardware (`1965 MHz` SM, `126.5 MiB` L2, CUDA 13.0, `n = 31` timed repeats per kernel/regime across both warm-L2 and 253 MiB evicted-L2 protocols), alongside the frozen pre-calibration ledger for before/after comparison. Public exports omit only internal tracking metadata and ephemeral cloud call IDs; original and exported SHA-256 digests are recorded in [03-blackwell-4096-and-harbor/receipts/release-provenance.json](03-blackwell-4096-and-harbor/receipts/release-provenance.json). The companion [harbor-tsim-template](harbor-tsim-template/README.md) directory is an original MIT-licensed 4-task `gpus = 0` Harbor starter suite spanning CUDA C++ and Triton 3.x.
 
 ## Third-party attributions & licenses
 

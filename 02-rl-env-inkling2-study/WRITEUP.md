@@ -77,6 +77,18 @@ All 50 top RL-discovered kernels transferred cleanly to real silicon—both with
 - **Protocol differences between historical runs:** Between the initial 40-update virtual run and the 22-update physical run, we upgraded the training harness to enforce distinct per-draft sampling seeds in Turn 1, raised the reward speedup clip from `16×` to `256×`, and added symmetric launch-floor handling. Accordingly, the resource table reports observed per-run efficiency rather than a strictly iso-hyperparameter cost/quality head-to-head.
 - **Physical evaluation infrastructure:** Held-out checkpoint and Top-50 replay measurements ran on dedicated H200 SXM GPUs (`results/physical_h200/`), while base-model references came from the frozen initial H200 evaluation (`2.0–4.3%` cross-host delta on co-measured naive baselines; `0/50` ghost speedups under either reference set).
 
+## 6. Deploying `gpus = 0` Harbor RL Environments Today (H100 / H200 / B200 / B300)
+
+Study 02 proved clean sim-to-real RL transfer on Hopper (`H200`) using scalar latency + correctness feedback. Since then, we packaged the same deterministic CPU verifier for modern **Harbor / Terminal-Bench** RL environments across **H100, H200, B200, and B300**:
+
+- **Drop-in `gpus = 0` sample tasks ([`../harbor-tsim-template/`](../harbor-tsim-template/README.md)):** Four runnable MIT-licensed Harbor tasks (`gpus = 0`, `cpus = 4`, zero CUDA/PyTorch container dependencies) spanning **CUDA C++** (fused residual RMSNorm, vectorized SwiGLU, shared-memory tiled GEMM) and **Triton 3.x** (CPU AOT-compiled row softmax), plus an anti-cheat negative control.
+- **2-Stage + `symbolic_verification` grading (`tsim-client`):** Every Harbor grader splits verification cleanly into:
+  1. **Stage 1 (`verify_and_time` on small + odd/non-power-of-2 tail shapes, `< 1 s`):** Concrete numerical verification catching wrong formulas, NaNs, boundary/tail bugs, unwritten outputs, and races.
+  2. **Stage 2 (`timing_only` + `symbolic_verification: sampled_cta` / `safety_only` / `full_symbolic` at full production shapes):** Zero materialized output bytes (`64 MiB+` tensors), unlocking loop folding and spatial quotient timing (`0.000%` CV) while verifying representative CTAs and memory/sync safety at full scale.
+- **Blackwell & long-context scaling:** Verified across **39 physical B200 `4096³` `tcgen05` GEMMs** (`FP16`/`FP8`/`NVFP4`, `0.0%` top-1 regret — [Study 03](../03-blackwell-4096-and-harbor/WRITEUP.md)), **504 dual-verified B200 CPU workloads** (SOL / FlashInfer-Bench / KernelBench, `578/578` mutated references rejected), and outer-loop folded FlashAttention (`N = 4096–8192`).
+- **White-box Turn-2 feedback ready for multi-turn RL:** Study 02 intentionally gave the virtual arm the exact same scalar schema as physical H200 to prove apples-to-apples sim-to-real transfer first. TSim also emits **per-PC SASS stall breakdowns, backward causal critical-path DAGs, and DWARF source attribution** (`--arm tsim_stalls` in the Study 02 harness, or `diagnostics.level = "instruction_hotspots"` in `tsim-client`) for richer multi-turn RL observation spaces.
+- **Authoring → Air-Gapped Lab Deployment:** Author and iterate on tasks via the hosted API (`pip install https://sim.theoric.com/sdk/tsim_client-0.1.0-py3-none-any.whl`, `allowlist -> api.sim.theoric.com`), then deploy the exact same Harbor grader inside air-gapped **`network_mode = "no-network"`** production RL rollout clusters with a local `tsim-cli` binary (`TSIM_TRANSPORT=cli`).
+
 ## Reproduce
 
-See [README.md](README.md) for offline tests, plot regeneration, the hosted TSim RL smoke check, and commands for running fresh matched training arms.
+See [README.md](README.md) for offline tests, plot regeneration, the hosted TSim RL smoke check, and commands for running fresh matched training arms — or jump directly to [`../harbor-tsim-template/`](../harbor-tsim-template/README.md) to run `gpus = 0` Harbor sample tasks in 5 minutes.

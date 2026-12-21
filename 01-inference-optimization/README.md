@@ -1,6 +1,6 @@
 # Reproduce Study 01: 3-Chip Inference Optimization (H200, B200, B300)
 
-Every figure, receipt, and physical silicon measurement in this study can be verified offline or reproduced live against **TSim (CPU)** and **Modal (H200, B200, B300)**. See [WRITEUP.md](WRITEUP.md) for results and [METHODOLOGY.md](METHODOLOGY.md) for the complete protocol.
+Every figure, receipt, and physical silicon measurement in this study can be verified offline or reproduced live against **TSim (CPU)** and **Modal (H200, B200, B300)**. See [WRITEUP.md](WRITEUP.md) for results, [METHODOLOGY.md](METHODOLOGY.md) for the complete protocol, and [Study 03](../03-blackwell-4096-and-harbor/WRITEUP.md) for millisecond-scale `4096³` B200 `tcgen05` GEMMs (`FP16`/`FP8`/`NVFP4`). For new scripts or custom kernels, install the zero-dependency Python SDK: `pip install https://sim.theoric.com/sdk/tsim_client-0.1.0-py3-none-any.whl`.
 
 ---
 

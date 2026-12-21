@@ -1,6 +1,6 @@
 # Reproduce Study 02: Inkling 2 Mini RL Environment
 
-See [WRITEUP.md](WRITEUP.md) for the headline policy-transfer and Goodhart-audit results, and [results/physical_h200/README.md](results/physical_h200/README.md) for the full held-out physical H200 scorecards. Archived data, harness unit tests, and figures can be verified offline with zero external accounts.
+See [WRITEUP.md](WRITEUP.md) for the headline policy-transfer and Goodhart-audit results, [results/physical_h200/README.md](results/physical_h200/README.md) for the full held-out physical H200 scorecards, and **[`../harbor-tsim-template/`](../harbor-tsim-template/README.md)** for four ready-to-run `gpus = 0` Harbor RL sample tasks (CUDA C++ & Triton 3.x) powered by `tsim-client` (`pip install https://sim.theoric.com/sdk/tsim_client-0.1.0-py3-none-any.whl`). Archived data, harness unit tests, and figures can be verified offline with zero external accounts.
 
 ## 1. Offline checks & figure regeneration
 

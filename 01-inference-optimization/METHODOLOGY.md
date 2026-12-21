@@ -97,7 +97,7 @@ We never score ranking quality solely by pooling heterogeneous operators whose l
 
 ## 6. Explicit Scope Boundaries
 
-- The 3-operator search uses model-shaped synthetic FP32 tensors (`D=4096`, `D_ff=14336`, `M16×N256×K512`). The decode projection uses scalar FP32 FMA; BF16/FP8 Tensor Core kernels (`WGMMA` / `tcgen05`) are covered in Study 00 and the Nsight calibration receipts.
+- The 3-operator search uses model-shaped synthetic FP32 tensors (`D=4096`, `D_ff=14336`, `M16×N256×K512`). The decode projection uses scalar FP32 FMA; full-scale `4096³` (`0.16–11.44 ms`) Blackwell `tcgen05` Tensor Core GEMMs across `FP16`, `FP8`, and `NVFP4` are verified in [Study 03](../03-blackwell-4096-and-harbor/WRITEUP.md) (alongside the H200/B200/B300 Nsight receipts in this study).
 - The 3-launch chain times three serial launches with independent tensors rather than a full end-to-end transformer forward pass.
 - In the raw Qwen3.5-27B vLLM capture receipt (`receipts/qwen35-vllm-h200.json`), the three RMSNorm shapes and SiLU+Mul pass `exact_bytes` (`1.46%` mean error on RMSNorm); an additional packed recurrent decode capture remains recorded in the raw receipt with an unresolved output mismatch and is excluded from the passing-kernel average.
 - Running `modal_compare.py` or `run_study.py` against live `https://api.sim.theoric.com` uses the currently deployed simulator and compiler; always compare `.cubin` SHA-256 digests and `simulator_version` when diffing against archived receipts.
