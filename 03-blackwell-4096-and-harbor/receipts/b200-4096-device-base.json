@@ -1,0 +1,2597 @@
+{
+  "baseline": {
+    "after": {
+      "clocks.current.memory": "3996 MHz",
+      "clocks.current.sm": "1965 MHz",
+      "driver_version": "620.70.10",
+      "power.draw": "271.91 W",
+      "power.limit": "1000.00 W",
+      "temperature.gpu": "38.12",
+      "utilization.gpu": "7 %"
+    },
+    "before": {
+      "clocks.current.memory": "3996 MHz",
+      "clocks.current.sm": "1965 MHz",
+      "driver_version": "620.70.10",
+      "power.draw": "251.46 W",
+      "power.limit": "1000.00 W",
+      "temperature.gpu": "37.75",
+      "utilization.gpu": "0 %"
+    },
+    "checks": {
+      "dense": [
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        }
+      ],
+      "permutation": [
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        }
+      ]
+    },
+    "device": {
+      "cc": [
+        10,
+        0
+      ],
+      "cublas": 130000,
+      "driverApi": 13050,
+      "evictionBytes": 265289728,
+      "l2Bytes": 132644864,
+      "name": "NVIDIA B200",
+      "smCount": 148,
+      "timer": "cuEventElapsedTime_v2"
+    },
+    "precision": "fp16",
+    "program": "cublasGemmEx",
+    "status": "pass",
+    "timings": {
+      "dense": {
+        "evicted": {
+          "distinct": 9,
+          "madUs": 0.032,
+          "medianUs": 84.992,
+          "n": 31,
+          "p10Us": 84.96,
+          "p90Us": 85.024
+        },
+        "warm": {
+          "distinct": 11,
+          "madUs": 0.096,
+          "medianUs": 80.96,
+          "n": 31,
+          "p10Us": 80.864,
+          "p90Us": 82.976
+        }
+      },
+      "permutation": {
+        "evicted": {
+          "distinct": 10,
+          "madUs": 0.064,
+          "medianUs": 82.976,
+          "n": 31,
+          "p10Us": 82.912,
+          "p90Us": 84.992
+        },
+        "warm": {
+          "distinct": 8,
+          "madUs": 0.032,
+          "medianUs": 80.896,
+          "n": 31,
+          "p10Us": 80.8,
+          "p90Us": 80.96
+        }
+      }
+    }
+  },
+  "cells": 16777216,
+  "cluster": [
+    1,
+    1,
+    1
+  ],
+  "dense": {
+    "fp16": "36765181792df99a59a06313d48f707b91b5a2aba62f3db31e54c8c60b594cfc",
+    "fp8": "e36f5efccd10ad7a99d9741b1e4690ec0689df67750eaa245c7069a398b1a3b4",
+    "nvfp4": "daf2a2bcd342e59f1f54f89e76242dbb15961bfbd7ca91b2f5c277439e06fb84"
+  },
+  "denseOutput": {
+    "fp16": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+    "fp8": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+    "nvfp4": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15"
+  },
+  "guardBytesPerSide": 4096,
+  "harness": "eb7dcb00947f08a0eafb0750ab0932c3bec630ce26482d8867c23c1f00458491",
+  "image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+  "menu": "d4823a7681764ab1e90bfbe4793af0d86c415477e14d3965c49685b76aa6e873",
+  "numpy": "2.5.5",
+  "permutation": {
+    "fp16": {
+      "expected": "sha256:7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+      "weight": "sha256:825df73759aaee9d27c09d16118c6a293729a8f6c7a493a72d195c052ffb2190",
+      "x": "sha256:2cea01a6afceb0c4585045e096f166b25dcbb795bce8d33410bf06ef52db9791"
+    },
+    "fp8": {
+      "expected": "sha256:df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+      "weight": "sha256:76adb09bc99dc528baa3c13cfdb1d67fb17d434b090583bfa21123e984dfd142",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:3c87e19549c40c0244c426fb0e8b793065df377e2cc5cebb6ecfbfeb8d4e75c9",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    },
+    "nvfp4": {
+      "expected": "sha256:f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+      "weight": "sha256:1172ffd040268955d49eada7351c9534336e6ae81e80ea432b5af5cd5211725f",
+      "weightBlocks": "sha256:cf5216659a3a4179d1e300664a68871f42fa22e9e8c130356ae206cc86478e13",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:392826f3985607991cacdb04259906d74f73e718ad275757e9abe3c85e43b038",
+      "xBlocks": "sha256:2b212b9d7a4e59ce672e4dbcbb2e11d184a9bf230b7d293729f14ba4ce3e2ba4",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    }
+  },
+  "prefills": [
+    126,
+    255
+  ],
+  "queues": "33530fcb8061e326763f6aa89dc69499f66fc03b589ea3c3de033a49a9dc6220",
+  "rows": [
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "358.77 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "40.03",
+        "utilization.gpu": "77 %"
+      },
+      "artifact": "sha256:8d45e7bb2e642acb07e617a43b41b023d35d969c2001dcb1cd91d7da31a59ebc",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.79 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.56",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "173740c62b1580e854303b4b3538ade81e4d9278d5858ed6d604c036f0be2ae8",
+      "fullRequest": "7e0a839a48cff9463e7c2843873571ee7b88c89724799e7fff94fa8c990d61d3",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp16",
+      "program": "mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 22,
+            "madUs": 0.192,
+            "medianUs": 5992.448,
+            "n": 31,
+            "p10Us": 5988.32,
+            "p90Us": 5994.592
+          },
+          "warm": {
+            "distinct": 18,
+            "madUs": 0.096,
+            "medianUs": 5991.456,
+            "n": 31,
+            "p10Us": 5989.376,
+            "p90Us": 5993.568
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.088,
+            "medianUs": 5991.392,
+            "n": 31,
+            "p10Us": 5988.416,
+            "p90Us": 5992.544
+          },
+          "warm": {
+            "distinct": 22,
+            "madUs": 1.984,
+            "medianUs": 5991.456,
+            "n": 31,
+            "p10Us": 5987.36,
+            "p90Us": 5995.552
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "368.26 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "40.22",
+        "utilization.gpu": "100 %"
+      },
+      "artifact": "sha256:f1e3ef0dada09a2dac5cd580724935cc5b9ec9da548ba456bf432850fb676be9",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.68 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.53",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "45d52f89376557f4049ac942c1b1acf643eb70e6434fb374e23a96b10f1d254b",
+      "fullRequest": "71b0177417a099f3c001bd18e1e17b643257f4c582c809c9d6606fc6a4d05139",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp16",
+      "program": "mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 30,
+            "madUs": 21.632,
+            "medianUs": 6037.568,
+            "n": 31,
+            "p10Us": 6006.784,
+            "p90Us": 6081.536
+          },
+          "warm": {
+            "distinct": 29,
+            "madUs": 16.192,
+            "medianUs": 6044.576,
+            "n": 31,
+            "p10Us": 6028.256,
+            "p90Us": 6075.36
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 28,
+            "madUs": 13.344,
+            "medianUs": 6052.864,
+            "n": 31,
+            "p10Us": 6007.936,
+            "p90Us": 6075.392
+          },
+          "warm": {
+            "distinct": 30,
+            "madUs": 14.304,
+            "medianUs": 6042.624,
+            "n": 31,
+            "p10Us": 6026.176,
+            "p90Us": 6067.296
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "385.57 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "40.22",
+        "utilization.gpu": "80 %"
+      },
+      "artifact": "sha256:e1a36d5e86d4dea347464e94e6849926f04704ad172b2451aa283a2b9594bfa1",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "255.88 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.47",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "55e648af214567dd5b1776b98468ef15791ff966e49b7222095e1a1b9b504fd6",
+      "fullRequest": "bce0b73297a471518473dcb14221182c50db24ab15bc16f299226d3a6b9b2f5c",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp16",
+      "program": "col-mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 0.96,
+            "medianUs": 5999.68,
+            "n": 31,
+            "p10Us": 5997.664,
+            "p90Us": 6001.664
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.16,
+            "medianUs": 5999.712,
+            "n": 31,
+            "p10Us": 5999.552,
+            "p90Us": 6001.696
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 0.992,
+            "medianUs": 6000.576,
+            "n": 31,
+            "p10Us": 5998.688,
+            "p90Us": 6001.696
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.064,
+            "medianUs": 5999.648,
+            "n": 31,
+            "p10Us": 5999.52,
+            "p90Us": 6001.696
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "364.92 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "39.91",
+        "utilization.gpu": "81 %"
+      },
+      "artifact": "sha256:0a40ff0f32696e4e746604c7b8583add9ada929d5d93f8c300d65565c0d42c98",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.18 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.38",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "522641cb253bf1f45e47ed64b499392bffd4de34edc027ae66947c11b8a5b194",
+      "fullRequest": "66dd3c89d4a246ac0fd68deabdb97c5f7a3ed76dff5c9919001ca2a608c0dac1",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp16",
+      "program": "col-mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 25,
+            "madUs": 2.144,
+            "medianUs": 5996.48,
+            "n": 31,
+            "p10Us": 5989.376,
+            "p90Us": 5998.624
+          },
+          "warm": {
+            "distinct": 26,
+            "madUs": 4.032,
+            "medianUs": 5995.52,
+            "n": 31,
+            "p10Us": 5989.408,
+            "p90Us": 6000.16
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 29,
+            "madUs": 2.016,
+            "medianUs": 5996.544,
+            "n": 31,
+            "p10Us": 5990.496,
+            "p90Us": 5997.728
+          },
+          "warm": {
+            "distinct": 22,
+            "madUs": 2.144,
+            "medianUs": 5995.52,
+            "n": 31,
+            "p10Us": 5989.376,
+            "p90Us": 5997.664
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "341.05 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "39.22",
+        "utilization.gpu": "6 %"
+      },
+      "artifact": "sha256:30a942c7d3524b048464b307890e165908da7913b5f2eabb5c2418d560f6e1db",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.55 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.28",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "954a8cc9e980252b442228a800d38f2193f220324b7a2c15ffa41587db947312",
+      "fullRequest": "bc636122fafe9b963ce511d519b9407363b43287e70f69c1a5dae470605b1384",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:y"
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 25,
+            "madUs": 1.216,
+            "medianUs": 3162.112,
+            "n": 31,
+            "p10Us": 3159.872,
+            "p90Us": 3164.192
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 2.08,
+            "medianUs": 3158.08,
+            "n": 31,
+            "p10Us": 3155.968,
+            "p90Us": 3164.192
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.92,
+            "medianUs": 3160.16,
+            "n": 31,
+            "p10Us": 3156.0,
+            "p90Us": 3163.072
+          },
+          "warm": {
+            "distinct": 21,
+            "madUs": 3.872,
+            "medianUs": 3153.696,
+            "n": 31,
+            "p10Us": 3147.744,
+            "p90Us": 3158.016
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "380.43 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "41.72",
+        "utilization.gpu": "100 %"
+      },
+      "artifact": "sha256:2d9f0b75d13cd313000d8f6c45a57ee9ac99296e9b306008ac40f6dda6f82fd3",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.65 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.22",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "5264ae15e8095f1ade63314f04ca6a435ba52fd98ab0fc1f2cae54db6ee0479e",
+      "fullRequest": "86e207e8b7d373a389b0dbd533db0e1988eee30b4912352c0196fd3138f1ae38",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp8",
+      "program": "mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 27,
+            "madUs": 2.144,
+            "medianUs": 3000.352,
+            "n": 31,
+            "p10Us": 2997.152,
+            "p90Us": 3004.512
+          },
+          "warm": {
+            "distinct": 22,
+            "madUs": 1.088,
+            "medianUs": 3000.352,
+            "n": 31,
+            "p10Us": 2997.248,
+            "p90Us": 3003.488
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 22,
+            "madUs": 2.08,
+            "medianUs": 3000.32,
+            "n": 31,
+            "p10Us": 2996.224,
+            "p90Us": 3004.512
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 3.104,
+            "medianUs": 2999.328,
+            "n": 31,
+            "p10Us": 2995.296,
+            "p90Us": 3005.44
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "383.42 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "41.72",
+        "utilization.gpu": "100 %"
+      },
+      "artifact": "sha256:26489c00efce9d7cb44f3022bfba09196b0064e199b1047e4c4f01dc847a6326",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.76 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.16",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "506371dc662a81d9a6a1920a42e3275efb1adb492f80fa4ff83aba5990f0bee4",
+      "fullRequest": "536a4fe93162e873723b058ecf2a7904b5768b144c0fc06f87a8e6591cfd7b9a",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp8",
+      "program": "mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 5.824,
+            "medianUs": 3025.952,
+            "n": 31,
+            "p10Us": 3013.664,
+            "p90Us": 3035.168
+          },
+          "warm": {
+            "distinct": 26,
+            "madUs": 4.224,
+            "medianUs": 3026.016,
+            "n": 31,
+            "p10Us": 3015.68,
+            "p90Us": 3042.304
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 24,
+            "madUs": 7.168,
+            "medianUs": 3022.848,
+            "n": 31,
+            "p10Us": 3012.608,
+            "p90Us": 3037.184
+          },
+          "warm": {
+            "distinct": 26,
+            "madUs": 6.144,
+            "medianUs": 3021.824,
+            "n": 31,
+            "p10Us": 3013.632,
+            "p90Us": 3036.128
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "403.22 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "40.56",
+        "utilization.gpu": "6 %"
+      },
+      "artifact": "sha256:78cae746defbe86876c8aa5f59c5e0060ee9dc957ec321933ea92aab8e932f53",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.54 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.09",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "43a7b4d408beac1dd3b30cd42f34d3f26625902028dc4fd67f2798b65275d95a",
+      "fullRequest": "1e2151a1d0992527e15be07a0ecff3e4f49d375976f513ea5fec50cfc83d5b89",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp8",
+      "program": "col-mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.992,
+            "medianUs": 3010.592,
+            "n": 31,
+            "p10Us": 3009.504,
+            "p90Us": 3011.584
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.032,
+            "medianUs": 3009.568,
+            "n": 31,
+            "p10Us": 3009.472,
+            "p90Us": 3009.728
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.928,
+            "medianUs": 3010.528,
+            "n": 31,
+            "p10Us": 3009.504,
+            "p90Us": 3011.584
+          },
+          "warm": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 3009.568,
+            "n": 31,
+            "p10Us": 3009.504,
+            "p90Us": 3009.664
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "382.26 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "40.41",
+        "utilization.gpu": "6 %"
+      },
+      "artifact": "sha256:9e5e8b76773c561e506c229365ec76555e5b10eca0847aee3bf65efda6b95b33",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.40 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.06",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "6f1cabb4f35143bc1db942ac539babeb7864a2c84d6d1b5c3d06ab841ff5fa90",
+      "fullRequest": "91ffa6aa872675be07d11f211be9395802b57b05c7d53f1cbe542cad86b8b503",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp8",
+      "program": "col-mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 0.992,
+            "medianUs": 3007.456,
+            "n": 31,
+            "p10Us": 3003.392,
+            "p90Us": 3009.6
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 1.856,
+            "medianUs": 3007.392,
+            "n": 31,
+            "p10Us": 3005.408,
+            "p90Us": 3011.584
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.12,
+            "medianUs": 3007.392,
+            "n": 31,
+            "p10Us": 3005.408,
+            "p90Us": 3009.536
+          },
+          "warm": {
+            "distinct": 21,
+            "madUs": 1.568,
+            "medianUs": 3007.168,
+            "n": 31,
+            "p10Us": 3003.52,
+            "p90Us": 3007.584
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "311.04 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "39.25",
+        "utilization.gpu": "81 %"
+      },
+      "artifact": "sha256:27788111dbad8a58e733958a81ce0ffd6231fb362d2ec024bff11819a80caeac",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.64 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.03",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "bb067ef14238076ce6ca6c55fdbf3b8386e19e263a385af68bded7d027ab759b",
+      "fullRequest": "a4dc539984d5b32a6122278dd68f42c63545aa096f33433918e9f5992bfdd1aa",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "fp8",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 1.056,
+            "medianUs": 1616.864,
+            "n": 31,
+            "p10Us": 1614.848,
+            "p90Us": 1617.92
+          },
+          "warm": {
+            "distinct": 22,
+            "madUs": 1.024,
+            "medianUs": 1569.792,
+            "n": 31,
+            "p10Us": 1567.648,
+            "p90Us": 1570.848
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 0.896,
+            "medianUs": 1615.84,
+            "n": 31,
+            "p10Us": 1614.88,
+            "p90Us": 1617.952
+          },
+          "warm": {
+            "distinct": 28,
+            "madUs": 6.24,
+            "medianUs": 1590.4,
+            "n": 31,
+            "p10Us": 1573.344,
+            "p90Us": 1597.44
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "462.11 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "42.84",
+        "utilization.gpu": "37 %"
+      },
+      "artifact": "sha256:47c229454ee292333a21777d68d2527809688b67a03e6fa6b507b28a7ece1c2a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "257.69 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.03",
+        "utilization.gpu": "5 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "d963d0a6c2fb86d889ee373658c9fee6022e89102c84bb1b41c1bf978fb53c37",
+      "fullRequest": "1d636a1af4f22eb1979450dee6d3edb6bc6cbd72a5e0f6fe581668a4e9ce4978",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xBlocks",
+          "buf:weightBlocks",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 0.992,
+            "medianUs": 11466.72,
+            "n": 31,
+            "p10Us": 11464.736,
+            "p90Us": 11467.776
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 1.952,
+            "medianUs": 11465.664,
+            "n": 31,
+            "p10Us": 11463.648,
+            "p90Us": 11467.776
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 0.896,
+            "medianUs": 11442.176,
+            "n": 31,
+            "p10Us": 11440.128,
+            "p90Us": 11444.128
+          },
+          "warm": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 11441.184,
+            "n": 31,
+            "p10Us": 11441.056,
+            "p90Us": 11443.2
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "451.36 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "41.84",
+        "utilization.gpu": "75 %"
+      },
+      "artifact": "sha256:1042aad9b6885801d87b153bf53a2db35711f6314f595e7abddeb9ab2eee8283",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "255.63 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.28",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "4cd928315c7a6ff4c9d2be2cdbcef522c79b16ce734da594a6c73b1947b598f5",
+      "fullRequest": "56b81dc4afccbb7f1489bf27b2e34dac43373a6a0cc3bf40932cce82e22e4b63",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xBlocks",
+          "buf:weightBlocks",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 1.024,
+            "medianUs": 10984.48,
+            "n": 31,
+            "p10Us": 10983.424,
+            "p90Us": 10987.456
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.288,
+            "medianUs": 10984.352,
+            "n": 31,
+            "p10Us": 10982.368,
+            "p90Us": 10984.48
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 0.928,
+            "medianUs": 10963.968,
+            "n": 31,
+            "p10Us": 10961.952,
+            "p90Us": 10966.016
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.064,
+            "medianUs": 10963.936,
+            "n": 31,
+            "p10Us": 10962.016,
+            "p90Us": 10964.064
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "483.13 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "44.06",
+        "utilization.gpu": "82 %"
+      },
+      "artifact": "sha256:c9e11cf1ccbbdffc89179d155c32b207c82c88794d1b7d33159bfcc42f4beeb0",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "256.19 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.34",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "4fbd50e739b92c6f6962d6ce18a7fe35983a7884bbf2cb4b432d08846d76ea96",
+      "fullRequest": "5a1cfe5dc843f4aacb679db8bd0ced501cfb2728c05c4fb9e5e4cd7e02dca6d7",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xBlocks",
+          "buf:weightBlocks",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          131072,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "col-mma-1-1-2",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 22,
+            "madUs": 1.056,
+            "medianUs": 11423.808,
+            "n": 31,
+            "p10Us": 11420.704,
+            "p90Us": 11425.024
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.096,
+            "medianUs": 11422.752,
+            "n": 31,
+            "p10Us": 11420.672,
+            "p90Us": 11424.768
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 0.896,
+            "medianUs": 11381.92,
+            "n": 31,
+            "p10Us": 11380.768,
+            "p90Us": 11383.904
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 0.288,
+            "medianUs": 11381.6,
+            "n": 31,
+            "p10Us": 11379.744,
+            "p90Us": 11381.888
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "471.59 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "41.69",
+        "utilization.gpu": "57 %"
+      },
+      "artifact": "sha256:a7003fe21e7e86c95886473a198fa9c05ba27260ce6e34dca7a46a0a0c8f4ef2",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "256.57 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.47",
+        "utilization.gpu": "6 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "e13872514036ff1636e9532b6852ef5a823e726dd211e96af45e66dde8b503c0",
+      "fullRequest": "c59d527f62228f0e1ef688695b0f49e99cddd7676c426693987aa2814dcd9167",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xBlocks",
+          "buf:weightBlocks",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          65536,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "col-mma-1-2-1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 24,
+            "madUs": 1.857,
+            "medianUs": 10790.048,
+            "n": 31,
+            "p10Us": 10786.816,
+            "p90Us": 10792.0
+          },
+          "warm": {
+            "distinct": 18,
+            "madUs": 1.632,
+            "medianUs": 10787.744,
+            "n": 31,
+            "p10Us": 10785.696,
+            "p90Us": 10787.968
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.12,
+            "medianUs": 10746.848,
+            "n": 31,
+            "p10Us": 10743.744,
+            "p90Us": 10748.864
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 1.824,
+            "medianUs": 10744.704,
+            "n": 31,
+            "p10Us": 10742.784,
+            "p90Us": 10744.864
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "292.46 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "39.31",
+        "utilization.gpu": "58 %"
+      },
+      "artifact": "sha256:8851ea55bed922c87d2969d2aea124bf40ad08eef431c999786a47cc6aa84c31",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.76 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "38.44",
+        "utilization.gpu": "6 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "52ac2572f78574b2f52b31fc8e73090c4d009a7841d8e7bf6806672db32e3bcc",
+      "fullRequest": "4aac98d9b668ef1544d4fb6c23a8eb28f2289641eef4fa596eb558a813aaf84d",
+      "launch": {
+        "args": [
+          "buf:x",
+          "buf:weight",
+          "buf:xBlocks",
+          "buf:weightBlocks",
+          "buf:xGain",
+          "buf:weightGain",
+          "buf:y"
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "shared_mem_bytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 2.24,
+            "medianUs": 992.224,
+            "n": 31,
+            "p10Us": 988.16,
+            "p90Us": 996.352
+          },
+          "warm": {
+            "distinct": 13,
+            "madUs": 0.064,
+            "medianUs": 910.4,
+            "n": 31,
+            "p10Us": 910.24,
+            "p90Us": 912.416
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 1.984,
+            "medianUs": 992.224,
+            "n": 31,
+            "p10Us": 990.176,
+            "p90Us": 996.352
+          },
+          "warm": {
+            "distinct": 10,
+            "madUs": 0.032,
+            "medianUs": 910.336,
+            "n": 31,
+            "p10Us": 910.272,
+            "p90Us": 912.352
+          }
+        }
+      }
+    }
+  ],
+  "schema": "kernel-search-device-v2",
+  "seconds": 88.754,
+  "shape": [
+    4096,
+    4096,
+    4096
+  ],
+  "warmups": 10
+}

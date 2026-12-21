@@ -1,0 +1,416 @@
+{
+  "calibrated": false,
+  "fittedParameters": 0,
+  "full": {
+    "evicted": {
+      "cycles": 1342126,
+      "launchOnly": {
+        "investigate": true,
+        "medianUs": 3160.16,
+        "outsideMiddle80": true,
+        "predictedUs": 683.015776,
+        "signedPct": -78.386671
+      },
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "simulator": "0df0aeecaaddfb61493cfe3376af8bf0e4918940aa163bdaead91fd925fc395e",
+      "withDispatch": {
+        "investigate": true,
+        "medianUs": 3160.16,
+        "outsideMiddle80": true,
+        "predictedUs": 684.495776,
+        "signedPct": -78.339838
+      }
+    },
+    "warm": {
+      "cycles": 1342126,
+      "launchOnly": {
+        "investigate": true,
+        "medianUs": 3153.696,
+        "outsideMiddle80": true,
+        "predictedUs": 683.015776,
+        "signedPct": -78.342371
+      },
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "simulator": "0df0aeecaaddfb61493cfe3376af8bf0e4918940aa163bdaead91fd925fc395e",
+      "withDispatch": {
+        "investigate": true,
+        "medianUs": 3153.696,
+        "outsideMiddle80": true,
+        "predictedUs": 684.495776,
+        "signedPct": -78.295442
+      }
+    }
+  },
+  "fullReceipt": "181074221819c7d79a83a8a9c1c7747873cbcb84556aa96fbd483c795b73fd2a",
+  "investigationPct": 10,
+  "measurements": "e0f19578ca4cd50b108269ee129a019765804f69e6edda1ab31e44a3aafb863f",
+  "queue": "33530fcb8061e326763f6aa89dc69499f66fc03b589ea3c3de033a49a9dc6220",
+  "sampled": {
+    "fp16": {
+      "regimes": {
+        "evicted": {
+          "flagged": 5,
+          "meanAbsolutePct": 47.368789,
+          "ranking": {
+            "correct": 5,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 2,
+            "pairs": 10,
+            "reversed": 2,
+            "separated": 9,
+            "tauB": 0.223607,
+            "tiedOnSeparated": 2
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 6000.576,
+              "outsideMiddle80": true,
+              "predictedUs": 4237.483562,
+              "signedPct": -29.382053
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 5996.544,
+              "outsideMiddle80": true,
+              "predictedUs": 2823.648448,
+              "signedPct": -52.91207
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 5991.392,
+              "outsideMiddle80": true,
+              "predictedUs": 4237.483562,
+              "signedPct": -29.273805
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 6052.864,
+              "outsideMiddle80": true,
+              "predictedUs": 2823.648448,
+              "signedPct": -53.350208
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 3160.16,
+              "outsideMiddle80": true,
+              "predictedUs": 887.189415,
+              "signedPct": -71.925807
+            }
+          }
+        },
+        "warm": {
+          "flagged": 5,
+          "meanAbsolutePct": 47.337828,
+          "ranking": {
+            "correct": 5,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 2,
+            "pairs": 10,
+            "reversed": 2,
+            "separated": 9,
+            "tauB": 0.223607,
+            "tiedOnSeparated": 2
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 5999.648,
+              "outsideMiddle80": true,
+              "predictedUs": 4237.483562,
+              "signedPct": -29.37113
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 5995.52,
+              "outsideMiddle80": true,
+              "predictedUs": 2823.648448,
+              "signedPct": -52.904028
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 5991.456,
+              "outsideMiddle80": true,
+              "predictedUs": 4237.483562,
+              "signedPct": -29.274561
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 6042.624,
+              "outsideMiddle80": true,
+              "predictedUs": 2823.648448,
+              "signedPct": -53.271154
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 3153.696,
+              "outsideMiddle80": true,
+              "predictedUs": 887.189415,
+              "signedPct": -71.868265
+            }
+          }
+        }
+      },
+      "simulator": "28bf805382e85392becac4134413e9d43f1264f4a663d65062faaa3aea522762"
+    },
+    "fp8": {
+      "regimes": {
+        "evicted": {
+          "flagged": 5,
+          "meanAbsolutePct": 46.872054,
+          "ranking": {
+            "correct": 4,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 1,
+            "pairs": 10,
+            "reversed": 4,
+            "separated": 9,
+            "tauB": 0.105409,
+            "tiedOnSeparated": 1
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 3010.528,
+              "outsideMiddle80": true,
+              "predictedUs": 2130.484071,
+              "signedPct": -29.232212
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 3007.392,
+              "outsideMiddle80": true,
+              "predictedUs": 1418.065242,
+              "signedPct": -52.847343
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 3000.32,
+              "outsideMiddle80": true,
+              "predictedUs": 2194.079491,
+              "signedPct": -26.871817
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 3022.848,
+              "outsideMiddle80": true,
+              "predictedUs": 1418.065242,
+              "signedPct": -53.088437
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 1615.84,
+              "outsideMiddle80": true,
+              "predictedUs": 447.257099,
+              "signedPct": -72.320459
+            }
+          }
+        },
+        "warm": {
+          "flagged": 5,
+          "meanAbsolutePct": 46.770267,
+          "ranking": {
+            "correct": 5,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 1,
+            "pairs": 10,
+            "reversed": 3,
+            "separated": 9,
+            "tauB": 0.105409,
+            "tiedOnSeparated": 1
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 3009.568,
+              "outsideMiddle80": true,
+              "predictedUs": 2130.484071,
+              "signedPct": -29.209638
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 3007.168,
+              "outsideMiddle80": true,
+              "predictedUs": 1418.065242,
+              "signedPct": -52.84383
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 2999.328,
+              "outsideMiddle80": true,
+              "predictedUs": 2194.079491,
+              "signedPct": -26.847631
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 3021.824,
+              "outsideMiddle80": true,
+              "predictedUs": 1418.065242,
+              "signedPct": -53.07254
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 1590.4,
+              "outsideMiddle80": true,
+              "predictedUs": 447.257099,
+              "signedPct": -71.877697
+            }
+          }
+        }
+      },
+      "simulator": "28bf805382e85392becac4134413e9d43f1264f4a663d65062faaa3aea522762"
+    },
+    "nvfp4": {
+      "regimes": {
+        "evicted": {
+          "flagged": 5,
+          "meanAbsolutePct": 44.368903,
+          "ranking": {
+            "correct": 10,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 0,
+            "pairs": 10,
+            "reversed": 0,
+            "separated": 10,
+            "tauB": 1.0,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 11381.92,
+              "outsideMiddle80": true,
+              "predictedUs": 9406.964987,
+              "signedPct": -17.351686
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 10746.848,
+              "outsideMiddle80": true,
+              "predictedUs": 4558.728855,
+              "signedPct": -57.580782
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 11442.176,
+              "outsideMiddle80": true,
+              "predictedUs": 9480.862188,
+              "signedPct": -17.141091
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 10963.968,
+              "outsideMiddle80": true,
+              "predictedUs": 4702.989415,
+              "signedPct": -57.105042
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 992.224,
+              "outsideMiddle80": true,
+              "predictedUs": 271.215369,
+              "signedPct": -72.665913
+            }
+          }
+        },
+        "warm": {
+          "flagged": 5,
+          "meanAbsolutePct": 43.873524,
+          "ranking": {
+            "correct": 10,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tc-32-2-4-async"
+            ],
+            "modelTies": 0,
+            "pairs": 10,
+            "reversed": 0,
+            "separated": 10,
+            "tauB": 1.0,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "col-mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 11381.6,
+              "outsideMiddle80": true,
+              "predictedUs": 9406.964987,
+              "signedPct": -17.349362
+            },
+            "col-mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 10744.704,
+              "outsideMiddle80": true,
+              "predictedUs": 4558.728855,
+              "signedPct": -57.572318
+            },
+            "mma-1-1-2": {
+              "investigate": true,
+              "medianUs": 11441.184,
+              "outsideMiddle80": true,
+              "predictedUs": 9480.862188,
+              "signedPct": -17.133907
+            },
+            "mma-1-2-1": {
+              "investigate": true,
+              "medianUs": 10963.936,
+              "outsideMiddle80": true,
+              "predictedUs": 4702.989415,
+              "signedPct": -57.104917
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 910.336,
+              "outsideMiddle80": true,
+              "predictedUs": 271.215369,
+              "signedPct": -70.207114
+            }
+          }
+        }
+      },
+      "simulator": "28bf805382e85392becac4134413e9d43f1264f4a663d65062faaa3aea522762"
+    }
+  },
+  "scope": "single-board-permutation-diagnostic"
+}

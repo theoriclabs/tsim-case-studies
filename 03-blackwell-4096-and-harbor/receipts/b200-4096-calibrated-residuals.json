@@ -1,0 +1,796 @@
+{
+  "calibrated": true,
+  "device15Summary": {
+    "fp16": {
+      "evicted": {
+        "meanAbsolutePct": 7.439732
+      },
+      "warm": {
+        "meanAbsolutePct": 7.365162
+      }
+    },
+    "fp8": {
+      "evicted": {
+        "meanAbsolutePct": 5.759261
+      },
+      "warm": {
+        "meanAbsolutePct": 5.445657
+      }
+    },
+    "nvfp4": {
+      "evicted": {
+        "meanAbsolutePct": 4.902114
+      },
+      "warm": {
+        "meanAbsolutePct": 6.739441
+      }
+    }
+  },
+  "fittedParameters": 0,
+  "full": {
+    "evicted": {
+      "cycles": 5684250,
+      "launchOnly": {
+        "investigate": false,
+        "medianUs": 3160.16,
+        "outsideMiddle80": true,
+        "predictedUs": 2892.748092,
+        "signedPct": -8.461974
+      },
+      "mode": "spatial_quotient",
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a",
+      "withDispatch": {
+        "investigate": false,
+        "medianUs": 3160.16,
+        "outsideMiddle80": true,
+        "predictedUs": 2894.228092,
+        "signedPct": -8.415141
+      }
+    },
+    "warm": {
+      "cycles": 5684250,
+      "launchOnly": {
+        "investigate": false,
+        "medianUs": 3153.696,
+        "outsideMiddle80": true,
+        "predictedUs": 2892.748092,
+        "signedPct": -8.274352
+      },
+      "mode": "spatial_quotient",
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a",
+      "withDispatch": {
+        "investigate": false,
+        "medianUs": 3153.696,
+        "outsideMiddle80": true,
+        "predictedUs": 2894.228092,
+        "signedPct": -8.227423
+      }
+    }
+  },
+  "investigationPct": 10,
+  "measurements": {
+    "device-grouped-v23.json": "604525e557a5a1b43032aa85cc4427e527374b9fbf87f6f339325d2b0c387d9a",
+    "device-tma.json": "3f3518d7730605626dfc5396903e566db42ed312d81405342eab6fcdf9d5488d",
+    "device.json": "e0f19578ca4cd50b108269ee129a019765804f69e6edda1ab31e44a3aafb863f"
+  },
+  "sampled": {
+    "fp16": {
+      "programCount": 14,
+      "regimes": {
+        "evicted": {
+          "flagged": 6,
+          "meanAbsolutePct": 11.488858,
+          "ranking": {
+            "correct": 88,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-2cta-n128-g4-s4-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 91,
+            "reversed": 2,
+            "separated": 90,
+            "tauB": 0.934066,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": true,
+              "medianUs": 1421.28,
+              "outsideMiddle80": true,
+              "predictedUs": 1752.613842,
+              "signedPct": 23.312355
+            },
+            "bulk-128-g4": {
+              "investigate": true,
+              "medianUs": 931.84,
+              "outsideMiddle80": true,
+              "predictedUs": 801.372621,
+              "signedPct": -14.001049
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 6000.576,
+              "outsideMiddle80": true,
+              "predictedUs": 5593.408244,
+              "signedPct": -6.785478
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 5996.544,
+              "outsideMiddle80": true,
+              "predictedUs": 5563.246412,
+              "signedPct": -7.225789
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 5991.392,
+              "outsideMiddle80": true,
+              "predictedUs": 5587.208244,
+              "signedPct": -6.746074
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 6052.864,
+              "outsideMiddle80": true,
+              "predictedUs": 5567.050483,
+              "signedPct": -8.026176
+            },
+            "tc-32-2-4-async": {
+              "investigate": false,
+              "medianUs": 3160.16,
+              "outsideMiddle80": true,
+              "predictedUs": 2894.228092,
+              "signedPct": -8.415141
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 543.712,
+              "outsideMiddle80": true,
+              "predictedUs": 482.889568,
+              "signedPct": -11.186516
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": false,
+              "medianUs": 557.056,
+              "outsideMiddle80": true,
+              "predictedUs": 508.925802,
+              "signedPct": -8.6401
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": false,
+              "medianUs": 805.728,
+              "outsideMiddle80": true,
+              "predictedUs": 727.12367,
+              "signedPct": -9.755691
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": false,
+              "medianUs": 819.2,
+              "outsideMiddle80": true,
+              "predictedUs": 755.44743,
+              "signedPct": -7.782296
+            },
+            "tma-2cta-n128-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 441.376,
+              "outsideMiddle80": true,
+              "predictedUs": 367.672774,
+              "signedPct": -16.698512
+            },
+            "tma-2cta-n128-s6": {
+              "investigate": true,
+              "medianUs": 456.736,
+              "outsideMiddle80": true,
+              "predictedUs": 388.457508,
+              "signedPct": -14.949225
+            },
+            "tma-2cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 762.848,
+              "outsideMiddle80": true,
+              "predictedUs": 630.725694,
+              "signedPct": -17.319611
+            }
+          }
+        },
+        "warm": {
+          "flagged": 5,
+          "meanAbsolutePct": 11.075158,
+          "ranking": {
+            "correct": 88,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-2cta-n128-g4-s4-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 91,
+            "reversed": 2,
+            "separated": 90,
+            "tauB": 0.934066,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": true,
+              "medianUs": 1413.92,
+              "outsideMiddle80": true,
+              "predictedUs": 1752.613842,
+              "signedPct": 23.954244
+            },
+            "bulk-128-g4": {
+              "investigate": false,
+              "medianUs": 888.832,
+              "outsideMiddle80": true,
+              "predictedUs": 801.372621,
+              "signedPct": -9.83981
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 5999.648,
+              "outsideMiddle80": true,
+              "predictedUs": 5593.408244,
+              "signedPct": -6.77106
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 5995.52,
+              "outsideMiddle80": true,
+              "predictedUs": 5563.246412,
+              "signedPct": -7.209943
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 5991.456,
+              "outsideMiddle80": true,
+              "predictedUs": 5587.208244,
+              "signedPct": -6.74707
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 6042.624,
+              "outsideMiddle80": true,
+              "predictedUs": 5567.050483,
+              "signedPct": -7.870315
+            },
+            "tc-32-2-4-async": {
+              "investigate": false,
+              "medianUs": 3153.696,
+              "outsideMiddle80": true,
+              "predictedUs": 2894.228092,
+              "signedPct": -8.227423
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 541.76,
+              "outsideMiddle80": true,
+              "predictedUs": 482.889568,
+              "signedPct": -10.866515
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": false,
+              "medianUs": 555.136,
+              "outsideMiddle80": true,
+              "predictedUs": 508.925802,
+              "signedPct": -8.324122
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": false,
+              "medianUs": 801.792,
+              "outsideMiddle80": true,
+              "predictedUs": 727.12367,
+              "signedPct": -9.312681
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": false,
+              "medianUs": 819.232,
+              "outsideMiddle80": true,
+              "predictedUs": 755.44743,
+              "signedPct": -7.785898
+            },
+            "tma-2cta-n128-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 437.248,
+              "outsideMiddle80": true,
+              "predictedUs": 367.672774,
+              "signedPct": -15.912074
+            },
+            "tma-2cta-n128-s6": {
+              "investigate": true,
+              "medianUs": 456.704,
+              "outsideMiddle80": true,
+              "predictedUs": 388.263106,
+              "signedPct": -14.985832
+            },
+            "tma-2cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 761.888,
+              "outsideMiddle80": true,
+              "predictedUs": 630.498722,
+              "signedPct": -17.245222
+            }
+          }
+        }
+      },
+      "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a"
+    },
+    "fp8": {
+      "programCount": 14,
+      "regimes": {
+        "evicted": {
+          "flagged": 8,
+          "meanAbsolutePct": 12.241112,
+          "ranking": {
+            "correct": 84,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-2cta-n128-g4-s4-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 91,
+            "reversed": 6,
+            "separated": 90,
+            "tauB": 0.868132,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": true,
+              "medianUs": 716.8,
+              "outsideMiddle80": true,
+              "predictedUs": 888.218931,
+              "signedPct": 23.914471
+            },
+            "bulk-128-g4": {
+              "investigate": true,
+              "medianUs": 485.44,
+              "outsideMiddle80": true,
+              "predictedUs": 412.667786,
+              "signedPct": -14.99098
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 3010.528,
+              "outsideMiddle80": true,
+              "predictedUs": 2835.197557,
+              "signedPct": -5.82391
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 3007.392,
+              "outsideMiddle80": true,
+              "predictedUs": 2806.374148,
+              "signedPct": -6.684125
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 3000.32,
+              "outsideMiddle80": true,
+              "predictedUs": 2976.410789,
+              "signedPct": -0.796889
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 3022.848,
+              "outsideMiddle80": true,
+              "predictedUs": 2805.585344,
+              "signedPct": -7.18735
+            },
+            "tc-32-2-4-async": {
+              "investigate": false,
+              "medianUs": 1615.84,
+              "outsideMiddle80": true,
+              "predictedUs": 1481.660153,
+              "signedPct": -8.304031
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 283.84,
+              "outsideMiddle80": true,
+              "predictedUs": 251.04275,
+              "signedPct": -11.554837
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": true,
+              "medianUs": 309.248,
+              "outsideMiddle80": true,
+              "predictedUs": 275.243359,
+              "signedPct": -10.995913
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 424.928,
+              "outsideMiddle80": true,
+              "predictedUs": 379.814246,
+              "signedPct": -10.6168
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": false,
+              "medianUs": 447.52,
+              "outsideMiddle80": true,
+              "predictedUs": 404.571094,
+              "signedPct": -9.597092
+            },
+            "tma-2cta-n128-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 242.656,
+              "outsideMiddle80": true,
+              "predictedUs": 193.949112,
+              "signedPct": -20.072402
+            },
+            "tma-2cta-n128-s6": {
+              "investigate": true,
+              "medianUs": 266.24,
+              "outsideMiddle80": true,
+              "predictedUs": 214.605599,
+              "signedPct": -19.393931
+            },
+            "tma-2cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 434.176,
+              "outsideMiddle80": true,
+              "predictedUs": 341.076334,
+              "signedPct": -21.44284
+            }
+          }
+        },
+        "warm": {
+          "flagged": 6,
+          "meanAbsolutePct": 11.497467,
+          "ranking": {
+            "correct": 83,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-2cta-n128-g4-s4-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 91,
+            "reversed": 7,
+            "separated": 90,
+            "tauB": 0.824176,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": true,
+              "medianUs": 677.856,
+              "outsideMiddle80": true,
+              "predictedUs": 888.218931,
+              "signedPct": 31.033572
+            },
+            "bulk-128-g4": {
+              "investigate": false,
+              "medianUs": 428.992,
+              "outsideMiddle80": true,
+              "predictedUs": 412.667786,
+              "signedPct": -3.805249
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 3009.568,
+              "outsideMiddle80": true,
+              "predictedUs": 2835.197557,
+              "signedPct": -5.79387
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 3007.168,
+              "outsideMiddle80": true,
+              "predictedUs": 2806.374148,
+              "signedPct": -6.677174
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 2999.328,
+              "outsideMiddle80": true,
+              "predictedUs": 2976.410789,
+              "signedPct": -0.764078
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 3021.824,
+              "outsideMiddle80": true,
+              "predictedUs": 2805.585344,
+              "signedPct": -7.155898
+            },
+            "tc-32-2-4-async": {
+              "investigate": false,
+              "medianUs": 1590.4,
+              "outsideMiddle80": true,
+              "predictedUs": 1481.660153,
+              "signedPct": -6.837264
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 279.584,
+              "outsideMiddle80": true,
+              "predictedUs": 250.724684,
+              "signedPct": -10.322234
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": true,
+              "medianUs": 308.0,
+              "outsideMiddle80": true,
+              "predictedUs": 275.243359,
+              "signedPct": -10.635273
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": false,
+              "medianUs": 420.864,
+              "outsideMiddle80": true,
+              "predictedUs": 379.49618,
+              "signedPct": -9.829261
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": false,
+              "medianUs": 446.464,
+              "outsideMiddle80": true,
+              "predictedUs": 404.571094,
+              "signedPct": -9.383266
+            },
+            "tma-2cta-n128-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 236.576,
+              "outsideMiddle80": true,
+              "predictedUs": 193.631046,
+              "signedPct": -18.152709
+            },
+            "tma-2cta-n128-s6": {
+              "investigate": true,
+              "medianUs": 264.352,
+              "outsideMiddle80": true,
+              "predictedUs": 214.093131,
+              "signedPct": -19.012101
+            },
+            "tma-2cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 434.144,
+              "outsideMiddle80": true,
+              "predictedUs": 340.531296,
+              "signedPct": -21.562593
+            }
+          }
+        }
+      },
+      "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a"
+    },
+    "nvfp4": {
+      "programCount": 11,
+      "regimes": {
+        "evicted": {
+          "flagged": 5,
+          "meanAbsolutePct": 10.419757,
+          "ranking": {
+            "correct": 53,
+            "deviceTies": 0,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-1cta-n128-g4-s3-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 55,
+            "reversed": 1,
+            "separated": 54,
+            "tauB": 0.927273,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": false,
+              "medianUs": 407.552,
+              "outsideMiddle80": true,
+              "predictedUs": 375.323766,
+              "signedPct": -7.90776
+            },
+            "bulk-128-g4": {
+              "investigate": true,
+              "medianUs": 281.472,
+              "outsideMiddle80": true,
+              "predictedUs": 218.156845,
+              "signedPct": -22.4943
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 11381.92,
+              "outsideMiddle80": true,
+              "predictedUs": 11527.071858,
+              "signedPct": 1.275284
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 10746.848,
+              "outsideMiddle80": true,
+              "predictedUs": 9679.172621,
+              "signedPct": -9.934777
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 11442.176,
+              "outsideMiddle80": true,
+              "predictedUs": 11101.431145,
+              "signedPct": -2.977973
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 10963.968,
+              "outsideMiddle80": true,
+              "predictedUs": 10094.358372,
+              "signedPct": -7.931523
+            },
+            "tc-32-2-4-async": {
+              "investigate": false,
+              "medianUs": 992.224,
+              "outsideMiddle80": true,
+              "predictedUs": 1015.948193,
+              "signedPct": 2.391012
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 162.816,
+              "outsideMiddle80": true,
+              "predictedUs": 138.055472,
+              "signedPct": -15.207675
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": true,
+              "medianUs": 188.384,
+              "outsideMiddle80": true,
+              "predictedUs": 160.963461,
+              "signedPct": -14.555662
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 244.736,
+              "outsideMiddle80": true,
+              "predictedUs": 210.261072,
+              "signedPct": -14.086578
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 278.496,
+              "outsideMiddle80": true,
+              "predictedUs": 234.341069,
+              "signedPct": -15.854781
+            }
+          }
+        },
+        "warm": {
+          "flagged": 6,
+          "meanAbsolutePct": 9.105161,
+          "ranking": {
+            "correct": 53,
+            "deviceTies": 1,
+            "firstRegretPct": [
+              0.0,
+              0.0
+            ],
+            "modelFirst": [
+              "tma-1cta-n128-g4-s3-sw8"
+            ],
+            "modelTies": 0,
+            "pairs": 55,
+            "reversed": 1,
+            "separated": 54,
+            "tauB": 0.954169,
+            "tiedOnSeparated": 0
+          },
+          "rows": {
+            "bulk-128-g1": {
+              "investigate": false,
+              "medianUs": 368.672,
+              "outsideMiddle80": true,
+              "predictedUs": 375.323766,
+              "signedPct": 1.80425
+            },
+            "bulk-128-g4": {
+              "investigate": true,
+              "medianUs": 242.56,
+              "outsideMiddle80": true,
+              "predictedUs": 218.156845,
+              "signedPct": -10.060667
+            },
+            "col-mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 11381.6,
+              "outsideMiddle80": true,
+              "predictedUs": 11527.071858,
+              "signedPct": 1.278132
+            },
+            "col-mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 10744.704,
+              "outsideMiddle80": true,
+              "predictedUs": 9679.172621,
+              "signedPct": -9.916805
+            },
+            "mma-1-1-2": {
+              "investigate": false,
+              "medianUs": 11441.184,
+              "outsideMiddle80": true,
+              "predictedUs": 11101.431145,
+              "signedPct": -2.96956
+            },
+            "mma-1-2-1": {
+              "investigate": false,
+              "medianUs": 10963.936,
+              "outsideMiddle80": true,
+              "predictedUs": 10094.358372,
+              "signedPct": -7.931254
+            },
+            "tc-32-2-4-async": {
+              "investigate": true,
+              "medianUs": 910.336,
+              "outsideMiddle80": true,
+              "predictedUs": 1015.948193,
+              "signedPct": 11.601452
+            },
+            "tma-1cta-n128-g4-s3-sw8": {
+              "investigate": true,
+              "medianUs": 158.72,
+              "outsideMiddle80": true,
+              "predictedUs": 137.737915,
+              "signedPct": -13.21956
+            },
+            "tma-1cta-n128-s4": {
+              "investigate": true,
+              "medianUs": 184.352,
+              "outsideMiddle80": true,
+              "predictedUs": 160.963461,
+              "signedPct": -12.686892
+            },
+            "tma-1cta-n64-g4-s4-sw8": {
+              "investigate": true,
+              "medianUs": 242.56,
+              "outsideMiddle80": true,
+              "predictedUs": 209.943006,
+              "signedPct": -13.44698
+            },
+            "tma-1cta-n64-s6": {
+              "investigate": true,
+              "medianUs": 276.48,
+              "outsideMiddle80": true,
+              "predictedUs": 234.341069,
+              "signedPct": -15.241222
+            }
+          }
+        }
+      },
+      "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a"
+    }
+  },
+  "schema": "b200-calibrated-residuals-v1",
+  "scope": "b200-4096-cube-all-39-passing-kernels",
+  "simulator": "f27966b9687ee9fe9933f865ab4cec956c08dd0ea08df9369d8d87cf5994281a",
+  "tier1Provenance": [
+    "b200_tcgen05_occupancy_cap=1_cta_per_sm (cuOccupancyMaxActiveBlocksPerMultiprocessor=1 on 10/10 tcgen05 cubins)",
+    "b200_l2_agg_bw=21.25_TBps (l2SectorsPer100Cycles=16900/uGPU vs 21.20 TB/s UTMALDG box=128B probe)",
+    "b200_tma_dim0_issue_rate=1_span_per_cycle (1.009 cyc/span UTMALDG box=16B probe)",
+    "b200_l1_mshr_tag_occupancy=true (1.003 cyc/line 16w/32w shared-A MSHR probe)",
+    "b200_tcgen05_pipe=432c_lat_384c_tail_30c_mma_rbar_95c_commit_rbar_43c_async_proxy_fence (blackwell_probe_v1 + probe_native_breakdown)",
+    "b200_cp_async_bank_conflict_and_lsu_backpressure (probe_native_breakdown 4-arm factorial)"
+  ],
+  "totalKernels": 39
+}

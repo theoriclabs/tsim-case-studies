@@ -1,0 +1,4368 @@
+{
+  "baselines": [
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.24 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.38",
+        "utilization.gpu": "0 %"
+      },
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.51 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.34",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "precision": "fp16",
+      "program": "cublasGemmEx",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 10,
+            "madUs": 0.032,
+            "medianUs": 87.04,
+            "n": 31,
+            "p10Us": 86.976,
+            "p90Us": 87.104
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.032,
+            "medianUs": 84.992,
+            "n": 31,
+            "p10Us": 82.976,
+            "p90Us": 85.056
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 84.992,
+            "n": 31,
+            "p10Us": 84.928,
+            "p90Us": 87.072
+          },
+          "warm": {
+            "distinct": 8,
+            "madUs": 0.032,
+            "medianUs": 82.976,
+            "n": 31,
+            "p10Us": 82.912,
+            "p90Us": 83.008
+          }
+        }
+      }
+    },
+    {
+      "checks": {},
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148
+      },
+      "error": "cublasLtMatmulAlgoGetHeuristic(15)",
+      "precision": "fp8",
+      "program": "cublasLtMatmul_fp8_e4m3",
+      "status": "unresolved"
+    },
+    {
+      "checks": {},
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148
+      },
+      "error": "cublasLtMatmulAlgoGetHeuristic(15)",
+      "precision": "nvfp4",
+      "program": "cublasLtMatmul_nvfp4_vec16",
+      "status": "unresolved"
+    }
+  ],
+  "cells": 16777216,
+  "dense": {
+    "fp16": "36765181792df99a59a06313d48f707b91b5a2aba62f3db31e54c8c60b594cfc",
+    "fp8": "e36f5efccd10ad7a99d9741b1e4690ec0689df67750eaa245c7069a398b1a3b4",
+    "nvfp4": "daf2a2bcd342e59f1f54f89e76242dbb15961bfbd7ca91b2f5c277439e06fb84"
+  },
+  "denseOutput": {
+    "fp16": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+    "fp8": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+    "nvfp4": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15"
+  },
+  "guardBytesPerSide": 4096,
+  "harness": "fd2d87b12e1e31859066b5f22e455ae99d7e184725fcfcc04a7566d575175634",
+  "image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+  "law": "gemm-f16-physical-v2.2",
+  "manifests": {
+    "groupedSquares": "561d9abb58cc0270e88e1a1bbbbcb515842091469215ae39c0c8d120fc0d6904",
+    "squares": "f2bd279bde7e15ee6f38d2f752b087c2390999e36f12ed9c20a0b9ee83df9546",
+    "v1Queues": "33530fcb8061e326763f6aa89dc69499f66fc03b589ea3c3de033a49a9dc6220"
+  },
+  "menu": "5a8f760eae5c440895ecb32819e21b4f8e08e6dd318375c2b800170e36b9d636",
+  "numpy": "2.5.5",
+  "permutation": {
+    "fp16": {
+      "expected": "sha256:7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+      "weight": "sha256:825df73759aaee9d27c09d16118c6a293729a8f6c7a493a72d195c052ffb2190",
+      "x": "sha256:2cea01a6afceb0c4585045e096f166b25dcbb795bce8d33410bf06ef52db9791"
+    },
+    "fp8": {
+      "expected": "sha256:df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+      "weight": "sha256:76adb09bc99dc528baa3c13cfdb1d67fb17d434b090583bfa21123e984dfd142",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:3c87e19549c40c0244c426fb0e8b793065df377e2cc5cebb6ecfbfeb8d4e75c9",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    },
+    "nvfp4": {
+      "expected": "sha256:f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+      "weight": "sha256:1172ffd040268955d49eada7351c9534336e6ae81e80ea432b5af5cd5211725f",
+      "weightBlocks": "sha256:cf5216659a3a4179d1e300664a68871f42fa22e9e8c130356ae206cc86478e13",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:392826f3985607991cacdb04259906d74f73e718ad275757e9abe3c85e43b038",
+      "xBlocks": "sha256:2b212b9d7a4e59ce672e4dbcbb2e11d184a9bf230b7d293729f14ba4ce3e2ba4",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    }
+  },
+  "prefills": [
+    126,
+    255
+  ],
+  "rows": [
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.77 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.34",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:13ed7287aafab514e066a496dec921359dd583167409beff830300290e5baf18",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.17 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.16",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "abd2ac4eb74ca664d2614aa71ec6e60aa7762673dae69c5e938116570e958174",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "tma-1cta-n64-g4-s4-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 2.016,
+            "medianUs": 805.856,
+            "n": 31,
+            "p10Us": 799.712,
+            "p90Us": 806.912
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 2.08,
+            "medianUs": 803.84,
+            "n": 31,
+            "p10Us": 799.712,
+            "p90Us": 808.032
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 1.92,
+            "medianUs": 805.728,
+            "n": 31,
+            "p10Us": 801.76,
+            "p90Us": 807.936
+          },
+          "warm": {
+            "distinct": 17,
+            "madUs": 2.048,
+            "medianUs": 801.792,
+            "n": 31,
+            "p10Us": 799.648,
+            "p90Us": 805.888
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.44 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.56",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:23233f4d353127aa3e1d8823c8c12eae205a16da78564bcf7b497885db330c6a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.37 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.44",
+        "utilization.gpu": "4 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "b4f7ec120c872d0f29ffd0aa850cd17a93e1609b29d74bf58ccbc05b6d9fb1cc",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "tma-2cta-n128-g4-s4-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 3.936,
+            "medianUs": 443.36,
+            "n": 31,
+            "p10Us": 439.232,
+            "p90Us": 449.536
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 2.048,
+            "medianUs": 443.424,
+            "n": 31,
+            "p10Us": 433.184,
+            "p90Us": 447.488
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 2.08,
+            "medianUs": 441.376,
+            "n": 31,
+            "p10Us": 435.2,
+            "p90Us": 447.456
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 2.176,
+            "medianUs": 437.248,
+            "n": 31,
+            "p10Us": 431.104,
+            "p90Us": 441.408
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.12 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.69",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:dd429759daacedf35e10a8269143bba9378d476f3bdc77e50492d89094459918",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.63 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.59",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "ecfa7f5dd4942c3050c1904cec119d2afad3ba9f3913c00af3da4bf49fc7e0dd",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "tma-1cta-n128-g4-s3-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 2.08,
+            "medianUs": 537.6,
+            "n": 31,
+            "p10Us": 535.52,
+            "p90Us": 541.696
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 2.016,
+            "medianUs": 539.648,
+            "n": 31,
+            "p10Us": 535.552,
+            "p90Us": 541.696
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 1.92,
+            "medianUs": 543.712,
+            "n": 31,
+            "p10Us": 539.648,
+            "p90Us": 545.792
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 1.984,
+            "medianUs": 541.76,
+            "n": 31,
+            "p10Us": 539.584,
+            "p90Us": 545.824
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.48 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.81",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:31813dba5e4f65da888dfa93b3362fb3eeeba4e0e38b2a53037359dfd8d5591a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.07 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.69",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "a7d5b2023ac151de1f0a2a8cf9045a609b1e69bc0f56a829a3a2b1cdb3364675",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp16",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 816.128,
+            "n": 31,
+            "p10Us": 816.096,
+            "p90Us": 818.176
+          },
+          "warm": {
+            "distinct": 9,
+            "madUs": 0.032,
+            "medianUs": 816.128,
+            "n": 31,
+            "p10Us": 816.096,
+            "p90Us": 818.208
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 10,
+            "madUs": 0.064,
+            "medianUs": 816.16,
+            "n": 31,
+            "p10Us": 816.128,
+            "p90Us": 818.208
+          },
+          "warm": {
+            "distinct": 10,
+            "madUs": 0.032,
+            "medianUs": 816.16,
+            "n": 31,
+            "p10Us": 816.096,
+            "p90Us": 818.176
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.31 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.91",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:30a942c7d3524b048464b307890e165908da7913b5f2eabb5c2418d560f6e1db",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.65 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.78",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000223283,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "954a8cc9e980252b442228a800d38f2193f220324b7a2c15ffa41587db947312",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.088,
+            "medianUs": 3168.288,
+            "n": 31,
+            "p10Us": 3165.152,
+            "p90Us": 3171.36
+          },
+          "warm": {
+            "distinct": 20,
+            "madUs": 1.952,
+            "medianUs": 3153.984,
+            "n": 31,
+            "p10Us": 3149.888,
+            "p90Us": 3157.824
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 2.016,
+            "medianUs": 3167.2,
+            "n": 31,
+            "p10Us": 3163.136,
+            "p90Us": 3169.248
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 2.08,
+            "medianUs": 3158.08,
+            "n": 31,
+            "p10Us": 3155.84,
+            "p90Us": 3162.112
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.01 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.91",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:c721bc5bdaf2d0931224e95acec7617b9b91624656b8440f8ec78f7fb99dd38a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.00 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.84",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "5539cbd795ae896c729f0138950941a3135ed1d4a506e67214790c43b808c971",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 32
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "tma-1cta-n64-g4-s4-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 0.192,
+            "medianUs": 427.008,
+            "n": 31,
+            "p10Us": 424.96,
+            "p90Us": 429.088
+          },
+          "warm": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 422.912,
+            "n": 31,
+            "p10Us": 420.896,
+            "p90Us": 422.976
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 14,
+            "madUs": 0.064,
+            "medianUs": 424.928,
+            "n": 31,
+            "p10Us": 422.912,
+            "p90Us": 426.976
+          },
+          "warm": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 420.864,
+            "n": 31,
+            "p10Us": 420.832,
+            "p90Us": 420.992
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.35 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.94",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:6abdfac22ee8c9d45ca5ae7d8b024380b733cc0532d20a66c37bbaa2d9973679",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.77 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.84",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "4f8b1dbfe360cc0ce6a4a3b58f2b56261035bb8cb5bb675f81cb0c747918cc2b",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 32
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "tma-2cta-n128-g4-s4-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 1.984,
+            "medianUs": 244.64,
+            "n": 31,
+            "p10Us": 240.736,
+            "p90Us": 248.672
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 1.792,
+            "medianUs": 240.416,
+            "n": 31,
+            "p10Us": 238.592,
+            "p90Us": 243.2
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 2.048,
+            "medianUs": 242.656,
+            "n": 31,
+            "p10Us": 238.592,
+            "p90Us": 244.704
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.064,
+            "medianUs": 236.576,
+            "n": 31,
+            "p10Us": 236.512,
+            "p90Us": 238.656
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.88 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.00",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:337913542e316978ceadd81691b0ed6c393040fdd25ccd3493c14f43e5397f0f",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.95 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.94",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "4e6f1c95d8a2c35cdc5eef52e38ac8ddf5e09deac4a7e1d15c0776056c508918",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 32
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "tma-1cta-n128-g4-s3-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 15,
+            "madUs": 1.984,
+            "medianUs": 287.776,
+            "n": 31,
+            "p10Us": 285.664,
+            "p90Us": 289.792
+          },
+          "warm": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 281.6,
+            "n": 31,
+            "p10Us": 279.552,
+            "p90Us": 281.664
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 1.76,
+            "medianUs": 283.84,
+            "n": 31,
+            "p10Us": 283.616,
+            "p90Us": 287.776
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.064,
+            "medianUs": 279.584,
+            "n": 31,
+            "p10Us": 279.552,
+            "p90Us": 281.6
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.10 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.06",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:4d02010ef31f7487ba2122a3d797edbc1f03433e3095ebab913cfcc3351da137",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.73 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "27.97",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "56af96f0219b62c50a38153f5c09280f0170d24db5363a81ad2d6aa65ff40c00",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp8",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 0.224,
+            "medianUs": 447.456,
+            "n": 31,
+            "p10Us": 445.472,
+            "p90Us": 472.192
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.096,
+            "medianUs": 447.488,
+            "n": 31,
+            "p10Us": 445.44,
+            "p90Us": 447.552
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 15,
+            "madUs": 0.128,
+            "medianUs": 445.44,
+            "n": 31,
+            "p10Us": 443.36,
+            "p90Us": 445.568
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 1.824,
+            "medianUs": 445.376,
+            "n": 31,
+            "p10Us": 443.392,
+            "p90Us": 445.536
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.42 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.19",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:27788111dbad8a58e733958a81ce0ffd6231fb362d2ec024bff11819a80caeac",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.07 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.06",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000212583,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "bb067ef14238076ce6ca6c55fdbf3b8386e19e263a385af68bded7d027ab759b",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.992,
+            "medianUs": 1618.912,
+            "n": 31,
+            "p10Us": 1615.936,
+            "p90Us": 1619.968
+          },
+          "warm": {
+            "distinct": 26,
+            "madUs": 3.04,
+            "medianUs": 1572.832,
+            "n": 31,
+            "p10Us": 1568.832,
+            "p90Us": 1585.888
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 1.024,
+            "medianUs": 1616.896,
+            "n": 31,
+            "p10Us": 1614.816,
+            "p90Us": 1617.952
+          },
+          "warm": {
+            "distinct": 22,
+            "madUs": 1.024,
+            "medianUs": 1565.728,
+            "n": 31,
+            "p10Us": 1564.576,
+            "p90Us": 1568.768
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.25 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.16",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:231a18f46ebbe92615d912d27e75be5d50b37e16f93324fa55538d002391ba5d",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "234.60 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.09",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "fb8cb62ffecc53138cd83a8984091d9081a9dfa22b5d5f0e34ed04ccda13df7c",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 16
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tma-1cta-n64-g4-s4-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 9,
+            "madUs": 0.0,
+            "medianUs": 244.736,
+            "n": 31,
+            "p10Us": 244.704,
+            "p90Us": 244.928
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.128,
+            "medianUs": 240.736,
+            "n": 31,
+            "p10Us": 240.64,
+            "p90Us": 242.752
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 10,
+            "madUs": 0.032,
+            "medianUs": 244.736,
+            "n": 31,
+            "p10Us": 244.704,
+            "p90Us": 244.8
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.224,
+            "medianUs": 242.56,
+            "n": 31,
+            "p10Us": 240.64,
+            "p90Us": 242.72
+          }
+        }
+      }
+    },
+    {
+      "artifact": "sha256:f732b363327216a51cdd59048f292aedddd826d7f27c9547ca67b4f4210d804b",
+      "elf": "2fdab9a09a0fbcbfdc854c25047d9b66fa5bb1ba26e556ac6ed847a03d47d1cf",
+      "error": "worker timeout",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 16
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tma-2cta-n128-g4-s4-sw8",
+      "status": "unresolved"
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.42 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.41",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:baadb4c9c78e6a8e503ce31eb242d9f97c546c6862edfcd3c08ecba8cfc5259a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.13 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.38",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "defe8c4433f2f70f7013576dd8748b4c49593ab696286b8ad2336fa75cfbccfe",
+      "family": "tma_grouped_v23",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 16
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tma-1cta-n128-g4-s3-sw8",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 11,
+            "madUs": 1.952,
+            "medianUs": 162.88,
+            "n": 31,
+            "p10Us": 162.784,
+            "p90Us": 164.896
+          },
+          "warm": {
+            "distinct": 10,
+            "madUs": 0.064,
+            "medianUs": 158.752,
+            "n": 31,
+            "p10Us": 158.688,
+            "p90Us": 160.8
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 162.816,
+            "n": 31,
+            "p10Us": 160.768,
+            "p90Us": 162.848
+          },
+          "warm": {
+            "distinct": 10,
+            "madUs": 0.032,
+            "medianUs": 158.72,
+            "n": 31,
+            "p10Us": 158.688,
+            "p90Us": 160.8
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.22 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.44",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:d4da502a8fda186c61e351451998e1b84def2f8b7b18e63862264e7346c5a8e9",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.37 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.41",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "c5c94ae40cb0c739da23d37bd52c6ce946b6aecc6a42c9961ae543f4dcd927dc",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 2816
+      },
+      "precision": "nvfp4",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 277.504,
+            "n": 31,
+            "p10Us": 277.472,
+            "p90Us": 279.488
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.096,
+            "medianUs": 275.52,
+            "n": 31,
+            "p10Us": 275.456,
+            "p90Us": 277.536
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 8,
+            "madUs": 0.032,
+            "medianUs": 277.536,
+            "n": 31,
+            "p10Us": 277.472,
+            "p90Us": 277.568
+          },
+          "warm": {
+            "distinct": 8,
+            "madUs": 0.032,
+            "medianUs": 275.456,
+            "n": 31,
+            "p10Us": 275.424,
+            "p90Us": 275.488
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.19 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.44",
+        "utilization.gpu": "0 %"
+      },
+      "artifact": "sha256:8851ea55bed922c87d2969d2aea124bf40ad08eef431c999786a47cc6aa84c31",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "235.08 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "28.41",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.000208776,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "exactBitMismatches": 0,
+            "failedCells": 0,
+            "guardsIntact": true,
+            "idealMatch": true,
+            "inputsIntact": true,
+            "law": "gemm-f16-physical-v2.2",
+            "lawPassed": true,
+            "nrmse": 0.0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "52ac2572f78574b2f52b31fc8e73090c4d009a7841d8e7bf6806672db32e3bcc",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 0.128,
+            "medianUs": 990.208,
+            "n": 31,
+            "p10Us": 988.192,
+            "p90Us": 1035.264
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.064,
+            "medianUs": 912.352,
+            "n": 31,
+            "p10Us": 910.336,
+            "p90Us": 912.384
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 14,
+            "madUs": 0.032,
+            "medianUs": 990.208,
+            "n": 31,
+            "p10Us": 988.192,
+            "p90Us": 990.464
+          },
+          "warm": {
+            "distinct": 11,
+            "madUs": 0.096,
+            "medianUs": 912.32,
+            "n": 31,
+            "p10Us": 910.336,
+            "p90Us": 912.416
+          }
+        }
+      }
+    }
+  ],
+  "schema": "kernel-search-device-grouped-v23-v1",
+  "seconds": 147.876,
+  "shape": [
+    4096,
+    4096,
+    4096
+  ],
+  "warmups": 10
+}

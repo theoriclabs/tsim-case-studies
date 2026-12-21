@@ -1,0 +1,5154 @@
+{
+  "baseline": {
+    "after": {
+      "clocks.current.memory": "3996 MHz",
+      "clocks.current.sm": "1965 MHz",
+      "driver_version": "620.70.10",
+      "power.draw": "273.70 W",
+      "power.limit": "1000.00 W",
+      "temperature.gpu": "34.12",
+      "utilization.gpu": "18 %"
+    },
+    "before": {
+      "clocks.current.memory": "3996 MHz",
+      "clocks.current.sm": "1965 MHz",
+      "driver_version": "620.70.10",
+      "power.draw": "252.38 W",
+      "power.limit": "1000.00 W",
+      "temperature.gpu": "33.62",
+      "utilization.gpu": "0 %"
+    },
+    "checks": {
+      "dense": [
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+          "passed": true
+        }
+      ],
+      "permutation": [
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        },
+        {
+          "guardsIntact": true,
+          "inputsIntact": true,
+          "mismatches": 0,
+          "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+          "passed": true
+        }
+      ]
+    },
+    "device": {
+      "cc": [
+        10,
+        0
+      ],
+      "cublas": 130000,
+      "driverApi": 13050,
+      "evictionBytes": 265289728,
+      "l2Bytes": 132644864,
+      "name": "NVIDIA B200",
+      "smCount": 148,
+      "timer": "cuEventElapsedTime_v2"
+    },
+    "precision": "fp16",
+    "program": "cublasGemmEx",
+    "status": "pass",
+    "timings": {
+      "dense": {
+        "evicted": {
+          "distinct": 18,
+          "madUs": 0.256,
+          "medianUs": 86.208,
+          "n": 31,
+          "p10Us": 85.984,
+          "p90Us": 88.032
+        },
+        "warm": {
+          "distinct": 14,
+          "madUs": 0.064,
+          "medianUs": 84.0,
+          "n": 31,
+          "p10Us": 83.936,
+          "p90Us": 84.992
+        }
+      },
+      "permutation": {
+        "evicted": {
+          "distinct": 17,
+          "madUs": 0.928,
+          "medianUs": 85.056,
+          "n": 31,
+          "p10Us": 83.968,
+          "p90Us": 86.048
+        },
+        "warm": {
+          "distinct": 11,
+          "madUs": 0.032,
+          "medianUs": 81.952,
+          "n": 31,
+          "p10Us": 81.92,
+          "p90Us": 83.168
+        }
+      }
+    }
+  },
+  "cells": 16777216,
+  "dense": {
+    "fp16": "36765181792df99a59a06313d48f707b91b5a2aba62f3db31e54c8c60b594cfc",
+    "fp8": "e36f5efccd10ad7a99d9741b1e4690ec0689df67750eaa245c7069a398b1a3b4",
+    "nvfp4": "daf2a2bcd342e59f1f54f89e76242dbb15961bfbd7ca91b2f5c277439e06fb84"
+  },
+  "denseOutput": {
+    "fp16": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+    "fp8": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+    "nvfp4": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15"
+  },
+  "guardBytesPerSide": 4096,
+  "harness": "c23483d9cf4684a8f676406be4e7a542bc08208c381b8496f3230963e13ed3bc",
+  "image": "nvidia/cuda:13.0.0-devel-ubuntu24.04",
+  "manifests": {
+    "bulkQueue": "56dafb90d8255d43be59241a42d9ce6c1d84e96ff276baa204eb386511e9af53",
+    "pipelineQueue": "49f517cf8bf1a11fb5e9405aa5534e87378126da6993155fb7e5876a23885379",
+    "squares": "f2bd279bde7e15ee6f38d2f752b087c2390999e36f12ed9c20a0b9ee83df9546",
+    "v1Queues": "33530fcb8061e326763f6aa89dc69499f66fc03b589ea3c3de033a49a9dc6220"
+  },
+  "menu": "234e606b5b2baa53b2c4dadc507a8df2d3f0d15a1b0b5eddb4aff41c7b8266fd",
+  "numpy": "2.5.5",
+  "permutation": {
+    "fp16": {
+      "expected": "sha256:7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+      "weight": "sha256:825df73759aaee9d27c09d16118c6a293729a8f6c7a493a72d195c052ffb2190",
+      "x": "sha256:2cea01a6afceb0c4585045e096f166b25dcbb795bce8d33410bf06ef52db9791"
+    },
+    "fp8": {
+      "expected": "sha256:df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+      "weight": "sha256:76adb09bc99dc528baa3c13cfdb1d67fb17d434b090583bfa21123e984dfd142",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:3c87e19549c40c0244c426fb0e8b793065df377e2cc5cebb6ecfbfeb8d4e75c9",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    },
+    "nvfp4": {
+      "expected": "sha256:f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+      "weight": "sha256:1172ffd040268955d49eada7351c9534336e6ae81e80ea432b5af5cd5211725f",
+      "weightBlocks": "sha256:cf5216659a3a4179d1e300664a68871f42fa22e9e8c130356ae206cc86478e13",
+      "weightGain": "sha256:c0e336a5f371ef22cd534e094269f2c1a9635cd080b71ffa671086832d3b60b7",
+      "x": "sha256:392826f3985607991cacdb04259906d74f73e718ad275757e9abe3c85e43b038",
+      "xBlocks": "sha256:2b212b9d7a4e59ce672e4dbcbb2e11d184a9bf230b7d293729f14ba4ce3e2ba4",
+      "xGain": "sha256:75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f"
+    }
+  },
+  "prefills": [
+    126,
+    255
+  ],
+  "rows": [
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "292.87 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.47",
+        "utilization.gpu": "59 %"
+      },
+      "artifact": "sha256:96f72b0c4b10a03ee0e1b526d7ab8250252d9747988d1394e12a2ea514fc2492",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.16 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.56",
+        "utilization.gpu": "6 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "5f91e626ed9891ce92103ce2beff13910184d24cd0c3c460811d8a42be95bece",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp16",
+      "program": "tma-2cta-n128-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 0.832,
+            "medianUs": 458.752,
+            "n": 31,
+            "p10Us": 456.928,
+            "p90Us": 459.776
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.064,
+            "medianUs": 456.736,
+            "n": 31,
+            "p10Us": 456.672,
+            "p90Us": 457.6
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 456.736,
+            "n": 31,
+            "p10Us": 456.672,
+            "p90Us": 457.728
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.16,
+            "medianUs": 456.704,
+            "n": 31,
+            "p10Us": 454.656,
+            "p90Us": 456.864
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "304.92 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.72",
+        "utilization.gpu": "85 %"
+      },
+      "artifact": "sha256:cb097a07999b514e457cb207c244aa382b7c230d26198ae31d364e9ea60b07ad",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.25 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.59",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "78e026039b8921968242ec2c67afddc4cb2d43451e5e858421c980eb92d58a37",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              4
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          128,
+          16,
+          1
+        ],
+        "sharedMemBytes": 15104
+      },
+      "precision": "fp16",
+      "program": "tma-2cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 0.192,
+            "medianUs": 762.016,
+            "n": 31,
+            "p10Us": 761.856,
+            "p90Us": 764.8
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.992,
+            "medianUs": 762.88,
+            "n": 31,
+            "p10Us": 761.888,
+            "p90Us": 763.936
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 0.992,
+            "medianUs": 762.848,
+            "n": 31,
+            "p10Us": 761.856,
+            "p90Us": 763.904
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.064,
+            "medianUs": 761.888,
+            "n": 31,
+            "p10Us": 761.824,
+            "p90Us": 763.904
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "308.33 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.53",
+        "utilization.gpu": "3 %"
+      },
+      "artifact": "sha256:31813dba5e4f65da888dfa93b3362fb3eeeba4e0e38b2a53037359dfd8d5591a",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.97 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.53",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "a7d5b2023ac151de1f0a2a8cf9045a609b1e69bc0f56a829a3a2b1cdb3364675",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp16",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 15,
+            "madUs": 0.032,
+            "medianUs": 819.2,
+            "n": 31,
+            "p10Us": 819.104,
+            "p90Us": 820.224
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.064,
+            "medianUs": 819.2,
+            "n": 31,
+            "p10Us": 817.92,
+            "p90Us": 819.424
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 819.2,
+            "n": 31,
+            "p10Us": 817.152,
+            "p90Us": 819.2
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.064,
+            "medianUs": 819.232,
+            "n": 31,
+            "p10Us": 819.168,
+            "p90Us": 820.224
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "298.49 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.34",
+        "utilization.gpu": "4 %"
+      },
+      "artifact": "sha256:119890380d0da0047ebdfd84f4f40e9b58a584f06ab3cbe5507842f01f86fb4b",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.95 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.44",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "863058b434756016aebe4fadd560d1020548f62465c2265b907eca2815b5dbba",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 13056
+      },
+      "precision": "fp16",
+      "program": "tma-1cta-n128-s4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 0.064,
+            "medianUs": 557.088,
+            "n": 31,
+            "p10Us": 556.992,
+            "p90Us": 558.112
+          },
+          "warm": {
+            "distinct": 18,
+            "madUs": 0.992,
+            "medianUs": 556.032,
+            "n": 31,
+            "p10Us": 555.04,
+            "p90Us": 557.12
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 0.352,
+            "medianUs": 557.056,
+            "n": 31,
+            "p10Us": 555.936,
+            "p90Us": 560.064
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.192,
+            "medianUs": 555.136,
+            "n": 31,
+            "p10Us": 554.976,
+            "p90Us": 557.056
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "301.22 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.19",
+        "utilization.gpu": "4 %"
+      },
+      "artifact": "sha256:cd52f1437aa28c5261c378c60e2bb95cd3eb3b6a2594bf73d2f34800fec900a5",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.07 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.25",
+        "utilization.gpu": "6 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "f8dfb325f558a7effaa55a6988336deb16b8ba063d7ddb5519229358b2935e15",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "bulk-128-g4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 27,
+            "madUs": 9.952,
+            "medianUs": 924.416,
+            "n": 31,
+            "p10Us": 913.536,
+            "p90Us": 940.064
+          },
+          "warm": {
+            "distinct": 28,
+            "madUs": 8.416,
+            "medianUs": 846.848,
+            "n": 31,
+            "p10Us": 835.616,
+            "p90Us": 864.288
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 28,
+            "madUs": 6.144,
+            "medianUs": 931.84,
+            "n": 31,
+            "p10Us": 922.432,
+            "p90Us": 942.976
+          },
+          "warm": {
+            "distinct": 29,
+            "madUs": 12.16,
+            "medianUs": 888.832,
+            "n": 31,
+            "p10Us": 862.304,
+            "p90Us": 917.504
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "299.62 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.88",
+        "utilization.gpu": "64 %"
+      },
+      "artifact": "sha256:4bfac8bec1b3d97dc4d9f20f01c6031ff6c954b775e8f0deee4509c87faf17a6",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.84 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.09",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "9a085fdc52ebd4b5894bde0c03b4b0b38b19686235b7ba7bfa2f8c7113601dc5",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              512,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              8192,
+              16,
+              65536
+            ]
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 256
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "bulk-128-g1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 24,
+            "madUs": 0.8,
+            "medianUs": 1421.408,
+            "n": 31,
+            "p10Us": 1419.232,
+            "p90Us": 1425.376
+          },
+          "warm": {
+            "distinct": 26,
+            "madUs": 2.08,
+            "medianUs": 1414.144,
+            "n": 31,
+            "p10Us": 1411.04,
+            "p90Us": 1419.264
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.952,
+            "medianUs": 1421.28,
+            "n": 31,
+            "p10Us": 1418.144,
+            "p90Us": 1425.344
+          },
+          "warm": {
+            "distinct": 30,
+            "madUs": 2.816,
+            "medianUs": 1413.92,
+            "n": 31,
+            "p10Us": 1410.08,
+            "p90Us": 1420.32
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "344.52 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.25",
+        "utilization.gpu": "5 %"
+      },
+      "artifact": "sha256:30a942c7d3524b048464b307890e165908da7913b5f2eabb5c2418d560f6e1db",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.25 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.94",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "76bcc9da69597d8e3437e047762f5738cc73a3b86aa5de08b6d9643136dd2735",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "7e64815f45c9e7079122cc0db52c5775cc0055c840d621b659eb27d746fe2ef4",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "954a8cc9e980252b442228a800d38f2193f220324b7a2c15ffa41587db947312",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp16",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 24,
+            "madUs": 1.088,
+            "medianUs": 3162.144,
+            "n": 31,
+            "p10Us": 3159.168,
+            "p90Us": 3165.152
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 1.952,
+            "medianUs": 3156.032,
+            "n": 31,
+            "p10Us": 3153.984,
+            "p90Us": 3160.064
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 25,
+            "madUs": 1.92,
+            "medianUs": 3163.168,
+            "n": 31,
+            "p10Us": 3160.0,
+            "p90Us": 3165.184
+          },
+          "warm": {
+            "distinct": 21,
+            "madUs": 2.048,
+            "medianUs": 3157.984,
+            "n": 31,
+            "p10Us": 3153.952,
+            "p90Us": 3160.192
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "280.31 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.47",
+        "utilization.gpu": "38 %"
+      },
+      "artifact": "sha256:1ceb71f14ab7a0a6509bce2d54b73ccdd44693455ceede2f4aecad9b0d5f169e",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.21 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.84",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "f83caed6be06bc4e4a41ebcae3bfe13dbf4c4d981553b69353405176471465c7",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp8",
+      "program": "tma-2cta-n128-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 0.928,
+            "medianUs": 267.168,
+            "n": 31,
+            "p10Us": 266.208,
+            "p90Us": 268.448
+          },
+          "warm": {
+            "distinct": 17,
+            "madUs": 0.064,
+            "medianUs": 266.272,
+            "n": 31,
+            "p10Us": 266.208,
+            "p90Us": 267.296
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 14,
+            "madUs": 0.608,
+            "medianUs": 266.24,
+            "n": 31,
+            "p10Us": 264.224,
+            "p90Us": 266.272
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.192,
+            "medianUs": 264.352,
+            "n": 31,
+            "p10Us": 264.16,
+            "p90Us": 266.272
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "284.08 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.31",
+        "utilization.gpu": "7 %"
+      },
+      "artifact": "sha256:0a0740d2ba053d72553f67543ea0a5059b35e3f9fc936eafbef4fcefcc6d0a81",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "251.96 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.62",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "af10c0995cc924f00cb35caeaf0e09736516d52e3c9c1c0b4bbb7ef43df2baba",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              4
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          128,
+          16,
+          1
+        ],
+        "sharedMemBytes": 15104
+      },
+      "precision": "fp8",
+      "program": "tma-2cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 15,
+            "madUs": 0.032,
+            "medianUs": 436.224,
+            "n": 31,
+            "p10Us": 435.072,
+            "p90Us": 436.384
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 0.128,
+            "medianUs": 434.208,
+            "n": 31,
+            "p10Us": 433.28,
+            "p90Us": 435.04
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.032,
+            "medianUs": 434.176,
+            "n": 31,
+            "p10Us": 434.08,
+            "p90Us": 436.16
+          },
+          "warm": {
+            "distinct": 17,
+            "madUs": 0.864,
+            "medianUs": 434.144,
+            "n": 31,
+            "p10Us": 432.128,
+            "p90Us": 434.304
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "290.27 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.53",
+        "utilization.gpu": "23 %"
+      },
+      "artifact": "sha256:4d02010ef31f7487ba2122a3d797edbc1f03433e3095ebab913cfcc3351da137",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "251.73 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.53",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "56af96f0219b62c50a38153f5c09280f0170d24db5363a81ad2d6aa65ff40c00",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "fp8",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 15,
+            "madUs": 0.032,
+            "medianUs": 448.512,
+            "n": 31,
+            "p10Us": 447.424,
+            "p90Us": 448.64
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.064,
+            "medianUs": 446.496,
+            "n": 31,
+            "p10Us": 446.432,
+            "p90Us": 447.424
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 14,
+            "madUs": 1.056,
+            "medianUs": 447.52,
+            "n": 31,
+            "p10Us": 446.432,
+            "p90Us": 448.64
+          },
+          "warm": {
+            "distinct": 13,
+            "madUs": 0.032,
+            "medianUs": 446.464,
+            "n": 31,
+            "p10Us": 446.432,
+            "p90Us": 447.424
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "283.26 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.19",
+        "utilization.gpu": "24 %"
+      },
+      "artifact": "sha256:cbaa6df5fbf2902be17a333fbdecf60dbb7f3e3265a9f2da1227eecd0b67798e",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.19 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.47",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "86ccbe61794d3bee39d333d1756ebd6c073e40f1c7478c1601faf4d63ce0a5ed",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 13056
+      },
+      "precision": "fp8",
+      "program": "tma-1cta-n128-s4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 12,
+            "madUs": 0.064,
+            "medianUs": 309.28,
+            "n": 31,
+            "p10Us": 309.216,
+            "p90Us": 311.296
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.128,
+            "medianUs": 309.216,
+            "n": 31,
+            "p10Us": 307.232,
+            "p90Us": 309.312
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.064,
+            "medianUs": 309.248,
+            "n": 31,
+            "p10Us": 308.096,
+            "p90Us": 310.272
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.768,
+            "medianUs": 308.0,
+            "n": 31,
+            "p10Us": 307.2,
+            "p90Us": 309.28
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "283.95 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.12",
+        "utilization.gpu": "56 %"
+      },
+      "artifact": "sha256:6d4a404642f329447757ecabfd098b16fc59a79d1bb4a1c9cfe873d2b61a5204",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "251.97 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.44",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "4473a35ab59c3cbe0927161bb80ecf73a4af984a9b1a2fd92cb0a4de3947d1bc",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 32
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "bulk-128-g4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 28,
+            "madUs": 5.024,
+            "medianUs": 488.544,
+            "n": 31,
+            "p10Us": 481.216,
+            "p90Us": 497.344
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.704,
+            "medianUs": 430.112,
+            "n": 31,
+            "p10Us": 428.352,
+            "p90Us": 432.128
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 26,
+            "madUs": 4.032,
+            "medianUs": 485.44,
+            "n": 31,
+            "p10Us": 479.616,
+            "p90Us": 491.52
+          },
+          "warm": {
+            "distinct": 21,
+            "madUs": 0.96,
+            "medianUs": 428.992,
+            "n": 31,
+            "p10Us": 428.032,
+            "p90Us": 431.2
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "282.61 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.12",
+        "utilization.gpu": "72 %"
+      },
+      "artifact": "sha256:b0424015206f54d6c5bbbb8da3336301a525a36d142cf67d70ca11567f6af9d8",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.31 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.47",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "494353f7035c5b73a21b8dd0a63c7f2188c897faa8b59967fbc54ea239c351eb",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              256,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              4096,
+              16,
+              32768
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 128
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "bulk-128-g1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 1.984,
+            "medianUs": 716.768,
+            "n": 31,
+            "p10Us": 714.656,
+            "p90Us": 718.816
+          },
+          "warm": {
+            "distinct": 20,
+            "madUs": 1.248,
+            "medianUs": 667.616,
+            "n": 31,
+            "p10Us": 665.6,
+            "p90Us": 669.696
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 19,
+            "madUs": 1.056,
+            "medianUs": 716.8,
+            "n": 31,
+            "p10Us": 714.784,
+            "p90Us": 718.912
+          },
+          "warm": {
+            "distinct": 23,
+            "madUs": 2.048,
+            "medianUs": 677.856,
+            "n": 31,
+            "p10Us": 674.656,
+            "p90Us": 680.064
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "309.21 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.94",
+        "utilization.gpu": "99 %"
+      },
+      "artifact": "sha256:27788111dbad8a58e733958a81ce0ffd6231fb362d2ec024bff11819a80caeac",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.42 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "33.53",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "87cec15f1b92e405f9b5fb8641b61ad452ad7cc280683dc72df21a39bd2dfa8a",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "df8f128faa5eebbbc2747aafb5d5974e25c9b8e64cc3d10cf9a6387d20fac306",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "bb067ef14238076ce6ca6c55fdbf3b8386e19e263a385af68bded7d027ab759b",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "fp8",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 0.256,
+            "medianUs": 1615.904,
+            "n": 31,
+            "p10Us": 1613.888,
+            "p90Us": 1617.92
+          },
+          "warm": {
+            "distinct": 24,
+            "madUs": 2.048,
+            "medianUs": 1578.016,
+            "n": 31,
+            "p10Us": 1574.912,
+            "p90Us": 1581.216
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 0.128,
+            "medianUs": 1613.92,
+            "n": 31,
+            "p10Us": 1613.792,
+            "p90Us": 1615.904
+          },
+          "warm": {
+            "distinct": 27,
+            "madUs": 2.112,
+            "medianUs": 1585.216,
+            "n": 31,
+            "p10Us": 1582.24,
+            "p90Us": 1603.616
+          }
+        }
+      }
+    },
+    {
+      "artifact": "sha256:60ea65fb8cd0b42ae340d122a19ac32f934777b64a4901cc700b5b9dd637033b",
+      "elf": "9c43b75531ab70eed423d898daae21417a9d6f3c71a4098c84f6f5f4259f6db5",
+      "error": "worker timeout",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          16,
+          1
+        ],
+        "sharedMemBytes": 33920
+      },
+      "precision": "nvfp4",
+      "program": "tma-2cta-n128-s6",
+      "status": "unresolved"
+    },
+    {
+      "artifact": "sha256:04ce5f8b553052bbd5861c51ca3ec7c136e97366c904253cd064dcdf6cb65ae4",
+      "elf": "058d6e26786eba5c81941005ba8c9cc72f3569c5240b1dfead508ee7533e0e03",
+      "error": "worker timeout",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              4
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          2,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          128,
+          16,
+          1
+        ],
+        "sharedMemBytes": 8960
+      },
+      "precision": "nvfp4",
+      "program": "tma-2cta-n64-s6",
+      "status": "unresolved"
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "277.66 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.56",
+        "utilization.gpu": "39 %"
+      },
+      "artifact": "sha256:d4da502a8fda186c61e351451998e1b84def2f8b7b18e63862264e7346c5a8e9",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.11 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.78",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "c5c94ae40cb0c739da23d37bd52c6ce946b6aecc6a42c9961ae543f4dcd927dc",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              8
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          64,
+          32,
+          1
+        ],
+        "sharedMemBytes": 2816
+      },
+      "precision": "nvfp4",
+      "program": "tma-1cta-n64-s6",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 0.896,
+            "medianUs": 280.544,
+            "n": 31,
+            "p10Us": 278.528,
+            "p90Us": 281.632
+          },
+          "warm": {
+            "distinct": 17,
+            "madUs": 0.064,
+            "medianUs": 276.544,
+            "n": 31,
+            "p10Us": 276.48,
+            "p90Us": 278.528
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 18,
+            "madUs": 0.736,
+            "medianUs": 278.496,
+            "n": 31,
+            "p10Us": 276.48,
+            "p90Us": 278.624
+          },
+          "warm": {
+            "distinct": 11,
+            "madUs": 0.032,
+            "medianUs": 276.48,
+            "n": 31,
+            "p10Us": 275.424,
+            "p90Us": 276.544
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "274.16 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "36.81",
+        "utilization.gpu": "28 %"
+      },
+      "artifact": "sha256:000749c9d51c21ab5574d9c2c025c1778b27641ebc6c61bffd2a1f89a64500df",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "253.05 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.69",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "d2b563c7cba0e37ac74be9ba69fe948c1caa571cadd8e9562e3d3ee38dcd3e12",
+      "family": "tma_pipelined",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 40064
+      },
+      "precision": "nvfp4",
+      "program": "tma-1cta-n128-s4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 14,
+            "madUs": 0.032,
+            "medianUs": 188.416,
+            "n": 31,
+            "p10Us": 187.328,
+            "p90Us": 190.464
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 1.024,
+            "medianUs": 185.344,
+            "n": 31,
+            "p10Us": 184.288,
+            "p90Us": 186.4
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 20,
+            "madUs": 0.832,
+            "medianUs": 188.384,
+            "n": 31,
+            "p10Us": 186.368,
+            "p90Us": 188.48
+          },
+          "warm": {
+            "distinct": 14,
+            "madUs": 0.064,
+            "medianUs": 184.352,
+            "n": 31,
+            "p10Us": 184.288,
+            "p90Us": 185.376
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "274.33 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.53",
+        "utilization.gpu": "24 %"
+      },
+      "artifact": "sha256:285ee6bcc388afeb4949289a84caef5e15ba568b32b7008edd3c05df52d9291f",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.63 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.56",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "dca025028d3209f57512dbb213d3f22d29d168c825e652c485b8d819a159a57d",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              8,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 16
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "bulk-128-g4",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 27,
+            "madUs": 2.112,
+            "medianUs": 282.624,
+            "n": 31,
+            "p10Us": 278.528,
+            "p90Us": 286.816
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.032,
+            "medianUs": 243.712,
+            "n": 31,
+            "p10Us": 243.648,
+            "p90Us": 244.64
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 22,
+            "madUs": 1.184,
+            "medianUs": 281.472,
+            "n": 31,
+            "p10Us": 278.528,
+            "p90Us": 284.64
+          },
+          "warm": {
+            "distinct": 16,
+            "madUs": 0.896,
+            "medianUs": 242.56,
+            "n": 31,
+            "p10Us": 241.632,
+            "p90Us": 243.68
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "273.12 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.62",
+        "utilization.gpu": "15 %"
+      },
+      "artifact": "sha256:67d3b6f2b75a550af1f6528990261bb7ca8795410797235f86ba174822e710ab",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.59 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.38",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "542107a9e107f80ca3a062d48453c0d72b8e86845b275531f4491e303fbc51f8",
+      "family": "bulk",
+      "launch": {
+        "args": [
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "x",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "box": [
+              16,
+              8,
+              2,
+              16
+            ],
+            "dims": [
+              16,
+              8,
+              128,
+              512
+            ],
+            "dtype": "u8",
+            "elementStrides": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "kind": "tmaTiled",
+            "offset": 0,
+            "port": "weight",
+            "strides": [
+              2048,
+              16,
+              16384
+            ]
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "align": 8,
+            "fields": [
+              {
+                "arg": {
+                  "kind": "ptr",
+                  "offset": 0,
+                  "port": "y"
+                },
+                "at": 0
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 4096
+                },
+                "at": 8
+              },
+              {
+                "arg": {
+                  "dtype": "u32",
+                  "kind": "scalar",
+                  "value": 64
+                },
+                "at": 12
+              }
+            ],
+            "kind": "packedStruct",
+            "sizeBytes": 16
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          32,
+          32,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "bulk-128-g1",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 21,
+            "madUs": 2.048,
+            "medianUs": 407.552,
+            "n": 31,
+            "p10Us": 403.456,
+            "p90Us": 411.648
+          },
+          "warm": {
+            "distinct": 15,
+            "madUs": 0.032,
+            "medianUs": 370.688,
+            "n": 31,
+            "p10Us": 368.672,
+            "p90Us": 370.72
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 17,
+            "madUs": 1.792,
+            "medianUs": 407.552,
+            "n": 31,
+            "p10Us": 405.472,
+            "p90Us": 409.6
+          },
+          "warm": {
+            "distinct": 12,
+            "madUs": 0.032,
+            "medianUs": 368.672,
+            "n": 31,
+            "p10Us": 368.64,
+            "p90Us": 370.688
+          }
+        }
+      }
+    },
+    {
+      "after": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "288.99 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "35.34",
+        "utilization.gpu": "60 %"
+      },
+      "artifact": "sha256:8851ea55bed922c87d2969d2aea124bf40ad08eef431c999786a47cc6aa84c31",
+      "before": {
+        "clocks.current.memory": "3996 MHz",
+        "clocks.current.sm": "1965 MHz",
+        "driver_version": "620.70.10",
+        "power.draw": "252.97 W",
+        "power.limit": "1000.00 W",
+        "temperature.gpu": "34.19",
+        "utilization.gpu": "0 %"
+      },
+      "checks": {
+        "dense": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "03ad3e509ef0084c9fd8682ff67aa308136df5b8190661007791ed3d9803cb15",
+            "passed": true
+          }
+        ],
+        "permutation": [
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          },
+          {
+            "guardsIntact": true,
+            "inputsIntact": true,
+            "mismatches": 0,
+            "output": "f0a59257194535d6703e4739d2d29e742fbd491137b4a76bce105bf3b2576444",
+            "passed": true
+          }
+        ]
+      },
+      "device": {
+        "cc": [
+          10,
+          0
+        ],
+        "cublas": 130000,
+        "driverApi": 13050,
+        "evictionBytes": 265289728,
+        "l2Bytes": 132644864,
+        "name": "NVIDIA B200",
+        "smCount": 148,
+        "timer": "cuEventElapsedTime_v2"
+      },
+      "elf": "52ac2572f78574b2f52b31fc8e73090c4d009a7841d8e7bf6806672db32e3bcc",
+      "family": "ldgsts_anchor",
+      "launch": {
+        "args": [
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "x"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weight"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightBlocks"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "xGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "weightGain"
+          },
+          {
+            "kind": "ptr",
+            "offset": 0,
+            "port": "y"
+          }
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "cluster": [
+          1,
+          1,
+          1
+        ],
+        "entry": "projection",
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "sharedMemBytes": 0
+      },
+      "precision": "nvfp4",
+      "program": "tc-32-2-4-async",
+      "status": "pass",
+      "timings": {
+        "dense": {
+          "evicted": {
+            "distinct": 16,
+            "madUs": 1.024,
+            "medianUs": 988.128,
+            "n": 31,
+            "p10Us": 987.104,
+            "p90Us": 989.216
+          },
+          "warm": {
+            "distinct": 19,
+            "madUs": 0.16,
+            "medianUs": 911.36,
+            "n": 31,
+            "p10Us": 910.304,
+            "p90Us": 911.616
+          }
+        },
+        "permutation": {
+          "evicted": {
+            "distinct": 23,
+            "madUs": 3.104,
+            "medianUs": 993.312,
+            "n": 31,
+            "p10Us": 989.28,
+            "p90Us": 1038.304
+          },
+          "warm": {
+            "distinct": 13,
+            "madUs": 0.064,
+            "medianUs": 911.392,
+            "n": 31,
+            "p10Us": 911.36,
+            "p90Us": 912.384
+          }
+        }
+      }
+    }
+  ],
+  "schema": "kernel-search-device-tma-v1",
+  "seconds": 157.719,
+  "shape": [
+    4096,
+    4096,
+    4096
+  ],
+  "warmups": 10
+}

@@ -1,0 +1,35 @@
+{
+  "files": {
+    "receipts/b200-4096-calibrated-residuals.json": {
+      "export_sha256": "d3c2d8640995cba23a18d3cabb64e8276184c8b04af4ab89fa3d924b86037cb3",
+      "redaction": "Removed internal ticket key; all 39 kernel measurements, full-grid residuals, and ranking stats preserved verbatim.",
+      "source_name": "b200-calibrated-residuals.json",
+      "source_sha256": "f3bfb89338302beb73df62377234a73c30cdf968df1d3ef7d2a0ead2ca096e1b"
+    },
+    "receipts/b200-4096-device-base.json": {
+      "export_sha256": "95b683526d0b8f96bfb7f5e63a57cace68fa8949e7a57549b441a290a87028f3",
+      "redaction": "Removed provider call ID (modalCallId); all board metadata, CUPTI medians, IQR, and verification fields preserved verbatim.",
+      "source_name": "device.json",
+      "source_sha256": "e0f19578ca4cd50b108269ee129a019765804f69e6edda1ab31e44a3aafb863f"
+    },
+    "receipts/b200-4096-device-grouped-v23.json": {
+      "export_sha256": "461e016e1d6ccd87a597b6de420854089d34cf02c9e9c3643516f3ff18927e77",
+      "redaction": "Removed provider call ID (modalCallId); all board metadata, CUPTI medians, IQR, and verification fields preserved verbatim.",
+      "source_name": "device-grouped-v23.json",
+      "source_sha256": "604525e557a5a1b43032aa85cc4427e527374b9fbf87f6f339325d2b0c387d9a"
+    },
+    "receipts/b200-4096-device-tma.json": {
+      "export_sha256": "a71f29718879bd2599c28dda9312a602ae64c20ebcbf453f6bef494d6f551aa8",
+      "redaction": "Removed provider call ID (modalCallId); all board metadata, CUPTI medians, IQR, and verification fields preserved verbatim.",
+      "source_name": "device-tma.json",
+      "source_sha256": "3f3518d7730605626dfc5396903e566db42ed312d81405342eab6fcdf9d5488d"
+    },
+    "receipts/b200-4096-pre-calibration-residuals.json": {
+      "export_sha256": "924f77acf2a445f19e37172f7281b02c3d427d44f7322ef17e662410a34bca89",
+      "redaction": "Exported verbatim (no internal fields present).",
+      "source_name": "silicon-residuals.json",
+      "source_sha256": "924f77acf2a445f19e37172f7281b02c3d427d44f7322ef17e662410a34bca89"
+    }
+  },
+  "study": "03-blackwell-4096-and-harbor"
+}
