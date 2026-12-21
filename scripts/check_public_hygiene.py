@@ -22,7 +22,7 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("personal_cli_profile", re.compile(r"--profile\s+\S+|harshwork|harsh-2", re.I)),
     ("linear_ticket_id", re.compile(r"\bTHE-\d+\b")),
     ("local_filesystem_path", re.compile(r"(/Users/|/home/|C:\\Users\\)")),
-    ("private_repo_or_codename", re.compile(r"\b(theoriclabs/tsim|Yellow|railway_load|inkling2-rl|docs/benchmarks/|scripts/modal_)\b")),
+    ("private_repo_or_codename", re.compile(r"\b(theoriclabs/tsim(?!-case-studies)|Yellow|railway_load|inkling2-rl|docs/benchmarks/|scripts/modal_)\b")),
     ("internal_todo_or_quota", re.compile(r"(\[NEED:|free checkpoint-storage limit|website launch plan)", re.I)),
     ("internal_jargon_in_docs", re.compile(r"\b(Law 5|Law 7|InstrRow|Refusal Moat)\b")),
 ]

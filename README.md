@@ -2,7 +2,9 @@
 
 Reproducible evidence and runnable `gpus = 0` Harbor RL tasks for **[TSim](https://sim.theoric.com/)**, a deterministic CPU simulator of NVIDIA **H100, H200, B200, and B300** GPUs. Every claim in this repository is backed by runnable verification code, SHA-256-locked silicon receipts, or a one-command head-to-head check against physical Modal GPUs.
 
-[TSim](https://sim.theoric.com/) · [API keys](https://sim.theoric.com/keys) · [Python SDK (`tsim-client`)](https://sim.theoric.com/sdk/tsim_client.py) · [Playground](https://sim.theoric.com/playground) · [Provenance & Licenses](PROVENANCE.md)
+[TSim](https://sim.theoric.com/) · [One-Click Agent Skill (`SKILL.md`)](https://sim.theoric.com/SKILL.md) · [API keys](https://sim.theoric.com/keys) · [Python SDK (`tsim-client`)](https://sim.theoric.com/sdk/tsim_client.py) · [Playground](https://sim.theoric.com/playground) · [Provenance & Licenses](PROVENANCE.md)
+
+> **Try TSim with your coding agent in one step:** Point Claude Code, Codex, Cursor, or Antigravity at [`https://sim.theoric.com/SKILL.md`](https://sim.theoric.com/SKILL.md) (or install directly from this repo via `npx skills add theoriclabs/tsim-case-studies` — [`skills/tsim/SKILL.md`](skills/tsim/SKILL.md)). Includes 1-click browser device login (`tsim login`), a 60-second virtual silicon proof, and kernel profiling workflows.
 
 ---
 
